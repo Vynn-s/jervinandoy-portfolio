@@ -77,6 +77,13 @@ export const CERTIFICATIONS = [
   },
 ];
 
+// Video & motion gallery. While this list is empty the gallery shows empty slots.
+// Give each video EITHER a YouTube link OR a file placed in public/videos/. Examples:
+//   { title: "Brand reel", shape: "wide", youtube: "https://youtu.be/XXXXXXXXXXX" },
+//   { title: "Short-form edit", shape: "tall", file: "/videos/edit.mp4", poster: "/videos/edit.jpg" },
+export type Video = { title: string; shape: "wide" | "tall"; youtube?: string; file?: string; poster?: string };
+export const VIDEOS: Video[] = [];
+
 export type LinkItem = { label: string; href: string; detail?: string; icon: IconName };
 export type IconName =
   | "tiktok" | "instagram" | "facebook" | "x" | "threads" | "discord" | "linkedin" | "github" | "mail";

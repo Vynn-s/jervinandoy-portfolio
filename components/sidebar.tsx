@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { OPEN_COMMAND_MENU } from "@/components/command-menu";
 import { NavIcons } from "@/components/icons";
 import { PixelName } from "@/components/pixel-name";
-import { COMMUNITY_LINKS, EMAIL, LOCATION, PROJECTS, SOCIAL_LINKS, STACK, TIMEZONE, WORK_LINKS } from "@/lib/data";
+import { COMMUNITY_LINKS, EMAIL, LOCATION, PROJECTS, SOCIAL_LINKS, STACK, TIMEZONE, VIDEOS, WORK_LINKS } from "@/lib/data";
 
 type Item = { href: string; label: string; icon: keyof typeof NavIcons; pill?: string; count?: number };
 
@@ -27,7 +28,7 @@ export function ThemeScript() {
 }
 
 // Flips whichever theme is showing (saved choice, else the OS setting) and saves the choice.
-function toggleTheme() {
+export function toggleTheme() {
   const root = document.documentElement;
   const saved = root.getAttribute("data-theme");
   const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -47,6 +48,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     title: "Portfolio",
     items: [
       { href: "/projects", label: "Projects", icon: "projects", count: PROJECTS.length },
+      { href: "/work", label: "Video & motion", icon: "video", count: VIDEOS.length || undefined },
       { href: "/stack", label: "Stack", icon: "stack", count: STACK.reduce((n, g) => n + g.items.length, 0) },
       { href: "/about", label: "More about me", icon: "about" },
     ],
@@ -72,6 +74,11 @@ export function Sidebar() {
   };
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const isHome = pathname === "/";
+  const shortcut = useSyncExternalStore(
+    () => () => {},
+    () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"),
+    () => "⌘K",
+  );
 
   // Re-apply the saved theme after React's dev-mode remount clears it off <html>. No-op in production.
   useLayoutEffect(() => {
@@ -114,6 +121,18 @@ export function Sidebar() {
             )}
             <span className="sidebar-cta-label">{copied ? "Email copied" : "Contact"}</span>
             <span className="sidebar-cta-dot" aria-label="Available" />
+          </button>
+          <button
+            type="button"
+            className="nav-link nav-search"
+            onClick={() => {
+              setOpen(false);
+              window.dispatchEvent(new Event(OPEN_COMMAND_MENU));
+            }}
+          >
+            <NavIcons.search />
+            Search
+            <kbd className="nav-count">{shortcut}</kbd>
           </button>
           <nav aria-label="Main" className="nav">
             {GROUPS.map((group) => (

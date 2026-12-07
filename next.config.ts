@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+// The dev-mode badge sits on top of the sidebar footer.
+const nextConfig: NextConfig = { devIndicators: false };
 
 export default nextConfig;

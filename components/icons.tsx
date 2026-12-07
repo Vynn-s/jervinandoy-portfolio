@@ -19,6 +19,8 @@ export const NavIcons = {
   projects: () => <Stroke><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" /><rect x="9" y="2.5" width="4.5" height="4.5" rx="1" /><rect x="2.5" y="9" width="4.5" height="4.5" rx="1" /><rect x="9" y="9" width="4.5" height="4.5" rx="1" /></Stroke>,
   stack: () => <Stroke><path d="M8 2L14 5L8 8L2 5z" /><path d="M2 8.5L8 11.5L14 8.5" /><path d="M2 11.5L8 14.5L14 11.5" /></Stroke>,
   about: () => <Stroke><circle cx="8" cy="5.5" r="2.8" /><path d="M2.5 14c.8-2.7 3-4 5.5-4s4.7 1.3 5.5 4" /></Stroke>,
+  video: () => <Stroke><rect x="2" y="3" width="12" height="10" rx="2" /><path d="M6.8 6v4L10 8z" /></Stroke>,
+  search: () => <Stroke><circle cx="7" cy="7" r="4.25" /><path d="m10.25 10.25 3.25 3.25" /></Stroke>,
   arrowLeft: () => <Stroke><path d="M13 8H3M7 4L3 8l4 4" /></Stroke>,
   arrowRight: () => <Stroke><path d="M3 8h10M9 4l4 4-4 4" /></Stroke>,
   arrowUpRight: () => <Stroke><path d="M5 11l6-6M6 5h5v5" /></Stroke>,

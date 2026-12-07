@@ -16,8 +16,8 @@ Jervin Andoy's personal portfolio: a 4th-year BS Information Systems student wor
 Visitors should remember Jervin Andoy's UI/UX design most.
 
 ## Capabilities and Constraints
-- Next.js site: Home, Projects (with a page per project), Stack, About, Links.
-- Video editing is mentioned, with no gallery until real samples exist.
+- Next.js site: Home, Projects (with a page per project), Video & motion, Stack, About, Links, and a ⌘K command menu.
+- The video gallery shows labelled empty slots until real videos are added to `VIDEOS` in `lib/data.ts` (YouTube link or local file).
 
 ## Brand Commitments
 - Visual design follows the owner's `floating-sidebar-portfolio` skill: monochrome with green only for availability, floating sidebar, one narrow column, light and dark themes, plain CSS.

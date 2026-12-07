@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Capabilities } from "@/components/capabilities";
 import { Contributions } from "@/components/contributions";
+import { CopyEmail } from "@/components/copy-email";
 import { Page } from "@/components/page";
 import { PixelName } from "@/components/pixel-name";
 import { ProjectList } from "@/components/project-list";
+import { VideoGallery } from "@/components/video-gallery";
 import {
-  CERTIFICATIONS, HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
+  CERTIFICATIONS, EMAIL, HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
 } from "@/lib/data";
 
 export default function Home() {
@@ -46,8 +49,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="breakout stack-v gap-16">
+        <h2 className="label">What I do</h2>
+        <Capabilities />
+      </section>
+
       <section id="work" className="stack-v gap-56">
         <ProjectList title="Projects" projects={PROJECTS} />
+      </section>
+
+      <section className="breakout stack-v gap-16">
+        <div className="section-head">
+          <h2 className="label">Video &amp; motion</h2>
+          <Link href="/work" className="count">View all</Link>
+        </div>
+        <VideoGallery limit={4} />
       </section>
 
       <section className="stack-v gap-16">
@@ -82,6 +98,12 @@ export default function Home() {
       </section>
 
       <Contributions />
+
+      <section className="cta">
+        <h2 className="cta-title">Have something to design, build or edit?</h2>
+        <p className="lead">Internships, jobs and freelance work are all welcome.</p>
+        <CopyEmail href={`mailto:${EMAIL}`} className="btn btn-dark">Copy my email</CopyEmail>
+      </section>
     </Page>
   );
 }

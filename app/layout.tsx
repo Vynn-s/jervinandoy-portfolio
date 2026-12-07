@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Figtree, Newsreader } from "next/font/google";
 import { ReactLenis } from "lenis/react";
 import { ClickBurst } from "@/components/click-burst";
+import { CommandMenu } from "@/components/command-menu";
 import { Sidebar, ThemeScript } from "@/components/sidebar";
 import { INTRO, NAME, ROLE } from "@/lib/data";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ReactLenis root options={{ stopInertiaOnNavigate: true }} />
         <ClickBurst />
+        <CommandMenu />
         <div className="clouds" aria-hidden="true" />
         <div className="shell">
           <Sidebar />
