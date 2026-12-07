@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { ContactButton } from "@/components/contact";
 import { NavIcons } from "@/components/icons";
-import { COMMUNITY_LINKS, EMAIL, NAME, SOCIAL_LINKS, WORK_LINKS } from "@/lib/data";
+import { COMMUNITY_LINKS, NAME, SOCIAL_LINKS, WORK_LINKS } from "@/lib/data";
 
 export function Footer() {
   const socials = [...WORK_LINKS, ...SOCIAL_LINKS, ...COMMUNITY_LINKS].filter((l) => !l.href.startsWith("mailto:"));
@@ -8,7 +9,7 @@ export function Footer() {
     <footer className="footer">
       <span>© {new Date().getFullYear()} {NAME}</span>
       <nav aria-label="Social">
-        <a href={`mailto:${EMAIL}`}>Email</a>
+        <ContactButton>Contact</ContactButton>
         {socials.map((s) => (
           <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
         ))}

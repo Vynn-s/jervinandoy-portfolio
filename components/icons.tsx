@@ -11,7 +11,8 @@ function Stroke({ size = 16, children }: P & { children: React.ReactNode }) {
 }
 
 export const NavIcons = {
-  blog: () => <Stroke><path d="M3 3.5h10M3 8h10M3 12.5h6" /></Stroke>,
+  home: () => <Stroke><path d="M2.5 7.5 8 2.75l5.5 4.75v5.75h-3.75V9.5h-3.5v3.75H2.5z" /></Stroke>,
+  blog: () =><Stroke><path d="M3 3.5h10M3 8h10M3 12.5h6" /></Stroke>,
   links: () => <Stroke><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 014 4l-1 1M9 11.5l-1 1a2.8 2.8 0 01-4-4l1-1" /></Stroke>,
   gear: () => <Stroke><rect x="2.5" y="3.5" width="11" height="7.5" rx="1.2" /><path d="M1.5 13h13" /></Stroke>,
   resources: () => <Stroke><path d="M3 2.5h7.5L13 5v8.5H3z" /><path d="M5.5 8h5M5.5 10.5h3.5" /></Stroke>,
@@ -52,6 +53,8 @@ export function SocialIcon({ name, size = 18 }: { name: IconName; size?: number 
       return <svg {...common}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>;
     case "linkedin":
       return <svg {...common}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>;
+    case "phone":
+      return <svg {...common}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>;
     case "mail":
     default:
       return <svg {...common}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 5L2 7" /></svg>;

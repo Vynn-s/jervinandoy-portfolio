@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { ContactCta } from "@/components/contact";
+import { LinkRows } from "@/components/link-rows";
 import { Page, PageHeader } from "@/components/page";
 import { PhotoStack } from "@/components/photo-stack";
 import { PixelName } from "@/components/pixel-name";
-import { ABOUT_INTRO, ABOUT_PHOTOS, LOCATION, ROLE, WORK } from "@/lib/data";
+import { ABOUT_INTRO, ABOUT_PHOTOS, LOCATION, RESUME_PATH, ROLE, SOCIAL_LINKS, WORK, WORK_LINKS } from "@/lib/data";
+import { hasResume } from "@/lib/resume";
 
 export const metadata: Metadata = { title: "About" };
+
+const contacts = [...WORK_LINKS.filter((l) => l.label === "Email" || l.label === "LinkedIn").reverse(), ...SOCIAL_LINKS];
 
 export default function AboutPage() {
   const photos = ABOUT_PHOTOS.map((src) => (existsSync(path.join(process.cwd(), "public", src)) ? src : null));
@@ -25,10 +30,10 @@ export default function AboutPage() {
         {ABOUT_INTRO.map((p, i) => (
           <p key={i} className="lead">{p}</p>
         ))}
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <a href="/links" className="btn btn-light">Get in touch</a>
-        </div>
+        {hasResume() && <a href={RESUME_PATH} download className="btn btn-light" style={{ alignSelf: "flex-start" }}>Download résumé</a>}
       </section>
+
+      <LinkRows title="Contact me" items={contacts} />
 
       <section className="stack-v gap-16">
         <h2 className="label">Experience</h2>
@@ -45,6 +50,8 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <ContactCta />
     </Page>
   );
 }

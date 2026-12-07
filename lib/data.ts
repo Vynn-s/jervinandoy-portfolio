@@ -6,6 +6,12 @@ export const LOCATION = "Philippines";
 export const TIMEZONE = "GMT+8";
 export const EMAIL = "andoyjervin1@gmail.com";
 
+// Extra ways to reach you. Each appears in the contact pop-up once filled in. The repository is public.
+export const MESSENGER_URL: string = ""; // e.g. "https://m.me/your.username"
+export const PHONE: string = ""; // e.g. "+63 900 000 0000"
+// Save your résumé at public/resume.pdf and the download button appears by itself.
+export const RESUME_PATH = "/resume.pdf";
+
 export const GITHUB_USERNAME = "Vynn-s";
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
@@ -86,13 +92,17 @@ export const VIDEOS: Video[] = [];
 
 export type LinkItem = { label: string; href: string; detail?: string; icon: IconName };
 export type IconName =
-  | "tiktok" | "instagram" | "facebook" | "x" | "threads" | "discord" | "linkedin" | "github" | "mail";
+  | "tiktok" | "instagram" | "facebook" | "x" | "threads" | "discord" | "linkedin" | "github" | "mail" | "phone";
 
-export const SOCIAL_LINKS: LinkItem[] = [];
+// Shown on About, Links and in the footer. Fill in your address, then remove the // in front:
+export const SOCIAL_LINKS: LinkItem[] = [
+  // { label: "Instagram", href: "https://www.instagram.com/yourname/", detail: "@yourname", icon: "instagram" },
+  // { label: "Facebook", href: "https://www.facebook.com/yourname", detail: "Your Name", icon: "facebook" },
+];
 export const COMMUNITY_LINKS: LinkItem[] = [];
 
 export const WORK_LINKS: LinkItem[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jervin-andoy-078498283/", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jervin-andoy-078498283/", icon: "linkedin", detail: NAME },
   { label: "GitHub", href: GITHUB_URL, icon: "github", detail: `@${GITHUB_USERNAME}` },
   { label: "Email", href: `mailto:${EMAIL}`, icon: "mail", detail: EMAIL },
 ];

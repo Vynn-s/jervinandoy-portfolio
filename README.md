@@ -7,7 +7,6 @@ A light and dark personal portfolio for Jervin Andoy, showcasing UI/UX, web deve
 - Next.js App Router
 - TypeScript
 - Plain CSS (`app/globals.css`)
-- Lenis
 
 ## Development
 

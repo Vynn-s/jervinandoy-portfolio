@@ -20,7 +20,7 @@ Visitors should remember Jervin Andoy's UI/UX design most.
 - The video gallery shows labelled empty slots until real videos are added to `VIDEOS` in `lib/data.ts` (YouTube link or local file).
 
 ## Brand Commitments
-- Visual design follows the owner's `floating-sidebar-portfolio` skill: monochrome with green only for availability, floating sidebar, one narrow column, light and dark themes, plain CSS.
+- Visual design follows the owner's `floating-sidebar-portfolio` skill: neutral grays with one blue accent (green only for availability), a dot-grid backdrop, floating sidebar, one narrow column, light and dark themes, plain CSS.
 
 ## Evidence on Hand
 - CathedralFlow capstone, with stack and evaluation details (`lib/data.ts`).

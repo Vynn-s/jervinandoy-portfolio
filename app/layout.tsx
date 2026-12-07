@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Figtree, Newsreader } from "next/font/google";
-import { ReactLenis } from "lenis/react";
+import { Backdrop } from "@/components/backdrop";
 import { ClickBurst } from "@/components/click-burst";
 import { CommandMenu } from "@/components/command-menu";
+import { ContactDialog } from "@/components/contact";
 import { Sidebar, ThemeScript } from "@/components/sidebar";
 import { INTRO, NAME, ROLE } from "@/lib/data";
+import { hasResume } from "@/lib/resume";
 import "./globals.css";
 
 const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -22,10 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeScript />
       </head>
       <body>
-        <ReactLenis root options={{ stopInertiaOnNavigate: true }} />
         <ClickBurst />
         <CommandMenu />
-        <div className="clouds" aria-hidden="true" />
+        <ContactDialog resume={hasResume()} />
+        <Backdrop />
         <div className="shell">
           <Sidebar />
           <main className="main">{children}</main>

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { openContact } from "@/components/contact";
 import { toggleTheme } from "@/components/sidebar";
 import { EMAIL, GITHUB_URL, PROJECTS, WORK_LINKS } from "@/lib/data";
 
@@ -28,6 +29,7 @@ export function CommandMenu() {
   const commands = [
     ...PAGES.map(([label, href]) => ({ label, hint: "Page", run: () => router.push(href) })),
     ...PROJECTS.map((p) => ({ label: p.title, hint: "Project", run: () => router.push(`/projects/${p.slug}`) })),
+    { label: "Contact me", hint: "Action", run: openContact },
     {
       label: "Copy email",
       hint: "Action",
@@ -83,7 +85,7 @@ export function CommandMenu() {
 
   return (
     <>
-      <dialog ref={dialog} className="command" aria-label="Command menu" onClick={(e) => e.target === dialog.current && dialog.current.close()} data-lenis-prevent>
+      <dialog ref={dialog} className="command" aria-label="Command menu" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         <input
           autoFocus
           className="command-input"

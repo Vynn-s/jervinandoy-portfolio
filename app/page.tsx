@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Capabilities } from "@/components/capabilities";
 import { Contributions } from "@/components/contributions";
-import { CopyEmail } from "@/components/copy-email";
+import { ContactCta } from "@/components/contact";
 import { Page } from "@/components/page";
 import { PixelName } from "@/components/pixel-name";
 import { ProjectList } from "@/components/project-list";
 import { VideoGallery } from "@/components/video-gallery";
 import {
-  CERTIFICATIONS, EMAIL, HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
+  CERTIFICATIONS, HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
 } from "@/lib/data";
 
 export default function Home() {
@@ -99,11 +99,7 @@ export default function Home() {
 
       <Contributions />
 
-      <section className="cta">
-        <h2 className="cta-title">Have something to design, build or edit?</h2>
-        <p className="lead">Internships, jobs and freelance work are all welcome.</p>
-        <CopyEmail href={`mailto:${EMAIL}`} className="btn btn-dark">Copy my email</CopyEmail>
-      </section>
+      <ContactCta />
     </Page>
   );
 }

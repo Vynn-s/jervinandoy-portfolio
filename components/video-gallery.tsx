@@ -71,7 +71,7 @@ export function VideoGallery({ limit, filters = false }: { limit?: number; filte
       {!VIDEOS.length && <p className="shot-note">Videos are on the way. These slots show where they will go.</p>}
       {VIDEOS.length > 0 && !videos.length && <p className="placeholder">No videos in this shape yet.</p>}
 
-      <dialog ref={dialog} className="player" aria-label={playing?.title} onClose={() => setPlaying(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()} data-lenis-prevent>
+      <dialog ref={dialog} className="player" aria-label={playing?.title} onClose={() => setPlaying(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         {playing && (
           <div className="player-body" style={ratio(playing.shape)}>
             {id ? (

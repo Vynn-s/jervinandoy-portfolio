@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { OPEN_COMMAND_MENU } from "@/components/command-menu";
+import { ContactButton } from "@/components/contact";
 import { NavIcons } from "@/components/icons";
 import { PixelName } from "@/components/pixel-name";
-import { COMMUNITY_LINKS, EMAIL, LOCATION, PROJECTS, SOCIAL_LINKS, STACK, TIMEZONE, VIDEOS, WORK_LINKS } from "@/lib/data";
+import { COMMUNITY_LINKS, LOCATION, PROJECTS, SOCIAL_LINKS, STACK, TIMEZONE, VIDEOS, WORK_LINKS } from "@/lib/data";
 
 type Item = { href: string; label: string; icon: keyof typeof NavIcons; pill?: string; count?: number };
 
@@ -42,7 +43,10 @@ export function toggleTheme() {
 const GROUPS: { title: string; items: Item[] }[] = [
   {
     title: "Explore",
-    items: [{ href: "/links", label: "Links", icon: "links", count: SOCIAL_LINKS.length + COMMUNITY_LINKS.length + WORK_LINKS.length }],
+    items: [
+      { href: "/", label: "Home", icon: "home" },
+      { href: "/links", label: "Links", icon: "links", count: SOCIAL_LINKS.length + COMMUNITY_LINKS.length + WORK_LINKS.length },
+    ],
   },
   {
     title: "Portfolio",
@@ -58,22 +62,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
 export function Sidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-      return;
-    }
-    setCopied(true);
-    clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), 2000);
-  };
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const isHome = pathname === "/";
   const shortcut = useSyncExternalStore(
     () => () => {},
     () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"),
@@ -93,19 +82,17 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Phone-only top bar with a menu button; shown on the home page only. */}
-      {isHome && (
+      {/* Phone-only top bar: menu and contact, on every page. */}
         <header className="mobile-bar">
           <button type="button" className="icon-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" /></svg>
           </button>
           <Link href="/" className="mobile-bar-name"><PixelName /></Link>
-          <span className="status mobile-bar-status"><span className="dot" />Available</span>
+          <ContactButton className="mobile-bar-contact"><span className="dot" />Contact</ContactButton>
         </header>
-      )}
       {open && <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" />}
 
-      <aside className={`sidebar${isHome ? "" : " sidebar-sub"}${open ? " is-open" : ""}`}>
+      <aside className={`sidebar${open ? " is-open" : ""}`}>
         <div className="sidebar-panel">
           <div className="sidebar-top">
             <Link href="/" className="sidebar-name"><PixelName /></Link>
@@ -113,26 +100,23 @@ export function Sidebar() {
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
             </button>
           </div>
-          <button type="button" className={`sidebar-cta${copied ? " is-copied" : ""}`} onClick={copyEmail} aria-live="polite">
-            {copied ? (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>
-            )}
-            <span className="sidebar-cta-label">{copied ? "Email copied" : "Contact"}</span>
+          <ContactButton className="sidebar-cta" onOpen={() => setOpen(false)}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>
+            <span className="sidebar-cta-label">Contact</span>
             <span className="sidebar-cta-dot" aria-label="Available" />
-          </button>
+          </ContactButton>
           <button
             type="button"
-            className="nav-link nav-search"
+            className="search-field"
+            aria-haspopup="dialog"
             onClick={() => {
               setOpen(false);
               window.dispatchEvent(new Event(OPEN_COMMAND_MENU));
             }}
           >
             <NavIcons.search />
-            Search
-            <kbd className="nav-count">{shortcut}</kbd>
+            Search pages…
+            <kbd>{shortcut}</kbd>
           </button>
           <nav aria-label="Main" className="nav">
             {GROUPS.map((group) => (
@@ -160,9 +144,9 @@ export function Sidebar() {
             <button type="button" className="foot-btn" onClick={toggleTheme} aria-label="Toggle dark mode">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75" /><path d="M8 2.25a5.75 5.75 0 010 11.5z" fill="currentColor" /></svg>
             </button>
-            <a href={`mailto:${EMAIL}`} className="foot-btn" aria-label="Email">
+            <ContactButton className="foot-btn" label="Contact" onOpen={() => setOpen(false)}>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>
-            </a>
+            </ContactButton>
             {WORK_LINKS.filter((l) => l.label === "LinkedIn").map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="foot-btn" aria-label="LinkedIn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
