@@ -16,11 +16,14 @@ Jervin Andoy's personal portfolio: a 4th-year BS Information Systems student wor
 Visitors should remember Jervin Andoy's UI/UX design most.
 
 ## Capabilities and Constraints
-- Single-page Next.js site: hero, about, skills, projects, video editing, certifications, contact.
-- Open: the owner has a design in mind, based on someone else's portfolio-creation skill. It has not been shared yet; ask for it before choosing a visual direction. Whether the current look, hero, or wording must be kept is undecided.
+- Next.js site: Home, Projects (with a page per project), Stack, About, Links.
+- Video editing is mentioned, with no gallery until real samples exist.
+
+## Brand Commitments
+- Visual design follows the owner's `floating-sidebar-portfolio` skill: monochrome with green only for availability, floating sidebar, one narrow column, light and dark themes, plain CSS.
 
 ## Evidence on Hand
-- CathedralFlow capstone, with stack and evaluation details (`src/app/page.tsx`).
+- CathedralFlow capstone, with stack and evaluation details (`lib/data.ts`).
 - AWS Certified AI Practitioner badge.
 - LinkedIn, GitHub, and email links.
-- Not yet available, do not fabricate: details for the inventory/sales, event scheduling, and volunteer design work; real video samples (current thumbnails are stock placeholders); resume.
+- Not yet available, do not fabricate: details for the inventory/sales, event scheduling, and volunteer design work; real video samples; resume, profile photo.

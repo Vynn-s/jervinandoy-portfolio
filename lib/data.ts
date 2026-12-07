@@ -1,0 +1,158 @@
+// All site content lives here.
+
+export const NAME = "Jervin Andoy";
+export const ROLE = "UI/UX and Web Developer";
+export const LOCATION = "Philippines";
+export const TIMEZONE = "GMT+8";
+export const EMAIL = "andoyjervin1@gmail.com";
+
+export const GITHUB_USERNAME = "Vynn-s";
+export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
+
+// The home headline. `emphasis` renders in the italic serif.
+export const HEADLINE = {
+  lead: "I design and build web systems that are",
+  emphasis: "easy to use.",
+};
+
+export const INTRO =
+  "A 4th-year BS Information Systems student focused on UI/UX, web development, IT support, and video editing.";
+
+export const NICHE = {
+  primary: "UI/UX design",
+  secondary: ["Web development", "Video editing"],
+};
+
+export const METRICS = [
+  { value: "4th year", label: "BS Information Systems" },
+  { value: "3+ yrs", label: "Video editing" },
+  { value: "01", label: "AWS certification" },
+];
+
+export const ABOUT_INTRO = [
+  "I'm a 4th-year BS Information Systems student, balancing academic systems work with personal development projects.",
+  "I care most about UI/UX: interface clarity, user flow, and visual structure. I also build for the web.",
+  "I have 3+ years of hobby-level freelance video editing, and I keep up a fitness discipline.",
+];
+
+export type WorkEntry = {
+  role: string;
+  company: string;
+  period: string;
+  bullets: string[];
+  tags: string[];
+};
+
+export const WORK: WorkEntry[] = [
+  {
+    role: "UI/UX Designer",
+    company: "Volunteer",
+    period: "",
+    bullets: ["Interface clarity, user flow, and visual structure"],
+    tags: ["UI/UX", "Design"],
+  },
+  {
+    role: "Video Editor",
+    company: "Freelance",
+    period: "3+ years",
+    bullets: [],
+    tags: ["Short-form edits", "Motion pacing"],
+  },
+];
+
+export const STACK: { category: string; items: string[] }[] = [
+  { category: "Design", items: ["UI/UX", "Wireframes", "Prototyping", "Responsive layouts"] },
+  { category: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"] },
+  { category: "Backend", items: ["Node.js", "Express", "REST APIs", "Role-based access"] },
+  { category: "Cloud / DB", items: ["AWS Cognito", "Supabase", "PostgreSQL", "Vercel", "Render"] },
+  { category: "Video", items: ["Freelance editing", "Short-form edits", "Motion pacing"] },
+];
+
+export const CERTIFICATIONS = [
+  {
+    title: "AWS Certified AI Practitioner",
+    issuer: "Amazon Web Services Training and Certification",
+    badge: "https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png",
+    url: "https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-practitioner",
+  },
+];
+
+export type LinkItem = { label: string; href: string; detail?: string; icon: IconName };
+export type IconName =
+  | "tiktok" | "instagram" | "facebook" | "x" | "threads" | "discord" | "linkedin" | "github" | "mail";
+
+export const SOCIAL_LINKS: LinkItem[] = [];
+export const COMMUNITY_LINKS: LinkItem[] = [];
+
+export const WORK_LINKS: LinkItem[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jervin-andoy-078498283/", icon: "linkedin" },
+  { label: "GitHub", href: GITHUB_URL, icon: "github", detail: `@${GITHUB_USERNAME}` },
+  { label: "Email", href: `mailto:${EMAIL}`, icon: "mail", detail: EMAIL },
+];
+
+export type ProjectKind = "client" | "personal";
+
+export type Project = {
+  slug: string;
+  kind: ProjectKind;
+  title: string;
+  summary: string;
+  tag?: string;
+  soon?: boolean; // shows a "Soon" pill after the title in lists
+  badge?: { label: string; tip?: string };
+  href?: string;
+  images?: string[]; // first image is the list thumbnail; all of them fill the detail carousel
+  imageNote?: string;
+  client?: { name: string; label?: string; href?: string; avatarSrc?: string };
+  details?: string[];
+  features?: string[];
+  highlights?: string[];
+  techStack?: { category: string; items: string[] }[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "cathedralflow",
+    kind: "personal",
+    title: "CathedralFlow",
+    summary: "Workflow automation for San Pedro Cathedral, Davao City",
+    tag: "Capstone",
+    client: { name: "Capstone project" },
+    details: [
+      "A governance-centered workflow automation system for San Pedro Cathedral, Davao City, built around role-based request processing and parish operations.",
+      "Built using Design Science Research and evaluated with ISO/IEC 25010, SUS, and TAM.",
+    ],
+    features: ["Requester, Parish Secretary, and Admin roles"],
+    techStack: [
+      { category: "Frontend", items: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Vercel"] },
+      { category: "Backend", items: ["Node.js", "Express", "AWS Cognito", "Supabase PostgreSQL", "Render"] },
+    ],
+  },
+  { slug: "inventory-sales-system", kind: "personal", title: "Inventory / Sales System", summary: "Details coming soon", tag: "Software", soon: true },
+  { slug: "group-event-scheduling", kind: "personal", title: "Group Event Scheduling System", summary: "Details coming soon", tag: "Software", soon: true },
+  {
+    slug: "rizal-digital-timeline",
+    kind: "personal",
+    title: "Rizal Digital Timeline",
+    summary: "A web timeline for a Jose Rizal subject",
+    tag: "Academic web",
+    client: { name: "Academic project" },
+    details: ["A web-based timeline project for a Jose Rizal subject, focused on presenting historical milestones in a clear digital format."],
+  },
+  {
+    slug: "volunteer-ui-ux",
+    kind: "personal",
+    title: "Volunteer UI/UX Design Role",
+    summary: "Interface clarity, user flow, and visual structure",
+    tag: "Design",
+    client: { name: "Design contribution" },
+    details: ["Volunteer design contribution focused on interface clarity, user flow, and visual structure."],
+  },
+];
+
+export function getProject(slug: string) {
+  return PROJECTS.find((p) => p.slug === slug);
+}
+
+// About page photo stack: add photos to public/about/ as 1.jpg ... 5.jpg (4:5 portrait). Hidden until one exists.
+export const ABOUT_PHOTOS: string[] = ["/about/1.jpg", "/about/2.jpg", "/about/3.jpg", "/about/4.jpg", "/about/5.jpg"];

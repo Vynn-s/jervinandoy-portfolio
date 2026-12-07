@@ -1,13 +1,13 @@
 # Jervin Andoy Portfolio
 
-A dark-mode personal portfolio for Jervin Andoy, showcasing software/web development, UI/UX work, certifications, and video editing samples.
+A light and dark personal portfolio for Jervin Andoy, showcasing UI/UX, web development, and certifications. Content lives in `lib/data.ts`.
 
 ## Tech Stack
 
 - Next.js App Router
 - TypeScript
-- Tailwind CSS
-- Framer Motion
+- Plain CSS (`app/globals.css`)
+- Lenis
 
 ## Development
 
