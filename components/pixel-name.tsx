@@ -45,7 +45,7 @@ export function PixelName() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setDone(true);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return void queueMicrotask(() => setDone(true));
     let step = 0, timer = 0, cancelled = false;
     const frame = () => {
       if (cancelled) return;

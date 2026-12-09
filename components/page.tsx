@@ -28,7 +28,7 @@ export function PageHeader({
   back?: { href: string; label: string };
 }) {
   return (
-    <header className="stack-v gap-24">
+    <header className="stack-v page-header">
       {back && (
         <Link href={back.href} className="back">
           <NavIcons.arrowLeft />

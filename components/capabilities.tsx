@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { NavIcons } from "@/components/icons";
-import { HEADLINE, NAME, PROJECTS } from "@/lib/data";
+import { HEADLINE, NAME, PROJECTS, VIDEOS } from "@/lib/data";
 
 const ROLES = ["Requester", "Parish Secretary", "Admin"];
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -61,9 +61,9 @@ export function Capabilities() {
           <div className="track track-audio"><i style={{ flex: 1 }} /></div>
           <span className="playhead" />
         </div>
-        <h3 className="tile-title">Video & motion</h3>
-        <p className="tile-text">3+ years of freelance editing: short-form cuts and motion pacing.</p>
-        <Link href="/work" className="tile-link">Open the gallery <NavIcons.arrowRight /></Link>
+        <h3 className="tile-title">Video editing</h3>
+        <p className="tile-text">3+ years of hobby-level freelance editing: short-form edits and motion pacing.</p>
+        {VIDEOS.length > 0 && <Link href="/work" className="tile-link">Watch the edits <NavIcons.arrowRight /></Link>}
       </article>
     </div>
   );

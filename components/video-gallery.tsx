@@ -10,8 +10,6 @@ const FILTERS = [
   { value: "wide", label: "Wide" },
   { value: "tall", label: "Vertical" },
 ] as const;
-// Shapes of the empty slots shown until VIDEOS has entries.
-const SLOTS: Video["shape"][] = ["wide", "tall", "wide", "tall", "wide", "tall", "wide", "tall"];
 
 const ratio = (shape: Video["shape"]) => ({ "--r": RATIO[shape] }) as CSSProperties;
 
@@ -31,7 +29,6 @@ export function VideoGallery({ limit, filters = false }: { limit?: number; filte
 
   const match = (shape: Video["shape"]) => filter === "all" || shape === filter;
   const videos = VIDEOS.filter((v) => match(v.shape)).slice(0, limit);
-  const slots = SLOTS.filter(match).slice(0, limit);
   const id = playing?.youtube ? youtubeId(playing.youtube) : null;
 
   const play = (video: Video) => {
@@ -52,23 +49,15 @@ export function VideoGallery({ limit, filters = false }: { limit?: number; filte
       )}
 
       <ul className="clips">
-        {VIDEOS.length
-          ? videos.map((v) => (
-              <li key={v.title} className="clip" style={ratio(v.shape)}>
-                <button type="button" className="clip-play" onClick={() => play(v)}>
-                  <Cover video={v} />
-                  <span className="clip-title">{v.title}</span>
-                </button>
-              </li>
-            ))
-          : slots.map((shape, i) => (
-              <li key={`${filter}-${i}`} className="clip clip-empty" style={ratio(shape)}>
-                <span className="clip-slot">Slot {String(i + 1).padStart(2, "0")}</span>
-                <span className="clip-shape">{shape === "wide" ? "16:9" : "9:16"}</span>
-              </li>
-            ))}
+        {videos.map((v) => (
+          <li key={v.title} className="clip" style={ratio(v.shape)}>
+            <button type="button" className="clip-play" onClick={() => play(v)}>
+              <Cover video={v} />
+              <span className="clip-title">{v.title}</span>
+            </button>
+          </li>
+        ))}
       </ul>
-      {!VIDEOS.length && <p className="shot-note">Videos are on the way. These slots show where they will go.</p>}
       {VIDEOS.length > 0 && !videos.length && <p className="placeholder">No videos in this shape yet.</p>}
 
       <dialog ref={dialog} className="player" aria-label={playing?.title} onClose={() => setPlaying(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()}>

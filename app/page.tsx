@@ -1,75 +1,76 @@
 import Link from "next/link";
+import "./styles/home.css";
 import { Capabilities } from "@/components/capabilities";
 import { Contributions } from "@/components/contributions";
-import { ContactCta } from "@/components/contact";
+import { ContactButton, ContactCta } from "@/components/contact";
+import { NavIcons } from "@/components/icons";
 import { Page } from "@/components/page";
 import { PixelName } from "@/components/pixel-name";
-import { ProjectList } from "@/components/project-list";
+import { HomeProjects } from "@/components/project-list";
 import { VideoGallery } from "@/components/video-gallery";
 import {
-  CERTIFICATIONS, HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
+  CERTIFICATIONS, HEADLINE, INTRO, LOCATION, PROJECTS, ROLE, STACK, TIMEZONE, VIDEOS,
 } from "@/lib/data";
 
 export default function Home() {
   return (
     <Page>
-      <section className="stack-v gap-40">
+      <section className="hero">
         <div className="identity">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/avatar.svg" alt={NAME} className="avatar" />
+          <img src="/avatar.svg" alt="" className="avatar" />
           <div className="stack-v" style={{ gap: 2 }}>
             <span className="identity-name"><PixelName /></span>
-            <span className="identity-role">{ROLE} · {LOCATION}</span>
+            <span className="identity-role">{ROLE}</span>
           </div>
         </div>
 
         <h1 className="page-title">
-          {HEADLINE.lead} <span className="serif">{HEADLINE.emphasis}</span>
+          {HEADLINE.lead}{" "}
+          <span className="accent-text spec">
+            {HEADLINE.emphasis}
+            <span className="spec-box" aria-hidden="true"><i>Figtree · Accent</i></span>
+          </span>
         </h1>
 
         <p className="lead">
           {INTRO} <Link href="/about" className="underline">More about me</Link>
         </p>
+        <p className="hero-facts">
+          <span>3+ years of hobby-level freelance editing</span>
+          <span>{CERTIFICATIONS[0].title}</span>
+          <span>{LOCATION} ({TIMEZONE})</span>
+        </p>
 
-        <div className="niche">
-          <span className="label">Current focus</span>
-          <span className="chip chip-dark"><span className="dot" />{NICHE.primary}</span>
-          {NICHE.secondary.map((n) => (
-            <span key={n} className="chip chip-light">{n}</span>
-          ))}
-        </div>
-
-        <div className="metrics">
-          {METRICS.map((m) => (
-            <div key={m.label} className="stack-v gap-4">
-              <span className="metric-value">{m.value}</span>
-              <span className="metric-label">{m.label}</span>
-            </div>
-          ))}
+        <div className="hero-actions">
+          <ContactButton className="btn btn-dark">Contact me</ContactButton>
+          <a href="#work" className="btn btn-light">See the work</a>
         </div>
       </section>
 
-      <section className="breakout stack-v gap-16">
-        <h2 className="label">What I do</h2>
+      <section id="work" className="home-sec" style={{ scrollMarginTop: 24 }}>
+        <HomeProjects projects={PROJECTS.filter((p) => !p.soon)} />
+      </section>
+
+      <section className="breakout home-sec">
+        <h2 className="section-title">What I do</h2>
         <Capabilities />
       </section>
 
-      <section id="work" className="stack-v gap-56">
-        <ProjectList title="Projects" projects={PROJECTS} />
-      </section>
+      {VIDEOS.length > 0 && (
+        <section className="breakout home-sec">
+          <div className="section-head">
+            <h2 className="section-title">Video &amp; motion</h2>
+            <Link href="/work" className="home-more">View all</Link>
+          </div>
+          <VideoGallery limit={4} />
+        </section>
+      )}
 
-      <section className="breakout stack-v gap-16">
+      <section className="home-sec home-stack">
         <div className="section-head">
-          <h2 className="label">Video &amp; motion</h2>
-          <Link href="/work" className="count">View all</Link>
-        </div>
-        <VideoGallery limit={4} />
-      </section>
-
-      <section className="stack-v gap-16">
-        <div className="section-head">
-          <h2 className="label">Stack</h2>
-          <Link href="/stack" className="count">View all</Link>
+          <h2 className="section-title">Stack</h2>
+          <Link href="/stack" className="home-more">Full stack <NavIcons.arrowRight /></Link>
         </div>
         <div className="stack-v">
           {STACK.map((g) => (
@@ -78,20 +79,15 @@ export default function Home() {
               <span>{g.items.join(", ")}</span>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="stack-v gap-16">
-        <h2 className="label">Certification</h2>
-        <div className="stack-v">
           {CERTIFICATIONS.map((c) => (
-            <a key={c.title} href={c.url} target="_blank" rel="noreferrer" className="row">
+            <a key={c.title} href={c.url} target="_blank" rel="noreferrer" className="home-cert">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.badge} alt="" className="thumb" style={{ objectFit: "contain", objectPosition: "center" }} />
+              <img src={c.badge} alt="" loading="lazy" decoding="async" />
               <span className="row-body">
                 <span className="row-title">{c.title}</span>
                 <span className="row-sub">{c.issuer}</span>
               </span>
+              <NavIcons.arrowUpRight />
             </a>
           ))}
         </div>

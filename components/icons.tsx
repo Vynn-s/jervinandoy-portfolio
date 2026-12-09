@@ -24,6 +24,11 @@ export const NavIcons = {
   search: () => <Stroke><circle cx="7" cy="7" r="4.25" /><path d="m10.25 10.25 3.25 3.25" /></Stroke>,
   arrowLeft: () => <Stroke><path d="M13 8H3M7 4L3 8l4 4" /></Stroke>,
   arrowRight: () => <Stroke><path d="M3 8h10M9 4l4 4-4 4" /></Stroke>,
+  sun: () => <Stroke><circle cx="8" cy="8" r="2.75" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.05 1.05M11.55 11.55l1.05 1.05M3.4 12.6l1.05-1.05M11.55 4.45l1.05-1.05" /></Stroke>,
+  moon: () => <Stroke><path d="M13.25 9.4A5.5 5.5 0 0 1 6.6 2.75a5.5 5.5 0 1 0 6.65 6.65z" /></Stroke>,
+  copy: () => <Stroke><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></Stroke>,
+  check: () => <Stroke><path d="m3 8.5 3.25 3.25L13 4.75" /></Stroke>,
+  mail: () => <Stroke><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></Stroke>,
   arrowUpRight: () => <Stroke><path d="M5 11l6-6M6 5h5v5" /></Stroke>,
 };
 

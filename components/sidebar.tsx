@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { OPEN_COMMAND_MENU } from "@/components/command-menu";
 import { ContactButton } from "@/components/contact";
 import { NavIcons } from "@/components/icons";
@@ -62,6 +62,8 @@ const GROUPS: { title: string; items: Item[] }[] = [
 export function Sidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const drawer = useRef<HTMLElement>(null);
+  const menuBtn = useRef<HTMLButtonElement>(null);
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const shortcut = useSyncExternalStore(
     () => () => {},
@@ -78,21 +80,52 @@ export function Sidebar() {
   }, []);
 
   // Close the phone drawer after navigating.
-  useEffect(() => setOpen(false), [pathname]);
+  const [seen, setSeen] = useState(pathname);
+  if (seen !== pathname) {
+    setSeen(pathname);
+    setOpen(false);
+  }
+
+  // Open drawer: lock page scroll, close on Escape, keep Tab inside it, and hand focus back on close.
+  useEffect(() => {
+    if (!open) return;
+    const trigger = menuBtn.current;
+    const panel = drawer.current!;
+    const focusable = () => [...panel.querySelectorAll<HTMLElement>("a[href], button")].filter((el) => el.offsetParent !== null);
+    focusable()[0]?.focus();
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      const first = items[0], last = items[items.length - 1];
+      const edge = e.shiftKey ? first : last;
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      trigger?.focus();
+    };
+  }, [open]);
 
   return (
     <>
       {/* Phone-only top bar: menu and contact, on every page. */}
         <header className="mobile-bar">
-          <button type="button" className="icon-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+          <button ref={menuBtn} type="button" className="icon-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded={open} onClick={() => setOpen(true)}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" /></svg>
           </button>
           <Link href="/" className="mobile-bar-name"><PixelName /></Link>
           <ContactButton className="mobile-bar-contact"><span className="dot" />Contact</ContactButton>
         </header>
-      {open && <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" />}
+      <div className={`scrim${open ? " is-open" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
 
-      <aside className={`sidebar${open ? " is-open" : ""}`}>
+      <aside ref={drawer} id="sidebar" className={`sidebar${open ? " is-open" : ""}`}>
         <div className="sidebar-panel">
           <div className="sidebar-top">
             <Link href="/" className="sidebar-name"><PixelName /></Link>
@@ -103,7 +136,7 @@ export function Sidebar() {
           <ContactButton className="sidebar-cta" onOpen={() => setOpen(false)}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>
             <span className="sidebar-cta-label">Contact</span>
-            <span className="sidebar-cta-dot" aria-label="Available" />
+            <span className="sidebar-cta-dot" role="img" aria-label="Available for work" />
           </ContactButton>
           <button
             type="button"
@@ -141,8 +174,9 @@ export function Sidebar() {
               <span className="sidebar-foot-place">{LOCATION}</span>
               <span>{TIMEZONE}</span>
             </div>
-            <button type="button" className="foot-btn" onClick={toggleTheme} aria-label="Toggle dark mode">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75" /><path d="M8 2.25a5.75 5.75 0 010 11.5z" fill="currentColor" /></svg>
+            <button type="button" className="foot-btn theme-btn" onClick={toggleTheme} aria-label="Toggle dark mode">
+              <span className="theme-sun"><NavIcons.sun /></span>
+              <span className="theme-moon"><NavIcons.moon /></span>
             </button>
             <ContactButton className="foot-btn" label="Contact" onOpen={() => setOpen(false)}>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>

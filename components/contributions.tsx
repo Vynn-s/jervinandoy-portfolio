@@ -24,25 +24,17 @@ function toWeeks(days: Day[]) {
   return weeks.slice(-52);
 }
 
-// Empty grid used until a GitHub username is set or when the API is unreachable.
-function emptyWeeks(): Day[][] {
-  return Array.from({ length: 52 }, (_, w) =>
-    Array.from({ length: 7 }, (_, d) => ({ date: `${w}-${d}`, count: 0, level: 0 })),
-  );
-}
-
 export async function Contributions() {
   const data = await load();
-  const weeks = data ? toWeeks(data.days) : emptyWeeks();
+  if (!data) return null;
+  const weeks = toWeeks(data.days);
 
   return (
-    <section className="stack-v gap-16">
+    <section className="home-sec">
       <div className="section-head">
-        <h2 className="label">GitHub</h2>
-        <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="count" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-          {data
-            ? `${data.total.toLocaleString()} contributions in the last year`
-            : "Add your GitHub username in lib/data.ts"}
+        <h2 className="section-title">GitHub</h2>
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="count count-link" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+          {`${data.total.toLocaleString()} contributions in the last year`}
           <NavIcons.arrowUpRight />
         </a>
       </div>
@@ -50,7 +42,7 @@ export async function Contributions() {
         {weeks.map((week, i) => (
           <div key={i} className="graph-week">
             {week.map((day) => (
-              <div key={day.date} className={`graph-day${day.level ? ` l${Math.min(day.level, 4)}` : ""}`} title={data ? `${day.count} on ${day.date}` : undefined} />
+              <div key={day.date} className={`graph-day${day.level ? ` l${Math.min(day.level, 4)}` : ""}`} title={`${day.count} on ${day.date}`} />
             ))}
           </div>
         ))}

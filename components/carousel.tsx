@@ -22,7 +22,7 @@ export function Carousel({ images, alt }: { images: string[]; alt: string }) {
       >
         {images.map((src) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={src} alt={alt} className="shot" />
+          <img key={src} src={src} alt={alt} className="shot" loading="lazy" decoding="async" />
         ))}
       </div>
       {images.length > 1 && (

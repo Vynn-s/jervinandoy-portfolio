@@ -54,6 +54,13 @@ export function ContactDialog({ resume }: { resume: boolean }) {
     return () => window.removeEventListener(OPEN_CONTACT, open);
   }, []);
 
+  // The confirmation fades back to "Copy" after a moment.
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2200);
+    return () => clearTimeout(t);
+  }, [copied]);
+
   const copy = () =>
     navigator.clipboard?.writeText(EMAIL).then(
       () => setCopied(true),
@@ -72,8 +79,12 @@ export function ContactDialog({ resume }: { resume: boolean }) {
       <div className="contact-body">
         <h2 id="contact-title" className="contact-title">Contact me</h2>
         <div className="contact-address">
-          <span ref={address}>{EMAIL}</span>
-          <button type="button" className="contact-copy" onClick={copy} aria-live="polite">{copied ? "Copied" : "Copy"}</button>
+          <span ref={address} className="contact-email">{EMAIL}</span>
+          <button type="button" className="contact-copy" onClick={copy} data-copied={copied || undefined}>
+            {copied ? <NavIcons.check /> : <NavIcons.copy />}
+            {copied ? "Copied" : "Copy"}
+          </button>
+          <span className="sr-only" role="status">{copied ? "Email address copied" : ""}</span>
         </div>
         <div className="contact-actions">
           <a href={GMAIL} target="_blank" rel="noreferrer" className="btn btn-dark">Open in Gmail</a>

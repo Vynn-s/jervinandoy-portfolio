@@ -15,7 +15,7 @@ export const RESUME_PATH = "/resume.pdf";
 export const GITHUB_USERNAME = "Vynn-s";
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
-// The home headline. `emphasis` renders in the italic serif.
+// The home headline. `emphasis` renders in the accent colour.
 export const HEADLINE = {
   lead: "I design and build web systems that are",
   emphasis: "easy to use.",
@@ -23,17 +23,6 @@ export const HEADLINE = {
 
 export const INTRO =
   "A 4th-year BS Information Systems student focused on UI/UX, web development, IT support, and video editing.";
-
-export const NICHE = {
-  primary: "UI/UX design",
-  secondary: ["Web development", "Video editing"],
-};
-
-export const METRICS = [
-  { value: "4th year", label: "BS Information Systems" },
-  { value: "3+ yrs", label: "Video editing" },
-  { value: "01", label: "AWS certification" },
-];
 
 export const ABOUT_INTRO = [
   "I'm a 4th-year BS Information Systems student, balancing academic systems work with personal development projects.",
@@ -59,7 +48,7 @@ export const WORK: WorkEntry[] = [
   },
   {
     role: "Video Editor",
-    company: "Freelance",
+    company: "Freelance, hobby-level",
     period: "3+ years",
     bullets: [],
     tags: ["Short-form edits", "Motion pacing"],
@@ -124,7 +113,12 @@ export type Project = {
   details?: string[];
   features?: string[];
   highlights?: string[];
-  techStack?: { category: string; items: string[] }[];
+  techStack?: { category: string; items: string[]; host?: string }[];
+  // Case-study fields. Every section below appears on the project page only once it is filled in.
+  role?: string; // your part in it, e.g. "UI/UX design and front-end build"
+  outcomes?: string[]; // real results only, e.g. evaluation scores or what changed for the users
+  method?: { name: string; note: string; lenses?: { name: string; asks: string; measures: string }[] };
+  flow?: { role: string; action: string; state: string }[]; // how one request moves between roles
 };
 
 export const PROJECTS: Project[] = [
@@ -135,15 +129,33 @@ export const PROJECTS: Project[] = [
     summary: "Workflow automation for San Pedro Cathedral, Davao City",
     tag: "Capstone",
     client: { name: "Capstone project" },
+    // TO FILL IN, Jervin: put screenshots in public/projects/cathedralflow/ and list them in `images`
+    // (a "Screens" carousel appears under the flow), set `role` to your part in the build, and add real
+    // `outcomes` (for example your SUS score or TAM findings). Leave out anything you cannot back up.
     details: [
       "A governance-centered workflow automation system for San Pedro Cathedral, Davao City, built around role-based request processing and parish operations.",
       "Built using Design Science Research and evaluated with ISO/IEC 25010, SUS, and TAM.",
     ],
     features: ["Requester, Parish Secretary, and Admin roles"],
     techStack: [
-      { category: "Frontend", items: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Vercel"] },
-      { category: "Backend", items: ["Node.js", "Express", "AWS Cognito", "Supabase PostgreSQL", "Render"] },
+      { category: "Interface", items: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui"], host: "Vercel" },
+      { category: "API", items: ["Node.js", "Express"], host: "Render" },
+      { category: "Identity and data", items: ["AWS Cognito", "Supabase PostgreSQL"] },
     ],
+    flow: [
+      { role: "Requester", action: "Submits a request", state: "Submitted" },
+      { role: "Parish Secretary", action: "Reviews the details", state: "In review" },
+      { role: "Admin", action: "Gives final approval", state: "Approved" },
+    ],
+    method: {
+      name: "Design Science Research",
+      note: "A research method for building an artifact that answers a real problem, then evaluating that artifact against the problem it was made for.",
+      lenses: [
+        { name: "ISO/IEC 25010", asks: "Is it well built?", measures: "The international model of software product quality: functional suitability, reliability, security, maintainability and related characteristics." },
+        { name: "SUS", asks: "Is it easy to use?", measures: "The System Usability Scale, a ten-item questionnaire that gives a standard, comparable read on perceived usability." },
+        { name: "TAM", asks: "Will people adopt it?", measures: "The Technology Acceptance Model, which looks at perceived usefulness and perceived ease of use to explain whether people take up a system." },
+      ],
+    },
   },
   { slug: "inventory-sales-system", kind: "personal", title: "Inventory / Sales System", summary: "Details coming soon", tag: "Software", soon: true },
   { slug: "group-event-scheduling", kind: "personal", title: "Group Event Scheduling System", summary: "Details coming soon", tag: "Software", soon: true },

@@ -1,0 +1,175 @@
+/* Project case study: header facts, the authored CathedralFlow screen, the role flow, method, stack, next link.
+   Tokens come from globals.css. Filled surfaces opt out of the column's text halo. */
+.cs-header { display: flex; flex-direction: column; gap: 20px; }
+.cs-header .back { align-self: flex-start; margin-bottom: 4px; }
+.cs-summary { font-size: 19px; color: var(--ink-2); max-width: 46ch; }
+
+.cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); margin: 8px 0 0; border-block: 1px solid var(--line); }
+.cs-facts > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 14px 0; }
+.cs-facts > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.cs-facts dt { font-size: 13px; color: var(--muted); }
+.cs-facts dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+
+.cs-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-section { display: flex; flex-direction: column; gap: 16px; }
+.cs-sub { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.cs-accent { color: var(--accent); }
+.cs-caption { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- hero: an authored CathedralFlow screen ---------- */
+.cs-hero { margin: 0; display: flex; flex-direction: column; gap: 12px; container-type: inline-size; }
+.cf {
+  --cf-pad: 14px;
+  overflow: hidden; border-radius: 16px; background: var(--surface); color: var(--ink); text-shadow: none;
+  font-size: 12.5px; line-height: 1.35; user-select: none;
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--highlight), 0 1px 2px rgba(17, 17, 19, 0.05), 0 24px 56px -12px rgba(17, 17, 19, 0.16);
+}
+.cf-bar { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 var(--cf-pad); border-bottom: 1px solid var(--line); }
+.cf-brand { display: flex; align-items: center; gap: 8px; width: 150px; flex-shrink: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+.cf-brand svg { color: var(--accent); }
+.cf-search { flex: 1; max-width: 280px; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--hover); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.cf-user { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.cf-avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; }
+
+.cf-body { display: grid; grid-template-columns: 164px minmax(0, 1fr) 236px; min-height: 340px; }
+.cf-side { display: flex; flex-direction: column; gap: 2px; padding: var(--cf-pad) 10px; border-right: 1px solid var(--line); background: light-dark(#fafaf9, #161619); }
+.cf-view { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 10px; border-radius: 8px; color: var(--ink-2); }
+.cf-view.is-current { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.cf-count { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cf-view.is-current .cf-count { color: inherit; }
+
+.cf-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: var(--cf-pad) var(--cf-pad) var(--cf-pad) 18px; }
+.cf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cf-title { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.cf-tabs { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); }
+.cf-tabs span { padding: 4px 10px; border-radius: 6px; color: var(--muted); }
+.cf-tabs .is-current { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(17, 17, 19, 0.1); }
+
+.cf-table { display: flex; flex-direction: column; }
+.cf-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px; align-items: center; gap: 12px; min-height: 50px; padding: 0 10px; border-top: 1px solid var(--line); border-radius: 0; }
+.cf-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf-row-head { min-height: 30px; border-top: 0; font-size: 11.5px; color: var(--muted); }
+.cf-row.is-selected { border-radius: 8px; border-color: transparent; background: var(--accent-soft); }
+.cf-row.is-selected + .cf-row { border-color: transparent; }
+.cf-type { font-weight: 500; }
+.cf-type small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.cf-when-inline { display: none; }
+.cf-col-when { color: var(--muted); }
+.cf-col-when { font-variant-numeric: tabular-nums; }
+.cf-status { justify-self: start; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cf-status.is-new { color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.cf-status.is-in { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.cf-status.is-approved { color: var(--muted); }
+
+.cf-detail { display: flex; flex-direction: column; gap: 6px; padding: var(--cf-pad) 16px; border-left: 1px solid var(--line); }
+.cf-detail-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.cf-detail-sub { color: var(--muted); }
+.cf-steps { list-style: none; margin: 12px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.cf-steps li { position: relative; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.cf-steps li::before { content: ""; width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); background: var(--surface); }
+.cf-steps li + li::after { content: ""; position: absolute; left: 4.5px; bottom: calc(100% - 1px); height: 10px; width: 1px; background: var(--line-strong); }
+.cf-steps .is-done { color: var(--ink-2); }
+.cf-steps .is-done::before { background: var(--accent); box-shadow: none; }
+.cf-steps .is-current { color: var(--ink); font-weight: 500; }
+.cf-steps .is-current::before { box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 3px var(--accent-soft); }
+.cf-fields { margin: 8px 0 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.cf-fields div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cf-fields dt { color: var(--muted); }
+.cf-fields dd { margin: 0; font-weight: 500; text-align: right; }
+.cf-actions { margin-top: auto; padding-top: 14px; display: flex; gap: 6px; }
+.cf-btn { flex: 1; display: grid; place-items: center; height: 32px; padding: 0 10px; border-radius: 8px; font-weight: 500; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cf-btn-primary { flex: 1.6; background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+/* Narrower: the detail pane goes, then the sidebar, and each row folds its requester and time under the title. */
+@container (max-width: 760px) {
+  .cf-body { grid-template-columns: 148px minmax(0, 1fr); }
+  .cf-detail { display: none; }
+  .cf-user-role { display: none; }
+}
+@container (max-width: 560px) {
+  .cf { font-size: 12px; --cf-pad: 12px; }
+  .cf-body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cf-side, .cf-search, .cf-col-when, .cf-row-head { display: none; }
+  .cf-when-inline { display: inline; }
+  .cf-row { grid-template-columns: minmax(0, 1fr) auto; min-height: 52px; }
+  .cf-row-head + .cf-row { border-top: 0; }
+  .cf-main { padding-left: var(--cf-pad); }
+}
+
+/* ---------- role flow: a request handed from role to role ---------- */
+.cs-flow { --gap: 16px; margin: 8px 0 0; container-type: inline-size; }
+.cs-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.cs-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.cs-flow-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 2px rgba(17, 17, 19, 0.06); }
+.cs-flow-text { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cs-flow-role { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.cs-flow-action { font-size: 14px; color: var(--ink-body); line-height: 1.45; }
+.cs-flow-state { margin-top: 6px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--ink-2); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); text-shadow: none; }
+/* Connector from this step's icon to the next one's, drawn as a track with an accent fill on top. */
+.cs-flow li:not(:last-child)::after {
+  content: ""; position: absolute; top: 21px; left: calc(50% + 30px); width: calc(100% + var(--gap) - 60px); height: 2px; border-radius: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0 100%, var(--line-strong);
+}
+
+@container (max-width: 520px) {
+  .cs-flow ol { grid-template-columns: 1fr; --gap: 28px; }
+  .cs-flow li { flex-direction: row; align-items: flex-start; text-align: left; }
+  .cs-flow-text { align-items: flex-start; padding-top: 2px; }
+  .cs-flow li:not(:last-child)::after { top: 52px; left: 21px; width: 2px; height: auto; bottom: calc(8px - var(--gap)); background-size: 100% 0; }
+}
+
+/* Motion explains the hand-off: each role lights up in turn and the line fills towards the next. Static otherwise. */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-flow li { --delay: calc(var(--i) * 2s); }
+  .cs-flow-icon, .cs-flow-state { animation: cs-turn 6s var(--delay) cubic-bezier(0.16, 1, 0.3, 1) 2 forwards; }
+  .cs-flow li:not(:last-child)::after { animation: cs-fill-x 6s var(--delay) 2 forwards; }
+  @container (max-width: 520px) { .cs-flow li:not(:last-child)::after { animation-name: cs-fill-y; } }
+}
+@keyframes cs-turn {
+  0%, 34%, 100% { background: var(--surface); color: var(--ink-2); }
+  4%, 28% { background: var(--accent); color: var(--on-accent); }
+}
+@keyframes cs-fill-x { 0%, 12% { background-size: 0 100%, auto; } 33%, 40% { background-size: 100% 100%, auto; } 52%, 100% { background-size: 100% 100%, auto; opacity: 0.35; } }
+@keyframes cs-fill-y { 0%, 12% { background-size: 100% 0, auto; } 33%, 40% { background-size: 100% 100%, auto; } 52%, 100% { background-size: 100% 100%, auto; opacity: 0.35; } }
+
+/* ---------- method: three lenses ---------- */
+.cs-lenses { margin: 0; display: flex; flex-direction: column; }
+.cs-lenses > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.cs-lenses > div:last-child { border-bottom: 1px solid var(--line); }
+.cs-lenses dt { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; }
+.cs-lenses dd { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.6; color: var(--ink-body); }
+.cs-asks { font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+
+/* ---------- built with: one panel, a column per layer ---------- */
+.cs-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-radius: 16px; background: var(--surface); text-shadow: none; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(17, 17, 19, 0.04); overflow: hidden; }
+.cs-layer { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 20px; box-shadow: -1px 0 0 var(--line); }
+.cs-layer h3 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+.cs-layer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-host { margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* ---------- unfinished project ---------- */
+.cs-pending { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 16px; border: 1px dashed var(--line-strong); }
+
+/* ---------- next project ---------- */
+.cs-next { display: flex; align-items: center; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cs-next-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cs-next-title { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; transition: color 160ms ease; }
+.cs-next-sum { font-size: 15px; color: var(--ink-body); }
+.cs-next-go { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background 160ms ease, color 160ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.cs-next:hover .cs-next-title { color: var(--accent); }
+.cs-next:hover .cs-next-go { background: var(--accent); color: var(--on-accent); transform: translateX(4px); box-shadow: none; }
+
+@media (max-width: 900px) {
+  .cs-summary { font-size: 17px; }
+  .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .cs-facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .cs-lenses > div { grid-template-columns: 1fr; gap: 6px; }
+  .cs-stack { grid-template-columns: 1fr; }
+  .cs-layer { box-shadow: 0 -1px 0 var(--line); }
+  .cs-pending { padding: 22px 20px; }
+  .cs-next-title { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-next-go { transition: none; }
+}

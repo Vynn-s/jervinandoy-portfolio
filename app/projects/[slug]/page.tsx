@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Carousel } from "@/components/carousel";
+import { QueueMockup } from "@/components/case-study/queue-mockup";
+import { RoleFlow } from "@/components/case-study/role-flow";
 import { NavIcons } from "@/components/icons";
-import { Page, PageHeader } from "@/components/page";
-import { PROJECTS, getProject } from "@/lib/data";
+import { Page } from "@/components/page";
+import { PROJECTS, getProject, type Project } from "@/lib/data";
+import "@/app/styles/case-study.css";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -12,7 +16,43 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return { title: project?.title ?? "Project" };
+  return { title: project?.title ?? "Project", description: project?.soon ? undefined : project?.summary, ...(project?.soon && { robots: { index: false } }) };
+}
+
+// The next finished project in list order, wrapping round; unfinished ones are skipped.
+function nextProject(slug: string) {
+  const i = PROJECTS.findIndex((p) => p.slug === slug);
+  const ordered = [...PROJECTS.slice(i + 1), ...PROJECTS.slice(0, i)];
+  return ordered.find((p) => !p.soon);
+}
+
+function Facts({ project }: { project: Project }) {
+  const facts: [string, string][] = [
+    ["Type", [project.client?.label ?? project.client?.name ?? project.tag, project.badge?.label].filter(Boolean).join(" · ")],
+    ["My role", project.role ?? ""],
+    ["Method", project.method?.name ?? ""],
+    ["Status", project.soon ? "Case study in progress" : ""],
+  ];
+  return (
+    <dl className="cs-facts">
+      {facts.filter(([, v]) => v).map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Section({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
+  return (
+    <section className="cs-section">
+      <h2 className="section-title">{title}</h2>
+      {intro && <p className="lead">{intro}</p>}
+      {children}
+    </section>
+  );
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,98 +60,149 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProject(slug);
   if (!project) notFound();
 
-  const hasContent = Boolean(project.details?.length || project.features?.length || project.images?.length);
+  const next = nextProject(project.slug);
+  // A single detail line only repeats the summary shown in the header.
+  const overview = project.details && project.details.length > 1 ? project.details : undefined;
+  const flagship = PROJECTS.find((p) => p.method && p.slug !== project.slug);
+  const links = [
+    project.client?.href && { href: project.client.href, label: "Visit" },
+    project.href && { href: project.href, label: "Landing page" },
+  ].filter((l): l is { href: string; label: string } => Boolean(l));
 
   return (
     <Page>
-      <PageHeader
-        back={{ href: "/projects", label: "All projects" }}
-        title={project.title}
-        intro={project.summary}
-      />
-
-      <div className="stack-v gap-40">
-        {(project.tag || project.client || project.href) && (
-          <div className="client">
-            {project.client?.avatarSrc && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={project.client.avatarSrc} alt="" />
-            )}
-            <div className="row-body">
-              <span className="row-title">{project.client?.label ?? project.client?.name ?? (project.kind === "client" ? "Client project" : "Personal project")}</span>
-              {project.tag && (
-                <span className="row-sub">
-                  {project.tag}
-                  {project.badge && (
-                    <span className="soon" tabIndex={project.badge.tip ? 0 : undefined}>
-                      {project.badge.label}
-                      {project.badge.tip && <span role="tooltip" className="tip">{project.badge.tip}</span>}
-                    </span>
-                  )}
-                </span>
-              )}
-            </div>
-            {project.client?.href && (
-              <a href={project.client.href} target="_blank" rel="noreferrer" className="back">
-                Visit <NavIcons.arrowUpRight />
+      <header className="cs-header">
+        <Link href="/projects" className="back">
+          <NavIcons.arrowLeft />
+          All projects
+        </Link>
+        <h1 className="page-title">{project.title}</h1>
+        {!project.soon && <p className="lead cs-summary">{project.summary}</p>}
+        <Facts project={project} />
+        {links.length > 0 && (
+          <div className="cs-links">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="btn btn-light">
+                {l.label} <NavIcons.arrowUpRight />
               </a>
-            )}
-            {project.href && (
-              <a href={project.href} target="_blank" rel="noreferrer" className="back">
-                Landing page <NavIcons.arrowUpRight />
-              </a>
-            )}
+            ))}
           </div>
         )}
+      </header>
 
-        {project.images?.length ? (
-          <div className="gallery">
-            <Carousel images={project.images} alt={`${project.title} screenshot`} />
-            {project.imageNote && <p className="shot-note">{project.imageNote}</p>}
-          </div>
-        ) : project.imageNote ? (
-          <p className="placeholder">{project.imageNote}</p>
-        ) : null}
+      {project.soon ? (
+        <section className="cs-pending">
+          <h2 className="section-title">This write-up is still being put together.</h2>
+          <p className="lead">
+            It will cover the problem, the design decisions and the screens once they are ready to share.
+            {flagship && " In the meantime, the " + flagship.title + " case study shows the full process, from user roles to evaluation."}
+          </p>
+          {flagship && (
+            <Link href={`/projects/${flagship.slug}`} className="btn btn-dark" style={{ alignSelf: "flex-start" }}>
+              Read the {flagship.title} case study <NavIcons.arrowRight />
+            </Link>
+          )}
+        </section>
+      ) : (
+        <>
+          {project.slug === "cathedralflow" && <QueueMockup />}
 
-        {project.details?.length ? (
-          <section className="stack-v gap-16">
-            <h2 className="label">Overview</h2>
-            {project.details.map((p, i) => (
-              <p key={i} className="lead">{p}</p>
-            ))}
-          </section>
-        ) : null}
+          {overview ? (
+            <Section title="Overview">
+              {overview.map((p, i) => <p key={i} className="lead">{p}</p>)}
+            </Section>
+          ) : null}
 
-        {project.features?.length ? (
-          <section className="stack-v gap-16">
-            <h2 className="label">Features</h2>
-            <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
-          </section>
-        ) : null}
+          {project.flow?.length ? (
+            <Section
+              title="How a request moves"
+              intro={`Requests are processed by role: ${project.flow.map((s) => s.role).join(", ")}. Stage names below are illustrative.`}
+            >
+              <RoleFlow steps={project.flow} />
+            </Section>
+          ) : project.features?.length ? (
+            <Section title="Features">
+              <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
+            </Section>
+          ) : null}
 
-        {project.highlights?.length ? (
-          <section className="stack-v gap-16">
-            <h2 className="label">Highlights</h2>
-            <ul className="bullets">{project.highlights.map((f) => <li key={f}>{f}</li>)}</ul>
-          </section>
-        ) : null}
+          {project.images?.length ? (
+            <section className="cs-section breakout">
+              <h2 className="section-title">Screens</h2>
+              <div className="gallery">
+                <Carousel images={project.images} alt={`${project.title} screenshot`} />
+                {project.imageNote && <p className="shot-note">{project.imageNote}</p>}
+              </div>
+            </section>
+          ) : null}
 
-        {project.techStack?.length ? (
-          <section className="stack-v gap-16">
-            <h2 className="label">Built with</h2>
-            <div className="stack-v">
-              {project.techStack.map((g) => (
-                <div key={g.category} className="kv">
-                  <span>{g.category}</span>
-                  <span>{g.items.join(", ")}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
+          {project.highlights?.length ? (
+            <Section title="Highlights">
+              <ul className="bullets">{project.highlights.map((f) => <li key={f}>{f}</li>)}</ul>
+            </Section>
+          ) : null}
 
-        {!hasContent && <p className="placeholder">Write-up coming soon.</p>}
-      </div>
+          {project.method && (
+            <Section title="Method">
+              <p className="lead">
+                Built with <span className="cs-accent">{project.method.name}</span>. {project.method.note}
+              </p>
+              {project.method.lenses?.length ? (
+                <>
+                  <p className="cs-sub">Evaluated through {project.method.lenses.length} lenses:</p>
+                  <dl className="cs-lenses">
+                    {project.method.lenses.map((l) => (
+                      <div key={l.name}>
+                        <dt>{l.name}</dt>
+                        <dd>
+                          <span className="cs-asks">{l.asks}</span>
+                          {l.measures}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : null}
+            </Section>
+          )}
+
+          {project.outcomes?.length ? (
+            <Section title="Outcomes">
+              <ul className="bullets">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+            </Section>
+          ) : null}
+
+          {project.techStack?.length ? (
+            <Section title="Built with">
+              <div className="cs-stack">
+                {project.techStack.map((g) => (
+                  <div key={g.category} className="cs-layer">
+                    <h3>{g.category}</h3>
+                    <ul>{g.items.map((t) => <li key={t} className="pill">{t}</li>)}</ul>
+                    {g.host && <p className="cs-host">Hosted on {g.host}</p>}
+                  </div>
+                ))}
+              </div>
+            </Section>
+          ) : null}
+
+          {!overview && !project.images?.length && !project.features?.length && !project.flow?.length && !project.method && !project.techStack?.length && (
+            <p className="placeholder">The full write-up for this project is on its way.</p>
+          )}
+        </>
+      )}
+
+      {next && (
+        <nav aria-label="Next project">
+          <Link href={`/projects/${next.slug}`} className="cs-next">
+            <span className="cs-next-body">
+              <span className="cs-next-title"><span className="sr-only">Next project: </span>{next.title}</span>
+              <span className="cs-next-sum">{next.summary}</span>
+            </span>
+            <span className="cs-next-go"><NavIcons.arrowRight /></span>
+          </Link>
+        </nav>
+      )}
     </Page>
   );
 }

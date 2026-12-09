@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import { Page, PageHeader } from "@/components/page";
 import { STACK } from "@/lib/data";
+import "@/app/styles/pages.css";
 
 export const metadata: Metadata = { title: "Stack" };
 
 export default function StackPage() {
   return (
     <Page>
-      <PageHeader back={{ href: "/", label: "Home" }} title="Stack" intro="The tools I reach for to design, build and edit." />
-      <div className="stack-grid">
+      <PageHeader back={{ href: "/", label: "Home" }} title="Stack" intro="What I design, build and edit with, grouped by the part of the job it serves." />
+      <div>
         {STACK.map((g) => (
-          <section key={g.category} className="stack-v gap-16">
-            <h2 className="label">{g.category}</h2>
-            <div className="stack-v stack-list">
-              {g.items.map((item) => (
-                <div key={item} className="row">
-                  <span className="row-title">{item}</span>
-                </div>
-              ))}
-            </div>
+          <section key={g.category} className="sk" aria-labelledby={`sk-${g.category}`}>
+            <h2 id={`sk-${g.category}`} className="section-title">{g.category}</h2>
+            <ul>{g.items.map((item) => <li key={item} className="pill pill-lg">{item}</li>)}</ul>
           </section>
         ))}
       </div>

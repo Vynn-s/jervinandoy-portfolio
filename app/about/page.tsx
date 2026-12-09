@@ -6,7 +6,9 @@ import { LinkRows } from "@/components/link-rows";
 import { Page, PageHeader } from "@/components/page";
 import { PhotoStack } from "@/components/photo-stack";
 import { PixelName } from "@/components/pixel-name";
-import { ABOUT_INTRO, ABOUT_PHOTOS, LOCATION, RESUME_PATH, ROLE, SOCIAL_LINKS, WORK, WORK_LINKS } from "@/lib/data";
+import { NavIcons } from "@/components/icons";
+import "@/app/styles/pages.css";
+import { ABOUT_INTRO, CERTIFICATIONS, ABOUT_PHOTOS, LOCATION, RESUME_PATH, ROLE, SOCIAL_LINKS, WORK, WORK_LINKS } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
 
 export const metadata: Metadata = { title: "About" };
@@ -28,28 +30,44 @@ export default function AboutPage() {
           </div>
         </div>
         {ABOUT_INTRO.map((p, i) => (
-          <p key={i} className="lead">{p}</p>
+          <p key={i} className="lead" style={i === 0 ? { color: "var(--ink)" } : undefined}>{p}</p>
         ))}
         {hasResume() && <a href={RESUME_PATH} download className="btn btn-light" style={{ alignSelf: "flex-start" }}>Download résumé</a>}
       </section>
 
       <LinkRows title="Contact me" items={contacts} />
 
-      <section className="stack-v gap-16">
-        <h2 className="label">Experience</h2>
-        <div className="stack-v">
+      <section className="stack-v gap-16" aria-labelledby="xp">
+        <h2 className="section-title" id="xp">Experience</h2>
+        <div>
           {WORK.map((w) => (
-            <div key={w.role} className="stack-v gap-16" style={{ padding: "18px 0", borderTop: "1px solid var(--line)" }}>
-              <div className="section-head">
-                <span className="row-title">{w.role} <span style={{ color: "var(--muted)" }}>· {w.company}</span></span>
-                <span className="count">{w.period}</span>
+            <div key={w.role} className="ab-xp">
+              <span className="ab-when">{w.period || "Ongoing"}</span>
+              <div className="stack-v gap-8">
+                <span className="ab-role">{w.role} <span>· {w.company}</span></span>
+                {w.bullets.length > 0 && <ul className="bullets">{w.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
+                {w.tags.length > 0 && <span className="stack-v" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{w.tags.map((t) => <span key={t} className="pill">{t}</span>)}</span>}
               </div>
-              {w.bullets.length > 0 && <ul className="bullets">{w.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
-              {w.tags.length > 0 && <span className="row-sub">{w.tags.join(" · ")}</span>}
             </div>
           ))}
         </div>
       </section>
+
+      {CERTIFICATIONS.length > 0 && (
+        <section className="stack-v gap-16" aria-labelledby="certs">
+          <h2 className="section-title" id="certs">Certifications</h2>
+          <div>
+            {CERTIFICATIONS.map((c) => (
+              <a key={c.title} href={c.url} target="_blank" rel="noreferrer" className="ab-cert pg-row">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.badge} alt="" loading="lazy" decoding="async" />
+                <span className="pg-body"><span className="pg-title">{c.title}</span><span className="pg-sub">{c.issuer}</span></span>
+                <span className="pg-go"><NavIcons.arrowUpRight /></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <ContactCta />
     </Page>
