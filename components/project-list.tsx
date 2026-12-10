@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DitherBanner } from "@/components/dither-banner";
 import { NavIcons } from "@/components/icons";
 import type { Project } from "@/lib/data";
 
@@ -15,6 +16,7 @@ export function HomeProjects({ projects }: { projects: Project[] }) {
         <Link href="/projects" className="home-more">All projects <NavIcons.arrowRight /></Link>
       </div>
       <article className="feature">
+        <DitherBanner />
         <div className="feature-head">
           <h3 className="feature-title">{lead.title}</h3>
           {lead.tag && <span className="feature-tag">{lead.tag}</span>}

@@ -88,3 +88,6 @@
   .proj-line-title { flex: 1; min-width: 0; flex-shrink: 1; }
   .proj-line-sub { order: 3; flex-basis: 100%; }
 }
+
+/* Featured card: dithered accent banner bleeding to the card's top edges. */
+.dither-banner { display: block; width: calc(100% + 48px); height: 96px; margin: -24px -24px 4px; border-radius: 20px 20px 0 0; image-rendering: pixelated; }
