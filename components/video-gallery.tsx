@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { NavIcons } from "@/components/icons";
 import { VIDEOS, type Video } from "@/lib/data";
 import { youtubeId } from "@/lib/youtube";
@@ -21,29 +21,22 @@ function PlayGlyph() {
 function Clip({ video, onOpen }: { video: Video; onOpen: () => void }) {
   const id = video.youtube ? youtubeId(video.youtube) : null;
   const poster = video.poster ?? (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
-  const [hovering, setHovering] = useState(false);
+  const src = video.preview ?? video.file;
   const [ready, setReady] = useState(false);
-  const timer = useRef<number>(undefined);
-  const file = useRef<HTMLVideoElement>(null);
+  const clip = useRef<HTMLVideoElement>(null);
 
   // Mouse only: touch has no hover, and reduced motion means no surprise playback.
   const enter = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = window.setTimeout(() => setHovering(true), 180);
+    clip.current?.play().catch(() => {});
   };
   const leave = () => {
-    clearTimeout(timer.current);
-    setHovering(false);
+    const el = clip.current;
+    if (!el) return;
+    el.pause();
+    el.currentTime = 0;
     setReady(false);
   };
-
-  useEffect(() => {
-    const el = file.current;
-    if (!el) return;
-    if (hovering) el.play().then(() => setReady(true), () => {});
-    else { el.pause(); el.currentTime = 0.1; }
-  }, [hovering]);
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <li className="clip" style={ratio(video.shape)}>
@@ -51,18 +44,18 @@ function Clip({ video, onOpen }: { video: Video; onOpen: () => void }) {
         <span className="clip-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {poster && <img src={poster} alt="" loading="lazy" />}
-          {/* #t=0.1 makes the browser paint a first frame instead of a blank box. */}
-          {!poster && video.file && <video ref={file} src={`${video.file}#t=0.1`} preload="metadata" muted loop playsInline />}
-          {poster && video.file && hovering && <video ref={file} className="clip-preview" src={video.file} muted loop playsInline />}
-          {id && hovering && (
-            <iframe
-              className="clip-preview"
-              src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&rel=0&iv_load_policy=3&disablekb=1`}
-              title=""
-              tabIndex={-1}
+          {/* Without a poster the clip is the cover; #t=0.1 makes the browser paint a first frame instead of a blank box. */}
+          {src && (
+            <video
+              ref={clip}
+              className={`clip-preview${poster ? "" : " is-cover"}`}
+              src={poster ? src : `${src}#t=0.1`}
+              preload={poster ? "none" : "metadata"}
+              muted
+              loop
+              playsInline
               aria-hidden="true"
-              allow="autoplay; encrypted-media"
-              onLoad={() => setReady(true)}
+              onPlaying={() => setReady(true)}
             />
           )}
           <span className="clip-badge"><PlayGlyph /></span>

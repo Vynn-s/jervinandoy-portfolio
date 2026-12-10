@@ -73,20 +73,21 @@ export const CERTIFICATIONS = [
 ];
 
 // Video & motion gallery. While this list is empty the Video page shows a "samples on request" panel.
-// Give each video EITHER a YouTube link OR a file placed in public/videos/. `client` groups the filters. Examples:
+// Give each video EITHER a YouTube link OR a file placed in public/videos/. `client` groups the filters.
+// `preview` is a short silent loop (public/videos/previews/) played on hover; YouTube's own player is too slow and shows its title bar. Examples:
 //   { title: "Brand reel", client: "Acme", shape: "wide", youtube: "https://youtu.be/XXXXXXXXXXX" },
 //   { title: "Short-form edit", client: "Acme", shape: "tall", file: "/videos/edit.mp4", poster: "/videos/edit.jpg" },
-export type Video = { title: string; client: string; shape: "wide" | "tall"; youtube?: string; file?: string; poster?: string };
+export type Video = { title: string; client: string; shape: "wide" | "tall"; youtube?: string; file?: string; poster?: string; preview?: string };
 export const VIDEOS: Video[] = [
-  { title: "Promote With Us", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/P0tFa_ctFcU" },
-  { title: "Partner with Us", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/5hZzVrv09xI" },
-  { title: "Brand ad", client: "JDL Deliveries", shape: "wide", youtube: "https://youtu.be/Fk4s_xkkWfk" },
-  { title: "Gemini", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/liKp933jCWY" },
-  { title: "Download The App", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GcxWr1ndeoI" },
-  { title: "Our Website", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GR0Qc3bKT_k" },
-  { title: "Our Website", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/APjvGu5TOQ0" },
-  { title: "Our App", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/gGgSjMHS-dM" },
-  { title: "Spotify", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/1HsOBgRECI4" },
+  { title: "Promote With Us", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/P0tFa_ctFcU", preview: "/videos/previews/woib-promote.mp4" },
+  { title: "Partner with Us", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/5hZzVrv09xI", preview: "/videos/previews/woik-partner.mp4" },
+  { title: "Brand ad", client: "JDL Deliveries", shape: "wide", youtube: "https://youtu.be/Fk4s_xkkWfk", preview: "/videos/previews/jdl.mp4" },
+  { title: "Gemini", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/liKp933jCWY", preview: "/videos/previews/gemini.mp4" },
+  { title: "Download The App", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GcxWr1ndeoI", preview: "/videos/previews/woib-app.mp4" },
+  { title: "Our Website", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GR0Qc3bKT_k", preview: "/videos/previews/woib-website.mp4" },
+  { title: "Our Website", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/APjvGu5TOQ0", preview: "/videos/previews/woik-website.mp4" },
+  { title: "Our App", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/gGgSjMHS-dM", preview: "/videos/previews/woik-app.mp4" },
+  { title: "Spotify", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/1HsOBgRECI4", preview: "/videos/previews/spotify.mp4" },
 ];
 
 export type LinkItem = { label: string; href: string; detail?: string; icon: IconName };
