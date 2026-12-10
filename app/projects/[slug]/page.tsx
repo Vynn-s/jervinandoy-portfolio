@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const flagship = PROJECTS.find((p) => p.method && p.slug !== project.slug);
   const links = [
     project.client?.href && { href: project.client.href, label: "Visit" },
-    project.href && { href: project.href, label: "Landing page" },
+    project.href && { href: project.href, label: project.href.includes("github.com") ? "Source code" : "Landing page" },
   ].filter((l): l is { href: string; label: string } => Boolean(l));
 
   return (
@@ -115,8 +115,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
           {project.flow?.length ? (
             <Section
-              title="How a request moves"
-              intro={`Requests are processed by role: ${project.flow.map((s) => s.role).join(", ")}. Stage names below are illustrative.`}
+              title="Workflow"
+              intro={`Each step is handled by: ${[...new Set(project.flow.map((s) => s.role))].join(", ")}. Stage names below are illustrative.`}
             >
               <RoleFlow steps={project.flow} />
             </Section>

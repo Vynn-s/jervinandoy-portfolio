@@ -16,7 +16,7 @@ export function RoleFlow({ steps }: { steps: NonNullable<Project["flow"]> }) {
     <figure ref={ref} className="cs-flow">
       <ol>
         {steps.map((s, i) => (
-          <li key={s.role} style={{ "--i": i } as React.CSSProperties}>
+          <li key={i} style={{ "--i": i } as React.CSSProperties}>
             <span className="cs-flow-icon">
               <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {GLYPHS[i % GLYPHS.length]}

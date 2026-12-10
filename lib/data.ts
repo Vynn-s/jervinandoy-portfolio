@@ -134,6 +134,86 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "fitted",
+    kind: "personal",
+    title: "Fitted",
+    summary: "An iPhone app that picks outfits from clothes you own",
+    tag: "iOS app",
+    href: "https://github.com/Vynn-s/fitted",
+    client: { name: "Personal project" },
+    // TO FILL IN, Jervin: no screenshots exist yet. Capture the Today tab, Closet and the widget from the
+    // simulator, put them in public/projects/fitted/ and list them in `images`.
+    role: "Product design and iOS build",
+    details: [
+      "Fitted is a native iPhone app. You photograph your clothes and the phone removes the background. On the Today tab you pick a style and get three outfits that suit the weather and skip what you wore in the last few days. Lock the pieces you like, shuffle the rest, then log what you wore.",
+      "Choosing an outfit every morning wastes time. The goal was to land on one in under 30 seconds, from clothes already in the closet. The closet lives on the phone and works offline without an account; optional email sign-in backs it up so it can be restored on a new phone.",
+    ],
+    features: [
+      "On-device background removal and color detection for each item",
+      "Three weather-aware outfits per style, skipping recently worn pieces",
+      "Lock and shuffle, build outfits by hand, wear history",
+      "Cost per wear, closet stats, and a wishlist with a budget",
+      "Home Screen widget and a Share sheet extension",
+      "Plan the week, or plan a trip with a packing list",
+    ],
+    techStack: [
+      { category: "App", items: ["SwiftUI", "SwiftData", "Swift Charts", "WidgetKit", "Share extension"] },
+      { category: "On-device", items: ["Vision", "Core Image", "Foundation Models", "Swift Testing"] },
+      { category: "Weather", items: ["Open-Meteo API"] },
+      { category: "Backup", items: ["Supabase Auth", "Postgres with row-level security", "Storage"], host: "Supabase" },
+    ],
+    flow: [
+      { role: "User", action: "Photographs a clothing item", state: "Cut-out saved" },
+      { role: "Share extension", action: "Saves a photo or store link from Safari or Photos", state: "In inbox" },
+      { role: "User", action: "Picks a style on Today, locks and shuffles", state: "3 outfits" },
+      { role: "User", action: "Taps Wearing This", state: "Logged" },
+      { role: "Supabase", action: "Backs up the closet and photos when signed in", state: "Synced" },
+    ],
+    method: {
+      name: "Spec first, built in milestones",
+      note: "A written spec set the scope and what to cut. The plan split the work into numbered milestones, each ending with something usable on the phone and a stated \"done when\" check, shipped one branch and pull request at a time.",
+    },
+  },
+  {
+    slug: "family-business-hub",
+    kind: "client",
+    title: "LUV",
+    summary: "Offline logbook hub for a family farm and trucking business",
+    tag: "Offline-first PWA",
+    client: { name: "Family business", label: "Farming, tractor and trucking" },
+    // TO FILL IN, Jervin: no screenshots exist yet. Capture them from `npm run preview` with fake data only
+    // (no real names or peso amounts), put them in public/projects/family-business-hub/ and list them in `images`.
+    role: "Requirements, UI design, offline sync, database and deployment",
+    details: [
+      "LUV is an installable phone app that works as a digital logbook for a family running three small businesses: farming, tractor services and trucking. Entries are written like a line in a notebook, saved on the phone first, and synced to a shared database when there is signal.",
+      "Before this, money was tracked through word of mouth, a notes app and paper logbooks, so cash on hand was a guess and nobody could tell if a worker had been advanced more than they had earned. LUV turns each log line into per-person balances worked out from the entries.",
+    ],
+    features: [
+      "Works offline; entries sync later and a dot marks what has not synced",
+      "Big-key keypad and plain-language screens for a non-technical user",
+      "Per-person Earned, Advanced and Balance, red when over-advanced",
+      "Settle a person fully or partly; a new tab starts after each settlement",
+      "Edit history, and voiding with a reason instead of deleting",
+      "Receipt photos shrunk on the phone and uploaded when there is signal",
+    ],
+    techStack: [
+      { category: "Interface", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA"], host: "Cloudflare Pages" },
+      { category: "Offline and sync", items: ["Dexie (IndexedDB)", "Outbox sync engine"] },
+      { category: "Backend", items: ["Supabase Postgres", "Auth", "Storage", "Realtime", "Row-level security"] },
+      { category: "Testing", items: ["node:test", "PGlite", "fake-indexeddb"] },
+    ],
+    flow: [
+      { role: "Owner (offline)", action: "Logs a cash advance for a worker", state: "Saved locally" },
+      { role: "Sync engine", action: "Pushes the queued change when signal returns", state: "Synced" },
+      { role: "Second owner", action: "Sees the entry and the worker's balance update", state: "Balance updated" },
+      { role: "Owner", action: "Logs work done at the worker's rate, then settles the tab", state: "Settled" },
+    ],
+    method: {
+      name: "Versioned requirements, phased build",
+      note: "A written requirements doc with numbered user stories drives a phased build plan, with unit tests on the money, balance, entry and sync logic. Built in phases and still in progress.",
+    },
+  },
+  {
     slug: "cathedralflow",
     kind: "personal",
     title: "CathedralFlow",
