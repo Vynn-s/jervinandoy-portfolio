@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <Page>
       <div className="breakout stack-v gap-56">
-        <PageHeader back={{ href: "/", label: "Home" }} title="Video & motion" intro="Short-form edits with attention to motion pacing." />
+        <PageHeader back={{ href: "/", label: "Home" }} title="Video & motion" intro="Motion design ads for real clients, plus a few spec concepts." />
         {VIDEOS.length ? (
           <VideoGallery filters />
         ) : (
