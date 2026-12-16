@@ -141,8 +141,8 @@ export const PROJECTS: Project[] = [
     tag: "iOS app",
     href: "https://github.com/Vynn-s/fitted",
     client: { name: "Personal project" },
-    // TO FILL IN, Jervin: no screenshots exist yet. Capture the Today tab, Closet and the widget from the
-    // simulator, put them in public/projects/fitted/ and list them in `images`.
+    images: ["/projects/fitted/today-and-stats.jpg"],
+    imageNote: "Today and Stats, running in the iOS Simulator.",
     role: "Product design and iOS build",
     details: [
       "Fitted is a native iPhone app. You photograph your clothes and the phone removes the background. On the Today tab you pick a style and get three outfits that suit the weather and skip what you wore in the last few days. Lock the pieces you like, shuffle the rest, then log what you wore.",
@@ -181,8 +181,8 @@ export const PROJECTS: Project[] = [
     summary: "Offline logbook hub for a family farm and trucking business",
     tag: "Offline-first PWA",
     client: { name: "Family business", label: "Farming, tractor and trucking" },
-    // TO FILL IN, Jervin: no screenshots exist yet. Capture them from `npm run preview` with fake data only
-    // (no real names or peso amounts), put them in public/projects/family-business-hub/ and list them in `images`.
+    images: ["/projects/family-business-hub/home-people-farms.jpg"],
+    imageNote: "Home, People and Farms. Names and amounts are sample data, not the family's records.",
     role: "Requirements, UI design, offline sync, database and deployment",
     details: [
       "LUV is an installable phone app that works as a digital logbook for a family running three small businesses: farming, tractor services and trucking. Entries are written like a line in a notebook, saved on the phone first, and synced to a shared database when there is signal.",
@@ -220,9 +220,10 @@ export const PROJECTS: Project[] = [
     summary: "Workflow automation for San Pedro Cathedral, Davao City",
     tag: "Capstone",
     client: { name: "Capstone project" },
-    // TO FILL IN, Jervin: put screenshots in public/projects/cathedralflow/ and list them in `images`
-    // (a "Screens" carousel appears under the flow), set `role` to your part in the build, and add real
-    // `outcomes` (for example your SUS score or TAM findings). Leave out anything you cannot back up.
+    images: ["/projects/cathedralflow/requester-dashboard.jpg", "/projects/cathedralflow/approval-queue.jpg"],
+    imageNote: "The requester dashboard and the secretary's approval queue, shown with sample requests.",
+    // TO FILL IN, Jervin: set `role` to your part in the build, and add real `outcomes` (for example your
+    // SUS score or TAM findings). Leave out anything you cannot back up.
     details: [
       "A governance-centered workflow automation system for San Pedro Cathedral, Davao City, built around role-based request processing and parish operations.",
       "Built using Design Science Research and evaluated with ISO/IEC 25010, SUS, and TAM.",
