@@ -72,6 +72,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <Page>
       <header className="cs-header">
+        <div className="cs-progress" aria-hidden="true" />
         <Link href="/projects" className="back">
           <NavIcons.arrowLeft />
           All projects

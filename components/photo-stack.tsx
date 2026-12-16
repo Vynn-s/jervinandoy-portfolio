@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useOffscreenPause } from "@/components/use-offscreen-pause";
 
 // A centred, fanned stack of photos. Auto-advances; click the front card to go
 // forward, click a side card to bring it to the front. Empty slots (null) show a
@@ -10,6 +11,7 @@ export function PhotoStack({ photos, interval = 3800 }: { photos: (string | null
   const half = Math.floor(n / 2);
   const [pos, setPos] = useState({ active: 0, from: 0, settled: true });
   const paused = useRef(false);
+  const root = useOffscreenPause<HTMLDivElement>();
   const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const mod = (x: number) => ((x % n) + n) % n;
@@ -31,7 +33,7 @@ export function PhotoStack({ photos, interval = 3800 }: { photos: (string | null
     if (n < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
-      if (!paused.current && !document.hidden) go(1);
+      if (!paused.current && !document.hidden && !root.current?.classList.contains("is-off")) go(1);
     }, interval);
     return () => {
       clearInterval(id);
@@ -43,7 +45,7 @@ export function PhotoStack({ photos, interval = 3800 }: { photos: (string | null
   const current = mod(pos.active);
 
   return (
-    <div className="photo-stack">
+    <div ref={root} className="photo-stack">
       <div
         className="photo-stack-cards"
         role="group"
@@ -71,7 +73,7 @@ export function PhotoStack({ photos, interval = 3800 }: { photos: (string | null
             >
               {src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={src} alt="" draggable={false} />
+                <img src={src} alt="" draggable={false} loading="lazy" decoding="async" />
               ) : (
                 <span className="photo-card-empty">Photo {i + 1}</span>
               )}

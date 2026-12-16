@@ -147,18 +147,20 @@ export function Backdrop() {
       if (f !== last) { last = f; draw(ctx, scene, t); }
       raf = requestAnimationFrame(tick);
     };
-    const start = () => { cancelAnimationFrame(raf); if (!still.matches) raf = requestAnimationFrame(tick); };
+    const start = () => { cancelAnimationFrame(raf); if (!still.matches && !document.hidden) raf = requestAnimationFrame(tick); };
     const onResize = () => { clearTimeout(resize); resize = window.setTimeout(build, 150); };
 
     build();
     start();
     // Theme probes read computed colours, so wait a frame for the new theme to apply.
     const offTheme = onThemeChange(() => requestAnimationFrame(build));
-    addEventListener("resize", onResize);
+    addEventListener("resize", onResize, { passive: true });
+    document.addEventListener("visibilitychange", start); // no rAF while the tab is hidden
     still.addEventListener("change", start);
     return () => {
       cancelAnimationFrame(raf); clearTimeout(resize); offTheme();
       removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", start);
       still.removeEventListener("change", start);
     };
   }, []);

@@ -5,6 +5,7 @@ import { Contributions } from "@/components/contributions";
 import { ContactButton, ContactCta } from "@/components/contact";
 import { NavIcons } from "@/components/icons";
 import { Page } from "@/components/page";
+import { ProofStrip } from "@/components/proof-strip";
 import { PixelName } from "@/components/pixel-name";
 import { HomeProjects } from "@/components/project-list";
 import { VideoGallery } from "@/components/video-gallery";
@@ -37,7 +38,6 @@ export default function Home() {
           {INTRO} <Link href="/about" className="underline">More about me</Link>
         </p>
         <p className="hero-facts">
-          <span>3+ years of hobby-level freelance editing</span>
           <span>{CERTIFICATIONS[0].title}</span>
           <span>{LOCATION} ({TIMEZONE})</span>
         </p>
@@ -48,8 +48,10 @@ export default function Home() {
         </div>
       </section>
 
+      <ProofStrip />
+
       <section id="work" className="home-sec" style={{ scrollMarginTop: 24 }}>
-        <HomeProjects projects={PROJECTS.filter((p) => !p.soon)} />
+        <HomeProjects projects={PROJECTS.filter((p) => !p.soon && p.images?.length)} />
       </section>
 
       <section className="breakout home-sec">

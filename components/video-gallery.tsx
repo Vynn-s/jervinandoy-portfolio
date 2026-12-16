@@ -65,7 +65,7 @@ function Clip({ video, onOpen, muted, onToggleSound }: ClipProps) {
       <button type="button" className={`clip-play${ready ? " is-previewing" : ""}`} onClick={() => { leave(); onOpen(); }}>
         <span className="clip-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {poster && <img src={poster} alt="" loading="lazy" />}
+          {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
           {/* Without a poster the clip is the cover; #t=0.1 makes the browser paint a first frame instead of a blank box. */}
           {src && (
             <video

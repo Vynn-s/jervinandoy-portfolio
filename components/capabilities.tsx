@@ -62,7 +62,7 @@ export function Capabilities() {
           <span className="playhead" />
         </div>
         <h3 className="tile-title">Video editing</h3>
-        <p className="tile-text">3+ years of hobby-level freelance editing: short-form edits and motion pacing.</p>
+        <p className="tile-text">3+ years of freelance editing: brand ads, promos, and short-form pacing.</p>
         {VIDEOS.length > 0 && <Link href="/work" className="tile-link">Watch the edits <NavIcons.arrowRight /></Link>}
       </article>
     </div>

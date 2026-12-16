@@ -77,11 +77,17 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 /* ---------- Apple-style polish: sections ease in as they scroll into view, controls give a soft press ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .column > :not(:first-child) { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    .column > :not(:first-child) { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
   a:active, button:active, summary:active { transform: scale(0.97); transition: transform 120ms var(--ease); }
+  .btn, .home-cert, .proj-line, .pg-row, .pj { transition: transform 150ms var(--ease), background-color 150ms ease, color 150ms ease; }
 }
-@keyframes reveal { from { opacity: 0; transform: translateY(24px) scale(0.985); } }
+/* Hover lift only on real pointers. Rows are full-width, so they get a 1px nudge; buttons a 1px lift. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover, .home-cert:hover, .proj-line:hover, a.pg-row:hover, a.pj:hover { transform: translateY(-1px); }
+  .btn:active, .home-cert:active, .proj-line:active, a.pg-row:active, a.pj:active { transform: scale(0.97); }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- backdrop: a 1-bit dithered horizon (components/backdrop.tsx), drawn small and scaled up crisp ---------- */
 .backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
@@ -259,13 +265,13 @@ div.shot { aspect-ratio: 16 / 9; }
 
 /* ---------- toast ---------- */
 .toast {
-  position: fixed; left: calc(50% + var(--sidebar-w) / 2); bottom: 32px; z-index: 100; transform: translateX(-50%);
+  position: fixed; inset: auto auto 32px 50%; margin: 0; border: 0; z-index: 100; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px;
   background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; white-space: nowrap;
   box-shadow: 0 2px 4px rgba(17, 17, 19, 0.08), 0 16px 40px rgba(17, 17, 19, 0.22); pointer-events: none;
   animation: toast-in 320ms var(--ease);
 }
-.toast:empty { display: none; }
+.toast:not(:popover-open), .toast:empty { display: none; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

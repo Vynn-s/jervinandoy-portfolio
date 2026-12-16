@@ -11,7 +11,7 @@ import "@/app/styles/pages.css";
 import { ABOUT_INTRO, CERTIFICATIONS, ABOUT_PHOTOS, LOCATION, RESUME_PATH, ROLE, SOCIAL_LINKS, WORK, WORK_LINKS } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", description: "Jervin Andoy is a 4th-year BS Information Systems student: UI/UX designer, web developer, and freelance video editor with 3+ years of client work." };
 
 const contacts = [...WORK_LINKS.filter((l) => l.label === "Email" || l.label === "LinkedIn").reverse(), ...SOCIAL_LINKS];
 

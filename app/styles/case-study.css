@@ -173,3 +173,13 @@
 @media (prefers-reduced-motion: reduce) {
   .cs-next-go { transition: none; }
 }
+
+/* ---------- reading progress: a 2px bar scaled by page scroll. Hidden where scroll timelines are unsupported. ---------- */
+.cs-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-progress { display: block; position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+      animation: cs-progress linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes cs-progress { to { transform: scaleX(1); } }

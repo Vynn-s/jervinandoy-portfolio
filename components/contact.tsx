@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavIcons, SocialIcon } from "@/components/icons";
+import { toast } from "@/components/toast";
 import { EMAIL, MESSENGER_URL, PHONE, RESUME_PATH, WORK_LINKS } from "@/lib/data";
 
 const OPEN_CONTACT = "open-contact";
@@ -63,7 +64,7 @@ export function ContactDialog({ resume }: { resume: boolean }) {
 
   const copy = () =>
     navigator.clipboard?.writeText(EMAIL).then(
-      () => setCopied(true),
+      () => { setCopied(true); toast("Email copied"); },
       // Clipboard refused: select the address so it can be copied by hand.
       () => getSelection()?.selectAllChildren(address.current!),
     ) ?? getSelection()?.selectAllChildren(address.current!);

@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
   ...(process.env.NODE_ENV === "development" && {
     headers: async () => [{ source: "/_next/static/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] }],
   }),
+  // Media files are replaced in place under the same name, so cache for a week and revalidate in the background.
+  ...(process.env.NODE_ENV === "production" && {
+    headers: async () =>
+      ["/videos/:path*", "/projects/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      })),
+  }),
 };
 
 export default nextConfig;

@@ -5,6 +5,7 @@ import { Backdrop } from "@/components/backdrop";
 import { CommandMenu } from "@/components/command-menu";
 import { ContactDialog } from "@/components/contact";
 import { JsonLd } from "@/components/json-ld";
+import { Toaster } from "@/components/toast";
 import { Sidebar, ThemeScript } from "@/components/sidebar";
 import { INTRO, NAME, ROLE } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">Skip to content</a>
         <CommandMenu />
         <ContactDialog resume={hasResume()} />
+        <Toaster />
         <Backdrop />
         <div className="shell">
           <Sidebar />

@@ -33,10 +33,11 @@ export function DitherBanner() {
       ctx.putImageData(img, 0, 0);
     };
     paint();
-    const ro = new ResizeObserver(paint);
+    let queued = 0;
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(paint); });
     ro.observe(canvas);
     const off = onThemeChange(() => requestAnimationFrame(paint));
-    return () => { ro.disconnect(); off(); };
+    return () => { cancelAnimationFrame(queued); ro.disconnect(); off(); };
   }, []);
 
   return <canvas ref={ref} className="dither-banner" aria-hidden="true" />;

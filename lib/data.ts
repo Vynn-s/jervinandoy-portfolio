@@ -1,7 +1,7 @@
 // All site content lives here.
 
 export const NAME = "Jervin Andoy";
-export const ROLE = "UI/UX and Web Developer";
+export const ROLE = "UI/UX designer and web developer";
 export const LOCATION = "Philippines";
 export const TIMEZONE = "GMT+8";
 export const EMAIL = "andoyjervin1@gmail.com";
@@ -17,17 +17,25 @@ export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
 // The home headline. `emphasis` renders in the accent colour.
 export const HEADLINE = {
-  lead: "I design and build web systems that are",
+  lead: "UI/UX designer who builds web systems that are",
   emphasis: "easy to use.",
 };
 
 export const INTRO =
-  "A 4th-year BS Information Systems student focused on UI/UX, web development, IT support, and video editing.";
+  "4th-year BS Information Systems student. I design clear interfaces, build them with React and Next.js, support IT, and edit video for clients.";
 
 export const ABOUT_INTRO = [
-  "I'm a 4th-year BS Information Systems student, balancing academic systems work with personal development projects.",
-  "I care most about UI/UX: interface clarity, user flow, and visual structure. I also build for the web.",
-  "I have 3+ years of hobby-level freelance video editing, and I keep up a fitness discipline.",
+  "I'm a 4th-year BS Information Systems student. I design web systems and build them.",
+  "UI/UX is where I put the most care: clear interfaces, simple user flows, and visual structure that holds together.",
+  "I've edited video as a freelancer for 3+ years. Outside of work, I keep a steady fitness routine.",
+];
+
+// Home proof strip. Real figures only; each counts up once on scroll. `value` is the number, `suffix` follows it.
+export const PROOF: { value: number; decimals?: number; suffix?: string; label: string }[] = [
+  { value: 32, label: "people piloted CathedralFlow" },
+  { value: 4.48, decimals: 2, suffix: "/5", label: "TAM acceptance score, out of 5" },
+  { value: 3, label: "case studies, from spec to build" },
+  { value: 3, suffix: "+", label: "years editing video for clients" },
 ];
 
 export type WorkEntry = {
@@ -48,9 +56,9 @@ export const WORK: WorkEntry[] = [
   },
   {
     role: "Video Editor",
-    company: "Freelance, hobby-level",
+    company: "Freelance",
     period: "3+ years",
-    bullets: [],
+    bullets: ["Promo and brand ads for clients, plus spec ad concepts"],
     tags: ["Short-form edits", "Motion pacing"],
   },
 ];
@@ -138,7 +146,7 @@ export const PROJECTS: Project[] = [
     slug: "fitted",
     kind: "personal",
     title: "Fitted",
-    summary: "An iPhone app that picks outfits from clothes you own",
+    summary: "iPhone app that builds three weather-aware outfits from your own closet",
     tag: "iOS app",
     href: "https://github.com/Vynn-s/fitted",
     client: { name: "Personal project" },
@@ -151,8 +159,8 @@ export const PROJECTS: Project[] = [
     },
     role: "Product design and iOS build",
     details: [
-      "Fitted is a native iPhone app. You photograph your clothes and the phone removes the background. On the Today tab you pick a style and get three outfits that suit the weather and skip what you wore in the last few days. Lock the pieces you like, shuffle the rest, then log what you wore.",
-      "Choosing an outfit every morning wastes time. The goal was to land on one in under 30 seconds, from clothes already in the closet. The closet lives on the phone and works offline without an account; optional email sign-in backs it up so it can be restored on a new phone.",
+      "Fitted is a native iPhone app. Photograph your clothes and the phone removes the background. On the Today tab, pick a style and get three outfits that suit the weather and skip what you wore recently. Lock the pieces you like, shuffle the rest, then log what you wore.",
+      "Choosing an outfit every morning wastes time. The goal: land on one in under 30 seconds, from clothes you already own. The closet lives on the phone and works offline with no account. Optional email sign-in backs it up for a new phone.",
     ],
     features: [
       "On-device background removal and color detection for each item",
@@ -184,7 +192,7 @@ export const PROJECTS: Project[] = [
     slug: "family-business-hub",
     kind: "client",
     title: "LUV",
-    summary: "Offline logbook hub for a family farm and trucking business",
+    summary: "Offline-first logbook app for a family farm and trucking business",
     tag: "Offline-first PWA",
     client: { name: "Family business", label: "Farming, tractor and trucking" },
     images: [
@@ -201,8 +209,8 @@ export const PROJECTS: Project[] = [
     },
     role: "Requirements, UI design, offline sync, database and deployment",
     details: [
-      "LUV is an installable phone app that works as a digital logbook for a family running three small businesses: farming, tractor services and trucking. Entries are written like a line in a notebook, saved on the phone first, and synced to a shared database when there is signal.",
-      "Before this, money was tracked through word of mouth, a notes app and paper logbooks, so cash on hand was a guess and nobody could tell if a worker had been advanced more than they had earned. LUV turns each log line into per-person balances worked out from the entries.",
+      "LUV is an installable phone app that replaces the paper logbook for a family running three small businesses: farming, tractor services and trucking. Entries read like a line in a notebook, save on the phone first, and sync to a shared database when there is signal.",
+      "Money used to be tracked by word of mouth, a notes app and paper logbooks. Cash on hand was a guess, and nobody could tell if a worker had been advanced more than they had earned. LUV turns each log line into a per-person balance.",
     ],
     features: [
       "Works offline; entries sync later and a dot marks what has not synced",
@@ -233,7 +241,7 @@ export const PROJECTS: Project[] = [
     slug: "cathedralflow",
     kind: "personal",
     title: "CathedralFlow",
-    summary: "Workflow automation for San Pedro Cathedral, Davao City",
+    summary: "Request and approval workflow for San Pedro Cathedral, Davao City",
     tag: "Capstone",
     client: { name: "Capstone project" },
     images: [
@@ -259,10 +267,16 @@ export const PROJECTS: Project[] = [
       "SUS: 53.44, an \"OK\" rating, which made navigation and interaction design the first thing to improve",
     ],
     details: [
-      "A governance-centered workflow automation system for San Pedro Cathedral, Davao City, built around role-based request processing and parish operations.",
-      "Built using Design Science Research and evaluated with ISO/IEC 25010, SUS, and TAM.",
+      "A workflow automation system for San Pedro Cathedral, Davao City. Requests move through role-based review, from requester to Parish Secretary to Admin.",
+      "Built with Design Science Research and evaluated on software quality (ISO/IEC 25010), usability (SUS), and acceptance (TAM).",
     ],
-    features: ["Requester, Parish Secretary, and Admin roles"],
+    features: [
+      "Requester, Parish Secretary, and Admin roles",
+      "Booking form that catches venue conflicts",
+      "Decision assistant for the secretary",
+      "Audit log of every step",
+      "Venue availability view",
+    ],
     techStack: [
       { category: "Interface", items: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui"], host: "Vercel" },
       { category: "API", items: ["Node.js", "Express"], host: "Render" },
@@ -289,10 +303,10 @@ export const PROJECTS: Project[] = [
     slug: "rizal-digital-timeline",
     kind: "personal",
     title: "Rizal Digital Timeline",
-    summary: "A web timeline for a Jose Rizal subject",
+    summary: "Web timeline of Jose Rizal's historical milestones",
     tag: "Academic web",
     client: { name: "Academic project" },
-    details: ["A web-based timeline project for a Jose Rizal subject, focused on presenting historical milestones in a clear digital format."],
+    details: ["An academic web project for a Jose Rizal subject. It lays out historical milestones as a clear digital timeline."],
   },
   {
     slug: "volunteer-ui-ux",
