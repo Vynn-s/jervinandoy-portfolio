@@ -222,8 +222,14 @@ export const PROJECTS: Project[] = [
     client: { name: "Capstone project" },
     images: ["/projects/cathedralflow/requester-dashboard.jpg", "/projects/cathedralflow/approval-queue.jpg"],
     imageNote: "The requester dashboard and the secretary's approval queue, shown with sample requests.",
-    // TO FILL IN, Jervin: set `role` to your part in the build, and add real `outcomes` (for example your
-    // SUS score or TAM findings). Leave out anything you cannot back up.
+    role: "Full-stack developer and AWS integration, in a team of three",
+    // From the final defense (32 participants at San Pedro Cathedral).
+    outcomes: [
+      "Piloted with 32 participants at the cathedral: volunteers, ministry leaders, parish staff and clergy",
+      "ISO/IEC 25010: rated excellent on functional suitability, reliability, security and maintainability",
+      "TAM: mean of 4.48 (strongly agree) on usefulness, ease of use and intention to use",
+      "SUS: 53.44, an \"OK\" rating, which made navigation and interaction design the first thing to improve",
+    ],
     details: [
       "A governance-centered workflow automation system for San Pedro Cathedral, Davao City, built around role-based request processing and parish operations.",
       "Built using Design Science Research and evaluated with ISO/IEC 25010, SUS, and TAM.",
