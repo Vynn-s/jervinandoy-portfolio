@@ -120,6 +120,7 @@ export type Project = {
   href?: string;
   images?: string[]; // first image is the list thumbnail; all of them fill the detail carousel
   imageNote?: string;
+  video?: { src: string; poster?: string; note?: string }; // a short walkthrough, shown under the screens
   client?: { name: string; label?: string; href?: string; avatarSrc?: string };
   details?: string[];
   features?: string[];
@@ -141,8 +142,13 @@ export const PROJECTS: Project[] = [
     tag: "iOS app",
     href: "https://github.com/Vynn-s/fitted",
     client: { name: "Personal project" },
-    images: ["/projects/fitted/today-and-stats.jpg"],
-    imageNote: "Today and Stats, running in the iOS Simulator.",
+    images: ["/projects/fitted/today-and-stats.jpg", "/projects/fitted/build-and-saved.jpg", "/projects/fitted/plan-and-edit.jpg"],
+    imageNote: "Today, Stats, building and saving an outfit, planning the week, and editing an item. Running in the iOS Simulator.",
+    video: {
+      src: "/projects/fitted/walkthrough.mp4",
+      poster: "/projects/fitted/walkthrough-poster.jpg",
+      note: "A screen recording from the iOS Simulator: Today's outfit, planning the week, building an outfit by hand, and the saved outfits.",
+    },
     role: "Product design and iOS build",
     details: [
       "Fitted is a native iPhone app. You photograph your clothes and the phone removes the background. On the Today tab you pick a style and get three outfits that suit the weather and skip what you wore in the last few days. Lock the pieces you like, shuffle the rest, then log what you wore.",
@@ -181,8 +187,18 @@ export const PROJECTS: Project[] = [
     summary: "Offline logbook hub for a family farm and trucking business",
     tag: "Offline-first PWA",
     client: { name: "Family business", label: "Farming, tractor and trucking" },
-    images: ["/projects/family-business-hub/home-people-farms.jpg"],
-    imageNote: "Home, People and Farms. Names and amounts are sample data, not the family's records.",
+    images: [
+      "/projects/family-business-hub/home-people-farms.jpg",
+      "/projects/family-business-hub/advance-keypad-settle.jpg",
+      "/projects/family-business-hub/work-log-void-history.jpg",
+      "/projects/family-business-hub/settled-tab-void-sheet.jpg",
+    ],
+    imageNote: "Home, balances, the big-key keypad, settling a tab, logging work, the day log, and voiding with a reason. Names and amounts are sample data, not the family's records.",
+    video: {
+      src: "/projects/family-business-hub/walkthrough.mp4",
+      poster: "/projects/family-business-hub/walkthrough-poster.jpg",
+      note: "A stepped walkthrough built from screenshots: a person's tab, a cash advance on the keypad, the balance updating, settling up, then the day log and a voided entry. Sample data.",
+    },
     role: "Requirements, UI design, offline sync, database and deployment",
     details: [
       "LUV is an installable phone app that works as a digital logbook for a family running three small businesses: farming, tractor services and trucking. Entries are written like a line in a notebook, saved on the phone first, and synced to a shared database when there is signal.",
@@ -220,8 +236,20 @@ export const PROJECTS: Project[] = [
     summary: "Workflow automation for San Pedro Cathedral, Davao City",
     tag: "Capstone",
     client: { name: "Capstone project" },
-    images: ["/projects/cathedralflow/requester-dashboard.jpg", "/projects/cathedralflow/approval-queue.jpg"],
-    imageNote: "The requester dashboard and the secretary's approval queue, shown with sample requests.",
+    images: [
+      "/projects/cathedralflow/requester-dashboard.jpg",
+      "/projects/cathedralflow/new-request-conflict-check.jpg",
+      "/projects/cathedralflow/approval-queue.jpg",
+      "/projects/cathedralflow/admin-dashboard.jpg",
+      "/projects/cathedralflow/audit-log.jpg",
+      "/projects/cathedralflow/venue-availability.jpg",
+    ],
+    imageNote: "The requester dashboard, the booking form catching a venue conflict, the secretary's approval queue, the admin dashboard, the audit log, and venue availability. Shown with sample requests and fictional names.",
+    video: {
+      src: "/projects/cathedralflow/walkthrough.mp4",
+      poster: "/projects/cathedralflow/walkthrough-poster.jpg",
+      note: "A stepped walkthrough built from screenshots: a requester books Parish Hall and gets a conflict warning, picks a free slot and submits, the secretary checks the decision assistant and approves, and the audit log records both steps.",
+    },
     role: "Full-stack developer and AWS integration, in a team of three",
     // From the final defense (32 participants at San Pedro Cathedral).
     outcomes: [

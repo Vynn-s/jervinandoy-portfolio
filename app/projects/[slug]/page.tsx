@@ -136,6 +136,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </section>
           ) : null}
 
+          {project.video ? (
+            <section className="cs-section breakout">
+              <h2 className="section-title">In use</h2>
+              <div className="gallery">
+                <video className="demo-video" src={project.video.src} poster={project.video.poster} controls muted playsInline preload="none" />
+                {project.video.note && <p className="shot-note">{project.video.note}</p>}
+              </div>
+            </section>
+          ) : null}
+
           {project.highlights?.length ? (
             <Section title="Highlights">
               <ul className="bullets">{project.highlights.map((f) => <li key={f}>{f}</li>)}</ul>

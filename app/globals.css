@@ -240,6 +240,7 @@ div.shot { aspect-ratio: 16 / 9; }
 .carousel-nav { display: flex; align-items: center; gap: 8px; }
 .carousel-nav .count { margin-right: auto; font-variant-numeric: tabular-nums; }
 .carousel-nav .foot-btn:disabled { opacity: 0.4; background: none; color: var(--muted); }
+.demo-video { display: block; max-width: 100%; max-height: min(78vh, 760px); margin: 0 auto; border-radius: 14px; border: 1px solid var(--line); background: var(--tile); }
 .shot-note { font-size: 13px; color: var(--faint); }
 .bullets { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-body); }
 .placeholder { padding: 40px 24px; border: 1px dashed var(--line-strong); border-radius: 14px; text-align: center; font-size: 14px; color: var(--muted); }
