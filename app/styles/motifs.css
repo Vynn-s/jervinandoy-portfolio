@@ -1,0 +1,107 @@
+/* Design-tool motifs: the name-tag cursor, magnetic CTAs, the hero set-in and selection box, capability redlines.
+   Loads globally after globals.css and home.css; overrides use specificity, not !important. */
+
+/* ---------- name-tag cursor (components/cursor.tsx) ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; contain: layout style; will-change: transform; view-transition-name: cursor; }
+.cursor-body { position: absolute; left: 12px; top: 14px; opacity: 0; transform: scale(0.6); transform-origin: 0 0;
+  transition: opacity 300ms ease-out, transform 300ms var(--ease); }
+.cursor.is-on .cursor-body { opacity: 1; transform: none; transition-duration: 150ms, 220ms; transition-delay: 20ms; }
+/* Dialogs sit in the top layer above it; step aside rather than hover dimmed under the backdrop. */
+:root:has(dialog[open]) .cursor-body { opacity: 0; transform: scale(0.6); transition-delay: 0ms; }
+
+.cursor-arrow { display: block; fill: var(--accent); stroke: var(--on-accent); stroke-width: 1; stroke-linejoin: round; }
+.cursor-tag { position: absolute; left: 11px; top: 14px; box-sizing: content-box; height: 20px; padding: 0 8px; overflow: hidden;
+  border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.14), 0 4px 12px rgba(17, 17, 19, 0.12);
+  /* Only the width moves, so the pill's corners never stretch (the 9-patch rule). */
+  transition: width 200ms cubic-bezier(0.2, 1, 0.2, 1); }
+.cursor-text { display: inline-flex; align-items: center; gap: 2px; height: 20px; font: 500 12px/1 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0; text-shadow: none; transition: opacity 120ms ease-out; }
+.cursor-text svg { display: none; width: 12px; height: 12px; }
+.cursor-text[data-ext] svg { display: block; }
+.cursor-tag.is-swapping .cursor-text { opacity: 0; transition-duration: 80ms; }
+.cursor-measure { position: absolute; left: 0; top: 0; width: max-content; visibility: hidden; }
+
+/* It is captured on its own across page transitions, so it never ghosts in the outgoing snapshot. */
+::view-transition-old(cursor) { display: none; }
+::view-transition-group(cursor), ::view-transition-new(cursor) { animation: none; }
+
+/* ---------- magnetic CTAs: the shell moves up to 6px, the label 1.5x that ---------- */
+[data-magnetic] { translate: var(--mx, 0px) var(--my, 0px); }
+[data-magnetic] > * { display: inline-block; translate: calc(var(--mx, 0px) * 0.5) calc(var(--my, 0px) * 0.5); }
+
+/* ---------- hero: lines set in from behind their baseline, then the selection box draws ---------- */
+.hero-title .hero-line { display: inline-block; }
+/* The box hugs the line box (as a design tool's text frame does), not the taller font content area. */
+.hero .spec { display: inline-block; }
+.hero .spec-box { inset: -3px -10px -6px; border: 0; background: none; opacity: 1; animation: none; }
+.spec-outline { position: absolute; inset: 0; overflow: visible; }
+.spec-outline rect { x: 0.5px; y: 0.5px; width: calc(100% - 1px); height: calc(100% - 1px); fill: none;
+  stroke: var(--accent); stroke-width: 1; stroke-dasharray: 1 1; shape-rendering: crispEdges; }
+.spec-h { position: absolute; width: 5px; height: 5px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--accent); }
+.spec-h:nth-of-type(1) { left: -2px; top: -2px; }
+.spec-h:nth-of-type(2) { right: -2px; top: -2px; }
+.spec-h:nth-of-type(3) { right: -2px; bottom: -2px; }
+.spec-h:nth-of-type(4) { left: -2px; bottom: -2px; }
+.spec-tag { position: absolute; left: 0; top: calc(100% + 4px); padding: 3px 5px; border-radius: 4px; background: var(--accent); color: var(--on-accent);
+  font: 500 10px/1 var(--font-mono); font-style: normal; letter-spacing: 0; white-space: nowrap; }
+
+/* Room under the headline for the spec tag (the box is hidden below 641px, see home.css). */
+@media (min-width: 641px) { .hero .hero-title { margin-bottom: var(--s-2); } }
+
+@keyframes hero-line {
+  /* The clip's bottom edge stays on the line's baseline in page space while the text rises through it. */
+  from { opacity: 0; transform: translateY(0.6em); clip-path: inset(-0.5em -0.5em 0.3em -0.5em); }
+  to { opacity: 1; transform: none; clip-path: inset(-0.5em -0.5em -0.3em -0.5em); }
+}
+@keyframes spec-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes spec-pop { from { transform: scale(0); } to { transform: none; } }
+@keyframes spec-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Fill-mode both: without animation support everything simply renders set. data-hero="set" = already played this session. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-hero="set"]) .hero-title .hero-line { animation: hero-line 600ms cubic-bezier(0.2, 1, 0.2, 1) both; }
+  :root:not([data-hero="set"]) .hero-title .spec .hero-line { animation-delay: 90ms; }
+  :root:not([data-hero="set"]) .spec-outline rect { animation: spec-trace 400ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both; }
+  :root:not([data-hero="set"]) .spec-h { animation: spec-pop 160ms cubic-bezier(0.2, 1, 0.2, 1) both; }
+  :root:not([data-hero="set"]) .spec-h:nth-of-type(1) { animation-delay: 950ms; }
+  :root:not([data-hero="set"]) .spec-h:nth-of-type(2) { animation-delay: 990ms; }
+  :root:not([data-hero="set"]) .spec-h:nth-of-type(3) { animation-delay: 1030ms; }
+  :root:not([data-hero="set"]) .spec-h:nth-of-type(4) { animation-delay: 1070ms; }
+  :root:not([data-hero="set"]) .spec-tag { animation: spec-rise 200ms cubic-bezier(0.16, 1, 0.3, 1) 1150ms both; }
+}
+/* Reduced motion: the headline renders set and the box shows, static, on hover only (home.css handles the hover). */
+@media (prefers-reduced-motion: reduce) { .hero .spec-box { opacity: 0; } }
+
+/* ---------- capability redlines: real padding and spacing, measured on enter ---------- */
+.bento .tile { position: relative; }
+.redline { position: absolute; left: var(--x); top: var(--y); z-index: 1; pointer-events: none; color: var(--accent); opacity: 0;
+  transition: opacity 120ms ease-out, clip-path 120ms ease-out; }
+.redline-v { width: 5px; height: var(--len); margin-left: -2px; border-block: 1px solid;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; }
+.redline-h { width: var(--len); height: 5px; margin-top: -2px; border-inline: 1px solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+/* The lines draw from one end; under reduced motion there is no start clip, so they only fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .redline-v { clip-path: inset(0 -40px 100% -40px); }
+  .redline-h { clip-path: inset(-30px 100% -30px -30px); }
+}
+.redline::after { content: attr(data-v); position: absolute; padding: 2px 4px; border-radius: 3px; background: var(--accent); color: var(--on-accent);
+  font: 500 10px/1 var(--font-mono); letter-spacing: 0; white-space: nowrap; text-shadow: none; opacity: 0; transition: opacity 120ms ease-out; }
+.redline-v::after { left: 8px; top: 50%; translate: 0 -50%; }
+.redline-h::after { left: 0; bottom: 8px; }
+
+.tile[data-measured]:has(:focus-visible) .redline { opacity: 1; transition: opacity 150ms ease-out 120ms, clip-path 160ms var(--ease) 120ms; }
+.tile[data-measured]:has(:focus-visible) .redline-v { clip-path: inset(0 -40px 0 -40px); }
+.tile[data-measured]:has(:focus-visible) .redline-h { clip-path: inset(-30px 0 -30px -30px); }
+.tile[data-measured]:has(:focus-visible) .redline::after { opacity: 1; transition: opacity 150ms ease-out 180ms; }
+@media (hover: hover) and (pointer: fine) {
+  .tile[data-measured]:hover .redline { opacity: 1; transition: opacity 150ms ease-out 120ms, clip-path 160ms var(--ease) 120ms; }
+  .tile[data-measured]:hover .redline-v { clip-path: inset(0 -40px 0 -40px); }
+  .tile[data-measured]:hover .redline-h { clip-path: inset(-30px 0 -30px -30px); }
+  .tile[data-measured]:hover .redline::after { opacity: 1; transition: opacity 150ms ease-out 180ms; }
+}
+
+/* Mini UI: titles break at their camel-case seam and step down only when the card is narrow, never clipping ("CathedralFlo"). */
+.demo-ui .ui-card { container-type: inline-size; }
+.demo-ui .ui-card b { font-size: max(9px, min(1em, 17cqi)); }

@@ -35,7 +35,7 @@ export function ProofStrip() {
     <dl ref={root} className="proof">
       {PROOF.map((p, i) => (
         <div key={p.label} className="proof-item">
-          <dt className="proof-value"><span data-n={i}>{fmt(p.value, p.decimals)}</span>{p.suffix}</dt>
+          <dt className="proof-value"><span data-n={i}>{fmt(p.value, p.decimals)}</span>{p.suffix && <span className="proof-suffix">{p.suffix}</span>}</dt>
           <dd className="proof-label">{p.label}</dd>
         </div>
       ))}

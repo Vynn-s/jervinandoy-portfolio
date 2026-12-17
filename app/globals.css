@@ -33,10 +33,13 @@
   --col-wide: 880px;
   --pad-x: 24px;
   --tap: 44px;
-  /* type: Figtree via --font-sans; mono has no webfont */
+  /* type: Figtree (--font-sans) for body and UI; Instrument Serif (--font-display, set by next/font in app/layout.tsx)
+     for display only, never under 30px. Its small x-height needs about 1.3x the sans size to hold the same weight.
+     The display cap keeps the hero's unbreakable accent phrase inside the 640px column. Mono has no webfont. */
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --fs-display: clamp(36px, 5.2vw, 52px); --lh-display: 1.06;
-  --fs-h1: clamp(32px, 4.2vw, 40px); --lh-h1: 1.12;
+  --fs-display: clamp(42px, 2.2vw + 30px, 60px); --lh-display: 1.04;
+  --fs-h1: clamp(40px, 1.6vw + 32px, 54px); --lh-h1: 1.06;
+  --track-display: -0.012em;
   --fs-h2: 24px; --lh-h2: 1.25;
   --fs-h3: 18px; --lh-h3: 1.35;
   --fs-lead: 18px; --lh-lead: 1.6;
@@ -89,22 +92,39 @@ button { font: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 
-::selection { background: var(--accent); color: var(--on-accent); }
-input, textarea { caret-color: var(--accent); }
+/* ---------- browser surfaces, from the palette ---------- */
+/* A tint, not a fill: selected text keeps its own ink, and the column's page-coloured halo is dropped so it doesn't box each letter. */
+::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); color: inherit; text-shadow: none; }
+:root { caret-color: var(--accent); accent-color: var(--accent); }
 .accent-text { color: var(--accent); }
+a { text-decoration-skip-ink: auto; }
 html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
-::-webkit-scrollbar-thumb:hover { background: var(--faint); background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: content-box; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ---------- page transitions: React <ViewTransition> in app/layout.tsx. A short fade with a small rise. ---------- */
+/* ---------- page transitions: React <ViewTransition> in app/layout.tsx. A short fade with a small rise. ----------
+   Shared screens (<ViewTransition name="shot-{slug}" share="morph">, project thumbnail to case-study screen) fly
+   between their two boxes while the page fades round them. Both crops fill the moving box, so a different aspect
+   ratio at each end never stretches. */
+::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: var(--ease); }
 ::view-transition-group(.page) { animation: none; }
 ::view-transition-old(.page) { animation: var(--dur-1) ease-out both vt-out; }
 ::view-transition-new(.page) { animation: var(--dur-3) var(--ease) 60ms both vt-in; }
+::view-transition-group(.morph) { overflow: clip; border-radius: var(--r-media); }
+::view-transition-old(.morph), ::view-transition-new(.morph) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+::view-transition-old(.morph) { animation: 200ms ease-out both vt-out; }
+::view-transition-new(.morph) { animation: 260ms ease-out both vt-fade; }
 @keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-fade { from { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/* Reduced motion: nothing travels. Every snapshot sits at its final place and the two states crossfade. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation: none !important; }
+  ::view-transition-old(*) { animation: var(--dur-2) ease both vt-out !important; }
+  ::view-transition-new(*) { animation: var(--dur-2) ease both vt-fade !important; }
+}
 
 /* ---------- Apple-style polish: sections ease in as they scroll into view, controls give a soft press ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -209,17 +229,23 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 .column :is(button.chip[aria-pressed="true"], .btn, .pill, .feature-tag, .tile, .cta, .clip-media, .player) { text-shadow: none; }
 .cta { text-shadow: none; }
 /* ---------- typography ---------- */
-/* Type roles. Name the role, not the size. */
-.t-display, .hero-title { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-medium); letter-spacing: -0.035em; }
-.t-h1, .page-title { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-medium); letter-spacing: -0.028em; }
+/* Type roles. Name the role, not the size.
+   Display roles are Instrument Serif at its one weight (400; anything heavier would be faked). A serif needs far less
+   negative tracking than a grotesk, and hanging punctuation (Safari) lets an opening quote sit outside the edge. */
+.page-title, .hero-title, .cta-title, .cs-next-title {
+  font-family: var(--font-display), "Iowan Old Style", Georgia, serif; font-weight: 400; font-synthesis: none;
+  letter-spacing: var(--track-display); font-kerning: normal; hanging-punctuation: first allow-end last; text-wrap: balance;
+}
+.page-title { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+.page-title.hero-title, .page-title.cs-title { font-size: var(--fs-display); line-height: var(--lh-display); }
+/* The accent phrase is the only italic on the site. The italic leans past its box, so give the last letter room. */
+:is(.page-title, .cta-title) .accent-text { font-style: italic; padding-inline-end: 0.06em; }
 .t-h2, .section-title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
 .t-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); }
 .t-body { font-size: var(--fs-body); line-height: var(--lh-body); }
 .t-small { font-size: var(--fs-small); line-height: var(--lh-small); }
 .t-caption { font-size: var(--fs-caption); line-height: var(--lh-caption); letter-spacing: 0.005em; }
-.label, .section-eyebrow { font-family: var(--font-mono); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); letter-spacing: 0.06em; text-transform: uppercase; }
-.section-eyebrow { color: var(--muted); margin-bottom: var(--s-2); }
 .proof-value, .count, .cs-facts dd { font-variant-numeric: tabular-nums; }
 .page-header { gap: var(--head-gap); }
 .page-header .back { margin-bottom: var(--s-2); }
@@ -287,7 +313,7 @@ div.shot { aspect-ratio: 16 / 9; }
 .carousel-nav .foot-btn:disabled { opacity: 0.4; background: none; color: var(--muted); }
 .demo-video { display: block; max-width: 100%; max-height: min(78vh, 760px); margin: 0 auto; border-radius: var(--r-media); border: var(--hair); background: var(--tile); }
 .shot-note { font-size: var(--fs-caption); color: var(--faint); }
-.bullets { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--s-3); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-body); }
+.bullets { max-width: 70ch; margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--s-3); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-body); }
 .placeholder { padding: 40px 24px; border: 1px dashed var(--line-strong); border-radius: var(--r-media); text-align: center; font-size: var(--fs-small); color: var(--muted); }
 
 
@@ -490,7 +516,7 @@ button.chip[aria-pressed="true"] .chip-count { color: inherit; opacity: 0.75; }
 
 /* ---------- closing call ---------- */
 .cta { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); padding: var(--s-7) 0 0; border-top: var(--hair); text-shadow: none; }
-.cta-title { max-width: 18ch; font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-medium); letter-spacing: -0.028em; text-wrap: balance; }
+.cta-title { max-width: 16ch; font-size: var(--fs-h1); line-height: var(--lh-h1); }
 
 /* ---------- 404 ---------- */
 .not-found { padding-top: 24px; }

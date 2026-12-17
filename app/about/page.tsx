@@ -39,7 +39,7 @@ export default function AboutPage() {
       <LinkRows title="Contact me" items={contacts} />
 
       <section className="stack-v gap-16" aria-labelledby="xp">
-        <div><p className="section-eyebrow">Experience</p><h2 className="section-title" id="xp">Design and video</h2></div>
+        <h2 className="section-title" id="xp">Experience</h2>
         <div>
           {WORK.map((w) => (
             <div key={w.role} className="ab-xp">
@@ -56,7 +56,7 @@ export default function AboutPage() {
 
       {CERTIFICATIONS.length > 0 && (
         <section className="stack-v gap-16" aria-labelledby="certs">
-          <div><p className="section-eyebrow">Certification</p><h2 className="section-title" id="certs">Credentials</h2></div>
+          <h2 className="section-title" id="certs">Credentials</h2>
           <div>
             {CERTIFICATIONS.map((c) => (
               <a key={c.title} href={c.url} target="_blank" rel="noreferrer" className="ab-cert pg-row">

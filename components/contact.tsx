@@ -13,13 +13,14 @@ const GMAIL = `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm",
 export const openContact = () => window.dispatchEvent(new Event(OPEN_CONTACT));
 
 // A real mailto link, so it still works if JavaScript does not. With it, the click opens the pop-up instead.
-export function ContactButton({ className, label, onOpen, children }: { className?: string; label?: string; onOpen?: () => void; children: ReactNode }) {
+export function ContactButton({ className, label, onOpen, magnetic, children }: { className?: string; label?: string; onOpen?: () => void; magnetic?: boolean; children: ReactNode }) {
   return (
     <a
       href={MAILTO}
       className={className}
       aria-label={label}
       aria-haspopup="dialog"
+      data-magnetic={magnetic || undefined}
       onClick={(e) => {
         e.preventDefault();
         onOpen?.();
@@ -36,7 +37,7 @@ export function ContactCta() {
     <section className="cta">
       <h2 className="cta-title">Hiring, or have something to build?</h2>
       <p className="lead">Internships, full-time roles and freelance projects are all welcome. Send a short note on what you need and I will take it from there.</p>
-      <ContactButton className="btn btn-dark">Contact me</ContactButton>
+      <ContactButton className="btn btn-dark" magnetic>Contact me</ContactButton>
     </section>
   );
 }
@@ -81,7 +82,7 @@ export function ContactDialog({ resume }: { resume: boolean }) {
         <h2 id="contact-title" className="contact-title">Contact me</h2>
         <div className="contact-address">
           <span ref={address} className="contact-email">{EMAIL}</span>
-          <button type="button" className="contact-copy" onClick={copy} data-copied={copied || undefined}>
+          <button type="button" className="contact-copy" data-copy-email onClick={copy} data-copied={copied || undefined}>
             {copied ? <NavIcons.check /> : <NavIcons.copy />}
             {copied ? "Copied" : "Copy"}
           </button>

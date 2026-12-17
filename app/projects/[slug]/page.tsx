@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Carousel } from "@/components/carousel";
 import { QueueMockup } from "@/components/case-study/queue-mockup";
 import { RoleFlow } from "@/components/case-study/role-flow";
@@ -45,13 +46,10 @@ function Facts({ project }: { project: Project }) {
   );
 }
 
-function Section({ n, title, intro, breakout, children }: { n: number; title: string; intro?: string; breakout?: boolean; children: React.ReactNode }) {
+function Section({ title, intro, breakout, children }: { title: string; intro?: string; breakout?: boolean; children: React.ReactNode }) {
   return (
     <section className={breakout ? "cs-section breakout" : "cs-section"}>
-      <div>
-        <p className="section-eyebrow cs-eyebrow">{String(n).padStart(2, "0")}</p>
-        <h2 className="section-title">{title}</h2>
-      </div>
+      <h2 className="section-title">{title}</h2>
       {intro && <p className="lead">{intro}</p>}
       {children}
     </section>
@@ -64,7 +62,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   const next = nextProject(project.slug);
-  let n = 0; // running section number for the eyebrows
   // A single detail line only repeats the summary shown in the header.
   const overview = project.details && project.details.length > 1 ? project.details : undefined;
   const flagship = PROJECTS.find((p) => p.method && p.slug !== project.slug);
@@ -81,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <NavIcons.arrowLeft />
           All projects
         </Link>
-        <h1 className="page-title">{project.title}</h1>
+        <h1 className="page-title cs-title">{project.title}</h1>
         {!project.soon && <p className="lead cs-summary">{project.summary}</p>}
         <Facts project={project} />
         {links.length > 0 && (
@@ -111,16 +108,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       ) : (
         <>
           {project.images?.length ? (
-            <Section n={++n} title="Screens" breakout>
+            <Section title="Screens" breakout>
               <div className="gallery">
-                <Carousel images={project.images} title={project.title} />
+                <Carousel images={project.images} title={project.title} shared={`shot-${project.slug}`} />
                 {project.imageNote && <p className="shot-note">{project.imageNote}</p>}
               </div>
             </Section>
           ) : null}
 
           {project.outcomes?.length ? (
-            <Section n={++n} title="Results">
+            <Section title="Results">
               <ul className="bullets cs-results">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
             </Section>
           ) : null}
@@ -128,27 +125,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.slug === "cathedralflow" && <QueueMockup />}
 
           {overview ? (
-            <Section n={++n} title="Overview">
+            <Section title="Overview">
               {overview.map((p, i) => <p key={i} className="lead">{p}</p>)}
             </Section>
           ) : null}
 
           {project.flow?.length ? (
             <Section
-              n={++n}
               title="Workflow"
               intro={`Each step is handled by: ${[...new Set(project.flow.map((s) => s.role))].join(", ")}. Stage names below are illustrative.`}
             >
               <RoleFlow steps={project.flow} />
             </Section>
           ) : project.features?.length ? (
-            <Section n={++n} title="Features">
+            <Section title="Features">
               <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
             </Section>
           ) : null}
 
           {project.video ? (
-            <Section n={++n} title="In use" breakout>
+            <Section title="In use" breakout>
               <div className="gallery">
                 <video className="demo-video" src={project.video.src} poster={project.video.poster} controls muted playsInline preload="none" />
                 {project.video.note && <p className="shot-note">{project.video.note}</p>}
@@ -157,13 +153,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           {project.highlights?.length ? (
-            <Section n={++n} title="Highlights">
+            <Section title="Highlights">
               <ul className="bullets">{project.highlights.map((f) => <li key={f}>{f}</li>)}</ul>
             </Section>
           ) : null}
 
           {project.method && (
-            <Section n={++n} title="Method">
+            <Section title="Method">
               <p className="lead">
                 Built with <span className="cs-accent">{project.method.name}</span>. {project.method.note}
               </p>
@@ -187,7 +183,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           )}
 
           {project.techStack?.length ? (
-            <Section n={++n} title="Built with">
+            <Section title="Built with">
               <div className="cs-stack">
                 {project.techStack.map((g) => (
                   <div key={g.category} className="cs-layer">
@@ -210,12 +206,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <nav aria-label="Next project">
           <Link href={`/projects/${next.slug}`} className="cs-next">
             {next.images?.[0] && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={next.images[0]} alt="" width={1600} height={1062} className="cs-next-img" loading="lazy" decoding="async" />
+              // Same name as the next page's first screen, so the thumbnail grows into it.
+              <ViewTransition name={`shot-${next.slug}`} share="morph">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={next.images[0]} alt="" width={1600} height={1062} className="cs-next-img" loading="lazy" decoding="async" />
+              </ViewTransition>
             )}
             <span className="cs-next-body">
-              <span className="label">Next project</span>
-              <span className="cs-next-title">{next.title}</span>
+              <span className="cs-next-title"><span className="cs-next-up">Up next</span> {next.title}</span>
               <span className="cs-next-sum">{next.summary}</span>
             </span>
             <span className="cs-next-go"><NavIcons.arrowRight /></span>

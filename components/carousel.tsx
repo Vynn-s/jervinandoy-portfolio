@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { ViewTransition, useRef, useState } from "react";
 import { NavIcons } from "@/components/icons";
 import { screenAlt } from "@/components/screen-alt";
 
 // Native scroll-snap track: swipe or trackpad-scroll between images, or use the buttons.
-export function Carousel({ images, title }: { images: string[]; title: string }) {
+// `shared` names the first screen so the project's thumbnail elsewhere morphs into it on navigation.
+export function Carousel({ images, title, shared }: { images: string[]; title: string; shared?: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const step = (el: HTMLDivElement) => (el.scrollWidth - el.clientWidth) / (images.length - 1);
@@ -29,10 +30,11 @@ export function Carousel({ images, title }: { images: string[]; title: string })
         }}
         onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / step(e.currentTarget)))}
       >
-        {images.map((src, i) => (
+        {images.map((src, i) => {
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={src} alt={screenAlt(title, src)} width={1600} height={1062} className="shot" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
-        ))}
+          const img = <img key={src} src={src} alt={screenAlt(title, src)} width={1600} height={1062} className="shot" loading={i === 0 ? "eager" : "lazy"} decoding="async" />;
+          return i === 0 && shared ? <ViewTransition key={src} name={shared} share="morph">{img}</ViewTransition> : img;
+        })}
       </div>
       {images.length > 1 && (
         <div className="carousel-nav">

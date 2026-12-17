@@ -1,18 +1,34 @@
-/* Project showcase: the Home lead card and the one image-led row used on Home and /projects. */
+/* Project showcase: Home's editorial spreads and the image-led row on /projects. */
 
-/* ---------- lead project: a framed real screen, then text ---------- */
-.feature { position: relative; display: flex; flex-direction: column; gap: var(--s-3, 12px); text-shadow: none; }
-.feature-media { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1062; object-fit: cover; object-position: top; border-radius: var(--r-media, 14px); border: var(--hair, 1px solid var(--line)); background: var(--tile); box-shadow: var(--shadow-media, 0 1px 2px rgba(17, 17, 19, 0.06), 0 12px 32px -12px rgba(17, 17, 19, 0.14)); transition: transform var(--dur-3, 320ms) var(--ease); }
-.feature:hover .feature-media { transform: translateY(-2px); }
-.feature-meta { margin-top: var(--s-2, 8px); font: 500 var(--fs-label, 12px)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.feature-title { font-size: var(--fs-h2, 24px); font-weight: var(--fw-bold, 600); letter-spacing: -0.02em; line-height: 1.25; }
-.feature-sum { font-size: var(--fs-body, 16px); line-height: 1.6; color: var(--ink-body); max-width: 56ch; }
-.feature-outcome { font-size: var(--fs-small, 14px); line-height: 1.5; color: var(--muted); max-width: 62ch; }
-.feature-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--fs-small, 14px); font-weight: 500; color: var(--accent); }
-.feature-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-media, 14px); }
-.feature:hover .feature-link { text-decoration: underline; text-underline-offset: 3px; }
-.feature-link:focus-visible { outline: none; }
-.feature:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-media, 14px); }
+/* ---------- spread: a large screen, then the title in the display face. Alternates sides for rhythm ---------- */
+.spread { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-6); align-items: end; margin-top: var(--s-8); }
+.spread-media { grid-column: 1 / 9; grid-row: 1; view-timeline: --spread block; }
+.spread-body { grid-column: 9 / -1; grid-row: 1; display: flex; flex-direction: column; gap: var(--s-2); padding-bottom: var(--s-2); }
+a.spread:nth-of-type(even) .spread-media { grid-column: 5 / -1; }
+a.spread:nth-of-type(even) .spread-body { grid-column: 1 / 5; }
+.spread-img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1062; object-fit: cover; object-position: top; border-radius: var(--r-media); border: var(--hair); background: var(--tile); box-shadow: var(--shadow-media); transition: transform var(--dur-3) var(--ease); }
+.spread-title { font: 400 clamp(36px, 4.4vw, 48px)/1.05 var(--font-display, Georgia, serif); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; transition: color var(--dur-1) ease; }
+.spread-sum { font-size: var(--fs-body); line-height: var(--lh-small); color: var(--ink-body); text-wrap: pretty; }
+.spread-tag { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+.spread:hover .spread-title { color: var(--accent); }
+.spread:focus-visible { outline: none; }
+.spread:focus-visible .spread-img { outline: 2px solid var(--accent); outline-offset: 4px; }
+.spread:focus-visible .spread-title { color: var(--accent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spread:hover .spread-img { transform: translateY(-3px); }
+}
+/* Differential drift: the screen slides up to 24px against its caption while the spread crosses the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .spread-img { animation: spread-drift linear both; animation-timeline: --spread; animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes spread-drift { from { translate: 0 24px; } to { translate: 0 -24px; } }
+@media (max-width: 900px) {
+  .spread, a.spread:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); margin-top: var(--s-7); }
+  .spread .spread-media, .spread .spread-body, a.spread:nth-of-type(even) .spread-media, a.spread:nth-of-type(even) .spread-body { grid-column: 1; grid-row: auto; }
+  .spread-body { padding-bottom: 0; }
+}
 
 /* ---------- project row: thumbnail, text, arrow. Home and /projects share it ---------- */
 .pj-list { display: flex; flex-direction: column; border-bottom: var(--hair, 1px solid var(--line)); }
@@ -20,8 +36,8 @@
 .pj-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: var(--r-md, 10px); border: var(--hair, 1px solid var(--line)); background: var(--tile); transition: transform var(--dur-3, 320ms) var(--ease); }
 .pj:hover .pj-img { transform: translateY(-2px); }
 .pj-body { display: flex; flex-direction: column; gap: var(--s-1, 4px); min-width: 0; }
-.pj-tag { font: 500 var(--fs-label, 12px)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.pj-title { font-size: var(--fs-h3, 18px); font-weight: var(--fw-bold, 600); letter-spacing: -0.01em; line-height: 1.35; text-wrap: balance; }
+.pj-tag { font-size: var(--fs-caption, 13px); line-height: 1.45; color: var(--muted); }
+.pj-title { font: 400 28px/1.1 var(--font-display, Georgia, serif); letter-spacing: -0.01em; text-wrap: balance; }
 .pj-sum { font-size: var(--fs-small, 14px); line-height: 1.5; color: var(--ink-body); }
 .pj-go { display: flex; color: var(--subtle); transition: transform var(--dur-3, 320ms) var(--ease), color var(--dur-1, 120ms) ease; }
 .pj:hover .pj-title { color: var(--accent); }
@@ -33,6 +49,6 @@
   .pj-go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feature-media, .pj-img, .pj-go { transition: none; }
-  .feature:hover .feature-media, .pj:hover .pj-img, .pj:hover .pj-go { transform: none; }
+  .spread-img, .spread-title, .pj-img, .pj-go { transition: none; }
+  .pj:hover .pj-img, .pj:hover .pj-go { transform: none; }
 }

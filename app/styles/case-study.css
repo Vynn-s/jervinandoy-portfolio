@@ -1,17 +1,21 @@
 /* Project case study: header facts, the authored CathedralFlow screen, the role flow, method, stack, next link.
    Tokens come from globals.css. Filled surfaces opt out of the column's text halo. */
-.cs-header { display: flex; flex-direction: column; gap: 20px; }
-.cs-header .back { align-self: flex-start; margin-bottom: 4px; }
+/* Header: back link, a large serif title, the summary close under it, then the facts set apart as a spec sheet. */
+.cs-header { display: flex; flex-direction: column; gap: var(--s-5); }
+.cs-header .back { align-self: flex-start; margin-bottom: var(--s-3); }
+.cs-header .cs-title { margin-bottom: calc(var(--s-2) * -1); }
 .cs-summary { font-size: var(--fs-lead, 18px); color: var(--ink-2); max-width: 46ch; }
 
-.cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 8px 0 0; border-block: 1px solid var(--line); }
-.cs-facts > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 14px 0; }
-.cs-facts > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: var(--s-3) 0 0; border-block: 1px solid var(--line); }
+.cs-facts > div { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-4) var(--s-4) var(--s-4) 0; }
+.cs-facts > div + div { padding-left: var(--s-4); border-left: 1px solid var(--line); }
 .cs-facts dt { font: 500 var(--fs-label, 12px)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .cs-facts dd { margin: 0; font-variant-numeric: tabular-nums; font-size: var(--fs-small, 14px); font-weight: 500; line-height: 1.4; color: var(--ink); }
 
 .cs-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.cs-section { display: flex; flex-direction: column; gap: 16px; }
+.cs-section { display: flex; flex-direction: column; gap: var(--s-4); }
+/* With no label over it, the heading does the announcing: a touch more room under it before the content starts. */
+.cs-section > .section-title { margin-bottom: var(--s-1); }
 .cs-sub { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .cs-accent { color: var(--accent); }
 .cs-caption { font-size: var(--fs-caption, 13px); color: var(--muted); line-height: 1.5; }
@@ -154,16 +158,17 @@
 .cs-next { display: grid; grid-template-columns: 144px minmax(0, 1fr) auto; align-items: center; gap: var(--s-5, 24px); padding: var(--s-5, 24px) 0; border-block: var(--hair, 1px solid var(--line)); }
 .cs-next-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: var(--r-md, 10px); border: var(--hair, 1px solid var(--line)); background: var(--tile); }
 .cs-next-body { min-width: 0; display: flex; flex-direction: column; gap: var(--s-1, 4px); }
-.cs-next .label { font: 500 var(--fs-label, 12px)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.cs-next-title { font-size: var(--fs-h2, 24px); font-weight: var(--fw-bold, 600); letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; transition: color var(--dur-1, 120ms) ease; }
+.cs-next-body { gap: var(--s-2, 8px); }
+/* "Up next" sits on the title's own line, muted, rather than as a label stacked over it. Display face from globals.css. */
+.cs-next-title { font-size: clamp(32px, 1.2vw + 24px, 40px); line-height: 1.05; transition: color var(--dur-1, 120ms) ease; }
+.cs-next-up { color: var(--muted); }
 .cs-next-sum { font-size: var(--fs-small, 14px); color: var(--ink-body); }
 .cs-next-go { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-pill, 999px); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background var(--dur-1, 120ms) ease, color var(--dur-1, 120ms) ease, transform var(--dur-3, 320ms) var(--ease); }
 .cs-next:hover .cs-next-title { color: var(--accent); }
 .cs-next:hover .cs-next-go { background: var(--accent); color: var(--on-accent); transform: translateX(4px); box-shadow: none; }
 .cs-next:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* ---------- numbered section eyebrows, results, carousel ---------- */
-.cs-eyebrow { font-variant-numeric: tabular-nums; }
+/* ---------- results, carousel ---------- */
 .cs-results { font-size: var(--fs-body, 16px); }
 .carousel > .shot { aspect-ratio: 1600 / 1062; height: auto; object-fit: cover; object-position: top; }
 .carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-media, 14px); }
@@ -178,7 +183,7 @@
   .cs-pending { padding: 22px 20px; }
   .cs-next { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4, 16px); }
   .cs-next-go { display: none; }
-  .cs-next-title { font-size: var(--fs-h3, 20px); }
+  .cs-next-title { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-next-go { transition: none; }

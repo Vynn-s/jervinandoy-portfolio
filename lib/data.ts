@@ -138,6 +138,7 @@ export type Project = {
   outcomes?: string[]; // real results only, e.g. evaluation scores or what changed for the users
   method?: { name: string; note: string; lenses?: { name: string; asks: string; measures: string }[] };
   flow?: { role: string; action: string; state: string }[]; // how one request moves between roles
+  story?: { image: string; role: string; caption: string }[]; // Home's pinned scroll sequence; `role` matches a `flow` role
 };
 
 export const PROJECTS: Project[] = [
@@ -190,6 +191,13 @@ export const PROJECTS: Project[] = [
       { role: "Requester", action: "Submits a request", state: "Submitted" },
       { role: "Parish Secretary", action: "Reviews the details", state: "In review" },
       { role: "Admin", action: "Gives final approval", state: "Approved" },
+    ],
+    // Captions restate the walkthrough note, `flow` and `features`; nothing new.
+    story: [
+      { image: "/projects/cathedralflow/new-request-conflict-check.jpg", role: "Requester", caption: "Books Parish Hall and gets a conflict warning. The booking form catches venue conflicts." },
+      { image: "/projects/cathedralflow/requester-dashboard.jpg", role: "Requester", caption: "Picks a free slot and submits. The request is now Submitted." },
+      { image: "/projects/cathedralflow/approval-queue.jpg", role: "Parish Secretary", caption: "Reviews the details in the approval queue, checks the decision assistant and approves." },
+      { image: "/projects/cathedralflow/audit-log.jpg", role: "Admin", caption: "Gives final approval, and the audit log records every step." },
     ],
     method: {
       name: "Design Science Research",
