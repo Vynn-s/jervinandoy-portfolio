@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import { Figtree } from "next/font/google";
 import { Backdrop } from "@/components/backdrop";
@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${NAME} · ${ROLE}`, template: `%s · ${NAME}` },
   description: INTRO,
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f11" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

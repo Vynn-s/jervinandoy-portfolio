@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { Contributions } from "@/components/contributions";
 import { ContactCta } from "@/components/contact";
 import { LinkRows } from "@/components/link-rows";
 import { Page, PageHeader } from "@/components/page";
@@ -19,7 +20,7 @@ export default function AboutPage() {
   const photos = ABOUT_PHOTOS.map((src) => (existsSync(path.join(process.cwd(), "public", src)) ? src : null));
   return (
     <Page>
-      <PageHeader back={{ href: "/", label: "Home" }} title="More about me" />
+      <PageHeader back={{ href: "/", label: "Home" }} title="About" intro="What I make, how I work, and the video work behind it." />
 
       <section className="stack-v gap-24">
         {photos.some(Boolean) && <PhotoStack photos={photos} />}
@@ -38,13 +39,13 @@ export default function AboutPage() {
       <LinkRows title="Contact me" items={contacts} />
 
       <section className="stack-v gap-16" aria-labelledby="xp">
-        <h2 className="section-title" id="xp">Experience</h2>
+        <div><p className="section-eyebrow">Experience</p><h2 className="section-title" id="xp">Design and video</h2></div>
         <div>
           {WORK.map((w) => (
             <div key={w.role} className="ab-xp">
-              <span className="ab-when">{w.period || "Ongoing"}</span>
+              <span className="ab-when">{w.period || w.company}</span>
               <div className="stack-v gap-8">
-                <span className="ab-role">{w.role} <span>· {w.company}</span></span>
+                <span className="ab-role">{w.role}{w.period && <span> · {w.company}</span>}</span>
                 {w.bullets.length > 0 && <ul className="bullets">{w.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
                 {w.tags.length > 0 && <span className="stack-v" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{w.tags.map((t) => <span key={t} className="pill">{t}</span>)}</span>}
               </div>
@@ -55,7 +56,7 @@ export default function AboutPage() {
 
       {CERTIFICATIONS.length > 0 && (
         <section className="stack-v gap-16" aria-labelledby="certs">
-          <h2 className="section-title" id="certs">Certifications</h2>
+          <div><p className="section-eyebrow">Certification</p><h2 className="section-title" id="certs">Credentials</h2></div>
           <div>
             {CERTIFICATIONS.map((c) => (
               <a key={c.title} href={c.url} target="_blank" rel="noreferrer" className="ab-cert pg-row">
@@ -68,6 +69,8 @@ export default function AboutPage() {
           </div>
         </section>
       )}
+
+      <Contributions />
 
       <ContactCta />
     </Page>

@@ -34,8 +34,8 @@ export function ContactButton({ className, label, onOpen, children }: { classNam
 export function ContactCta() {
   return (
     <section className="cta">
-      <h2 className="cta-title">Have something to design, build or edit?</h2>
-      <p className="lead">Internships, jobs and freelance work are all welcome.</p>
+      <h2 className="cta-title">Hiring, or have something to build?</h2>
+      <p className="lead">Internships, full-time roles and freelance projects are all welcome. Send a short note on what you need and I will take it from there.</p>
       <ContactButton className="btn btn-dark">Contact me</ContactButton>
     </section>
   );
@@ -85,7 +85,7 @@ export function ContactDialog({ resume }: { resume: boolean }) {
             {copied ? <NavIcons.check /> : <NavIcons.copy />}
             {copied ? "Copied" : "Copy"}
           </button>
-          <span className="sr-only" role="status">{copied ? "Email address copied" : ""}</span>
+          <span className="sr-only" role="status" aria-live="polite">{copied ? "Email address copied" : ""}</span>
         </div>
         <div className="contact-actions">
           <a href={GMAIL} target="_blank" rel="noreferrer" className="btn btn-dark">Open in Gmail</a>

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { NavIcons } from "@/components/icons";
 import { Page, PageHeader } from "@/components/page";
+import { ProjectRow } from "@/components/project-list";
 import { PROJECTS } from "@/lib/data";
-import "@/app/styles/pages.css";
+import "@/app/styles/projects.css";
 
 export const metadata: Metadata = { title: "Projects", description: "Case studies by Jervin Andoy: an offline-first logbook PWA, an iPhone outfit app, and a cathedral workflow system, with screens, stack and results." };
 
@@ -19,25 +18,8 @@ export default function ProjectsPage() {
           <h2 className="section-title">Built and documented</h2>
           <span className="count">{real.length}</span>
         </div>
-        <div>
-          {real.map((p) => {
-            const tech = p.techStack?.flatMap((t) => t.items).slice(0, 6) ?? [];
-            return (
-              <Link key={p.slug} href={`/projects/${p.slug}`} className="pj">
-                <span className="pj-tag">{p.tag}</span>
-                <span>
-                  <span className="pj-title">{p.title}</span>
-                  <span className="pj-sum" style={{ display: "block" }}>{p.summary}</span>
-                  {tech.length > 0 && <span className="pj-stack">{tech.map((t) => <span key={t} className="pill">{t}</span>)}</span>}
-                </span>
-                <span className="pg-go pj-go"><NavIcons.arrowUpRight /></span>
-                {p.images?.[0] && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.images[0]} alt="" className="pj-img" loading="lazy" decoding="async" />
-                )}
-              </Link>
-            );
-          })}
+        <div className="pj-list">
+          {real.map((p) => <ProjectRow key={p.slug} project={p} />)}
         </div>
       </section>
       {soon.length > 0 && (

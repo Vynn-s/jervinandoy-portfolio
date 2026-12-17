@@ -40,7 +40,7 @@ export function Capabilities() {
           <div className="ui-button ui-block" style={delay(1.2)}>Contact</div>
         </div>
         <h3 className="tile-title">UI/UX design</h3>
-        <p className="tile-text">Interface clarity, user flow and visual structure, from wireframe to finished screen.</p>
+        <p className="tile-text">Screens for people who are not technical: parish volunteers booking venues, a family logging work offline.</p>
       </article>
 
       <article className="tile">
@@ -49,9 +49,9 @@ export function Capabilities() {
             <li key={role} style={delay(i * 2)}>{role}</li>
           ))}
         </ol>
-        <h3 className="tile-title">Web systems</h3>
-        <p className="tile-text">CathedralFlow handles parish requests with role-based access.</p>
-        <Link href="/projects/cathedralflow" className="tile-link">Read the project <NavIcons.arrowRight /></Link>
+        <h3 className="tile-title">Web apps</h3>
+        <p className="tile-text">Role-based workflows built in React and Next.js, like the request and approval flow in CathedralFlow.</p>
+        <Link href="/projects/cathedralflow" className="tile-link">Read the case study <NavIcons.arrowRight /></Link>
       </article>
 
       <article className="tile">
@@ -62,7 +62,7 @@ export function Capabilities() {
           <span className="playhead" />
         </div>
         <h3 className="tile-title">Video editing</h3>
-        <p className="tile-text">3+ years of freelance editing: brand ads, promos, and short-form pacing.</p>
+        <p className="tile-text">3+ years of freelance editing: promos and brand ads for real clients.</p>
         {VIDEOS.length > 0 && <Link href="/work" className="tile-link">Watch the edits <NavIcons.arrowRight /></Link>}
       </article>
     </div>

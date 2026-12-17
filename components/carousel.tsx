@@ -2,15 +2,16 @@
 
 import { useRef, useState } from "react";
 import { NavIcons } from "@/components/icons";
+import { screenAlt } from "@/components/screen-alt";
 
 // Native scroll-snap track: swipe or trackpad-scroll between images, or use the buttons.
-export function Carousel({ images, alt }: { images: string[]; alt: string }) {
+export function Carousel({ images, title }: { images: string[]; title: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const step = (el: HTMLDivElement) => (el.scrollWidth - el.clientWidth) / (images.length - 1);
   const go = (i: number) => {
     const el = track.current;
-    if (el) el.scrollTo({ left: i * step(el), behavior: "smooth" });
+    if (el) el.scrollTo({ left: i * step(el), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
@@ -18,16 +19,24 @@ export function Carousel({ images, alt }: { images: string[]; alt: string }) {
       <div
         ref={track}
         className="carousel"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={`${title} screens`}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" && index < images.length - 1) { e.preventDefault(); go(index + 1); }
+          if (e.key === "ArrowLeft" && index > 0) { e.preventDefault(); go(index - 1); }
+        }}
         onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / step(e.currentTarget)))}
       >
-        {images.map((src) => (
+        {images.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={src} alt={alt} className="shot" loading="lazy" decoding="async" />
+          <img key={src} src={src} alt={screenAlt(title, src)} width={1600} height={1062} className="shot" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
         ))}
       </div>
       {images.length > 1 && (
         <div className="carousel-nav">
-          <span className="count">{index + 1} / {images.length}</span>
+          <span className="count" aria-live="polite">{index + 1} / {images.length}</span>
           <button type="button" className="foot-btn" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous image">
             <NavIcons.arrowLeft />
           </button>

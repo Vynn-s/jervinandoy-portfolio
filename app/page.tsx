@@ -1,9 +1,8 @@
 import Link from "next/link";
 import "./styles/home.css";
+import "./styles/projects.css";
 import { Capabilities } from "@/components/capabilities";
-import { Contributions } from "@/components/contributions";
 import { ContactButton, ContactCta } from "@/components/contact";
-import { NavIcons } from "@/components/icons";
 import { Page } from "@/components/page";
 import { ProofStrip } from "@/components/proof-strip";
 import { PixelName } from "@/components/pixel-name";
@@ -26,7 +25,7 @@ export default function Home() {
           </div>
         </div>
 
-        <h1 className="page-title">
+        <h1 className="page-title hero-title">
           {HEADLINE.lead}{" "}
           <span className="accent-text spec">
             {HEADLINE.emphasis}
@@ -35,7 +34,7 @@ export default function Home() {
         </h1>
 
         <p className="lead">
-          {INTRO} <Link href="/about" className="underline">More about me</Link>
+          {INTRO}
         </p>
         <p className="hero-facts">
           <span>{CERTIFICATIONS[0].title}</span>
@@ -43,8 +42,8 @@ export default function Home() {
         </p>
 
         <div className="hero-actions">
-          <ContactButton className="btn btn-dark">Contact me</ContactButton>
-          <a href="#work" className="btn btn-light">See the work</a>
+          <a href="#work" className="btn btn-dark">See the work</a>
+          <ContactButton className="underline hero-link">Contact me</ContactButton>
         </div>
       </section>
 
@@ -65,37 +64,13 @@ export default function Home() {
             <h2 className="section-title">Video &amp; motion</h2>
             <Link href="/work" className="home-more">View all</Link>
           </div>
-          <VideoGallery limit={4} />
+          <VideoGallery limit={3} />
         </section>
       )}
 
-      <section className="home-sec home-stack">
-        <div className="section-head">
-          <h2 className="section-title">Stack</h2>
-          <Link href="/stack" className="home-more">Full stack <NavIcons.arrowRight /></Link>
-        </div>
-        <div className="stack-v">
-          {STACK.map((g) => (
-            <div key={g.category} className="kv">
-              <span>{g.category}</span>
-              <span>{g.items.join(", ")}</span>
-            </div>
-          ))}
-          {CERTIFICATIONS.map((c) => (
-            <a key={c.title} href={c.url} target="_blank" rel="noreferrer" className="home-cert">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.badge} alt="" loading="lazy" decoding="async" />
-              <span className="row-body">
-                <span className="row-title">{c.title}</span>
-                <span className="row-sub">{c.issuer}</span>
-              </span>
-              <NavIcons.arrowUpRight />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <Contributions />
+      <p className="stack-line">
+        Built with {STACK[1].items.slice(0, 3).join(", ")}. <Link href="/stack" className="underline">Full stack</Link>
+      </p>
 
       <ContactCta />
     </Page>

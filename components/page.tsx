@@ -14,6 +14,7 @@ export function Footer() {
           <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
         ))}
       </nav>
+      <a href="#main" className="footer-top">Back to top</a>
     </footer>
   );
 }

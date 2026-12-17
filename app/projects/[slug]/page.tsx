@@ -45,10 +45,13 @@ function Facts({ project }: { project: Project }) {
   );
 }
 
-function Section({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
+function Section({ n, title, intro, breakout, children }: { n: number; title: string; intro?: string; breakout?: boolean; children: React.ReactNode }) {
   return (
-    <section className="cs-section">
-      <h2 className="section-title">{title}</h2>
+    <section className={breakout ? "cs-section breakout" : "cs-section"}>
+      <div>
+        <p className="section-eyebrow cs-eyebrow">{String(n).padStart(2, "0")}</p>
+        <h2 className="section-title">{title}</h2>
+      </div>
       {intro && <p className="lead">{intro}</p>}
       {children}
     </section>
@@ -61,6 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   const next = nextProject(project.slug);
+  let n = 0; // running section number for the eyebrows
   // A single detail line only repeats the summary shown in the header.
   const overview = project.details && project.details.length > 1 ? project.details : undefined;
   const flagship = PROJECTS.find((p) => p.method && p.slug !== project.slug);
@@ -106,55 +110,60 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       ) : (
         <>
+          {project.images?.length ? (
+            <Section n={++n} title="Screens" breakout>
+              <div className="gallery">
+                <Carousel images={project.images} title={project.title} />
+                {project.imageNote && <p className="shot-note">{project.imageNote}</p>}
+              </div>
+            </Section>
+          ) : null}
+
+          {project.outcomes?.length ? (
+            <Section n={++n} title="Results">
+              <ul className="bullets cs-results">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+            </Section>
+          ) : null}
+
           {project.slug === "cathedralflow" && <QueueMockup />}
 
           {overview ? (
-            <Section title="Overview">
+            <Section n={++n} title="Overview">
               {overview.map((p, i) => <p key={i} className="lead">{p}</p>)}
             </Section>
           ) : null}
 
           {project.flow?.length ? (
             <Section
+              n={++n}
               title="Workflow"
               intro={`Each step is handled by: ${[...new Set(project.flow.map((s) => s.role))].join(", ")}. Stage names below are illustrative.`}
             >
               <RoleFlow steps={project.flow} />
             </Section>
           ) : project.features?.length ? (
-            <Section title="Features">
+            <Section n={++n} title="Features">
               <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
             </Section>
           ) : null}
 
-          {project.images?.length ? (
-            <section className="cs-section breakout">
-              <h2 className="section-title">Screens</h2>
-              <div className="gallery">
-                <Carousel images={project.images} alt={`${project.title} screenshot`} />
-                {project.imageNote && <p className="shot-note">{project.imageNote}</p>}
-              </div>
-            </section>
-          ) : null}
-
           {project.video ? (
-            <section className="cs-section breakout">
-              <h2 className="section-title">In use</h2>
+            <Section n={++n} title="In use" breakout>
               <div className="gallery">
                 <video className="demo-video" src={project.video.src} poster={project.video.poster} controls muted playsInline preload="none" />
                 {project.video.note && <p className="shot-note">{project.video.note}</p>}
               </div>
-            </section>
+            </Section>
           ) : null}
 
           {project.highlights?.length ? (
-            <Section title="Highlights">
+            <Section n={++n} title="Highlights">
               <ul className="bullets">{project.highlights.map((f) => <li key={f}>{f}</li>)}</ul>
             </Section>
           ) : null}
 
           {project.method && (
-            <Section title="Method">
+            <Section n={++n} title="Method">
               <p className="lead">
                 Built with <span className="cs-accent">{project.method.name}</span>. {project.method.note}
               </p>
@@ -177,14 +186,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </Section>
           )}
 
-          {project.outcomes?.length ? (
-            <Section title="Outcomes">
-              <ul className="bullets">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
-            </Section>
-          ) : null}
-
           {project.techStack?.length ? (
-            <Section title="Built with">
+            <Section n={++n} title="Built with">
               <div className="cs-stack">
                 {project.techStack.map((g) => (
                   <div key={g.category} className="cs-layer">
@@ -206,8 +209,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {next && (
         <nav aria-label="Next project">
           <Link href={`/projects/${next.slug}`} className="cs-next">
+            {next.images?.[0] && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={next.images[0]} alt="" width={1600} height={1062} className="cs-next-img" loading="lazy" decoding="async" />
+            )}
             <span className="cs-next-body">
-              <span className="cs-next-title"><span className="sr-only">Next project: </span>{next.title}</span>
+              <span className="label">Next project</span>
+              <span className="cs-next-title">{next.title}</span>
               <span className="cs-next-sum">{next.summary}</span>
             </span>
             <span className="cs-next-go"><NavIcons.arrowRight /></span>
