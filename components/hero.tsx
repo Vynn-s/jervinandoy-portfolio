@@ -47,7 +47,6 @@ export function Hero() {
           <span className="spec-box" aria-hidden="true">
             <svg className="spec-outline" width="100%" height="100%"><rect pathLength="1" /></svg>
             <span className="spec-h" /><span className="spec-h" /><span className="spec-h" /><span className="spec-h" />
-            <span className="spec-tag">Instrument Serif · Italic · Accent</span>
           </span>
         </span>
       </h1>

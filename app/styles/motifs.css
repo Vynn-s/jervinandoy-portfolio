@@ -43,12 +43,6 @@
 .spec-h:nth-of-type(2) { right: -2px; top: -2px; }
 .spec-h:nth-of-type(3) { right: -2px; bottom: -2px; }
 .spec-h:nth-of-type(4) { left: -2px; bottom: -2px; }
-.spec-tag { position: absolute; left: 0; top: calc(100% + 4px); padding: 3px 5px; border-radius: 4px; background: var(--accent); color: var(--on-accent);
-  font: 500 10px/1 var(--font-mono); font-style: normal; letter-spacing: 0; white-space: nowrap; }
-
-/* Room under the headline for the spec tag (the box is hidden below 641px, see home.css). */
-@media (min-width: 641px) { .hero .hero-title { margin-bottom: var(--s-2); } }
-
 @keyframes hero-line {
   /* The clip's bottom edge stays on the line's baseline in page space while the text rises through it. */
   from { opacity: 0; transform: translateY(0.6em); clip-path: inset(-0.5em -0.5em 0.3em -0.5em); }
@@ -56,7 +50,6 @@
 }
 @keyframes spec-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes spec-pop { from { transform: scale(0); } to { transform: none; } }
-@keyframes spec-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* Fill-mode both: without animation support everything simply renders set. data-hero="set" = already played this session. */
 @media (prefers-reduced-motion: no-preference) {
@@ -68,7 +61,6 @@
   :root:not([data-hero="set"]) .spec-h:nth-of-type(2) { animation-delay: 990ms; }
   :root:not([data-hero="set"]) .spec-h:nth-of-type(3) { animation-delay: 1030ms; }
   :root:not([data-hero="set"]) .spec-h:nth-of-type(4) { animation-delay: 1070ms; }
-  :root:not([data-hero="set"]) .spec-tag { animation: spec-rise 200ms cubic-bezier(0.16, 1, 0.3, 1) 1150ms both; }
 }
 /* Reduced motion: the headline renders set and the box shows, static, on hover only (home.css handles the hover). */
 @media (prefers-reduced-motion: reduce) { .hero .spec-box { opacity: 0; } }

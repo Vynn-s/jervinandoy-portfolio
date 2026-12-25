@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { Carousel } from "@/components/carousel";
-import { QueueMockup } from "@/components/case-study/queue-mockup";
 import { RoleFlow } from "@/components/case-study/role-flow";
 import { NavIcons } from "@/components/icons";
 import { Page } from "@/components/page";
@@ -121,8 +120,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <ul className="bullets cs-results">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
             </Section>
           ) : null}
-
-          {project.slug === "cathedralflow" && <QueueMockup />}
 
           {overview ? (
             <Section title="Overview">
