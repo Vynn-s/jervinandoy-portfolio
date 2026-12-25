@@ -41,8 +41,8 @@ export function CommandMenu() {
   const external = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
   const commands: Command[] = [
     ...PAGES.map(([label, href, icon]) => ({ label, group: "Pages", icon, run: () => router.push(href) })),
-    ...PROJECTS.map((p) => ({ label: p.title, group: "Projects", icon: "projects" as const, run: () => router.push(`/projects/${p.slug}`) })),
-    { label: "Contact me", group: "Actions", icon: "mail", run: openContact },
+    ...PROJECTS.filter((p) => !p.soon).map((p) => ({ label: p.title, group: "Projects", icon: "projects" as const, run: () => router.push(`/projects/${p.slug}`) })),
+    { label: "Get in touch", group: "Actions", icon: "mail", run: openContact },
     {
       label: "Copy email address",
       group: "Actions",

@@ -32,8 +32,13 @@ export function Carousel({ images, title, shared }: { images: string[]; title: s
       >
         {images.map((src, i) => {
           // eslint-disable-next-line @next/next/no-img-element
-          const img = <img key={src} src={src} alt={screenAlt(title, src)} width={1600} height={1062} className="shot" loading={i === 0 ? "eager" : "lazy"} decoding="async" />;
-          return i === 0 && shared ? <ViewTransition key={src} name={shared} share="morph">{img}</ViewTransition> : img;
+          const img = <img src={src} alt={screenAlt(title, src)} width={1600} height={1062} className="shot" loading={i === 0 ? "eager" : "lazy"} decoding="async" />;
+          // Phone screens inside a shot are small, so each one opens at full size.
+          return (
+            <a key={src} href={src} target="_blank" rel="noreferrer" aria-label={`${screenAlt(title, src)}, open full size`}>
+              {i === 0 && shared ? <ViewTransition name={shared} share="morph">{img}</ViewTransition> : img}
+            </a>
+          );
         })}
       </div>
       {images.length > 1 && (

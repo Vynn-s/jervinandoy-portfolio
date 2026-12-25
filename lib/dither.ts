@@ -1,4 +1,4 @@
-// Shared helpers for the 1-bit "Davao horizon" art: ordered dithering, theme colours, ridgelines.
+// Shared helpers for the 1-bit sky behind the page: ordered dithering and theme colours.
 
 export type RGB = [number, number, number];
 
@@ -19,7 +19,7 @@ export function themeColors() {
     const m = getComputedStyle(probe).color.match(/[\d.]+/g)!.map(Number);
     return [m[0], m[1], m[2]];
   };
-  const c = { bg: read("--bg"), ink: read("--ink"), accent: read("--accent"), surface: read("--surface") };
+  const c = { bg: read("--bg"), ink: read("--ink"), accent: read("--accent") };
   probe.remove();
   const dark = c.bg[0] + c.bg[1] + c.bg[2] < 384;
   return { ...c, dark };
@@ -33,16 +33,6 @@ export function rng(seed: number) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-// Height (0..1 of the band) of the far range at u in 0..1: rolling ridges plus Mount Apo's broad massif.
-export function apoRidge(u: number) {
-  const apo = 0.7 * Math.exp(-(((u - 0.87) / 0.085) ** 2)) + 0.06 * Math.exp(-(((u - 0.858) / 0.012) ** 2));
-  const roll = 0.07 * Math.sin(u * 9.1 + 0.6) + 0.04 * Math.sin(u * 23.7 + 2.1) + 0.015 * Math.sin(u * 61 + 1.3);
-  return 0.28 + apo + roll;
-}
-export function lowRidge(u: number) {
-  return 0.22 + 0.08 * Math.sin(u * 6.3 + 2.4) + 0.05 * Math.sin(u * 17.9 + 0.3) + 0.02 * Math.sin(u * 47 + 4);
 }
 
 // Calls back whenever the light/dark theme flips (toggle or OS setting). Returns a cleanup.

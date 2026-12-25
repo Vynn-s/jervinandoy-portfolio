@@ -13,14 +13,13 @@ const GMAIL = `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm",
 export const openContact = () => window.dispatchEvent(new Event(OPEN_CONTACT));
 
 // A real mailto link, so it still works if JavaScript does not. With it, the click opens the pop-up instead.
-export function ContactButton({ className, label, onOpen, magnetic, children }: { className?: string; label?: string; onOpen?: () => void; magnetic?: boolean; children: ReactNode }) {
+export function ContactButton({ className, label, onOpen, children }: { className?: string; label?: string; onOpen?: () => void; children: ReactNode }) {
   return (
     <a
       href={MAILTO}
       className={className}
       aria-label={label}
       aria-haspopup="dialog"
-      data-magnetic={magnetic || undefined}
       onClick={(e) => {
         e.preventDefault();
         onOpen?.();
@@ -35,9 +34,9 @@ export function ContactButton({ className, label, onOpen, magnetic, children }: 
 export function ContactCta() {
   return (
     <section className="cta">
-      <h2 className="cta-title">Hiring, or have something to build?</h2>
-      <p className="lead">Internships, full-time roles and freelance projects are all welcome. Send a short note on what you need and I will take it from there.</p>
-      <ContactButton className="btn btn-dark" magnetic>Contact me</ContactButton>
+      <h2 className="cta-title">Have a role or a project in mind?</h2>
+      <p className="lead">I&apos;m open to internships, full-time roles and freelance work. Questions about anything on here are welcome too.</p>
+      <ContactButton className="btn btn-dark">Get in touch</ContactButton>
     </section>
   );
 }
@@ -79,10 +78,10 @@ export function ContactDialog({ resume }: { resume: boolean }) {
   return (
     <dialog ref={dialog} className="contact" aria-labelledby="contact-title" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
       <div className="contact-body">
-        <h2 id="contact-title" className="contact-title">Contact me</h2>
+        <h2 id="contact-title" className="contact-title">Get in touch</h2>
         <div className="contact-address">
           <span ref={address} className="contact-email">{EMAIL}</span>
-          <button type="button" className="contact-copy" data-copy-email onClick={copy} data-copied={copied || undefined}>
+          <button type="button" className="contact-copy" onClick={copy} data-copied={copied || undefined}>
             {copied ? <NavIcons.check /> : <NavIcons.copy />}
             {copied ? "Copied" : "Copy"}
           </button>

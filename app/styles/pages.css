@@ -28,9 +28,25 @@ a.pg-row:hover .pg-go { color: var(--accent); transform: translate(2px, -2px); }
 @media (max-width: 640px) { .vid-empty { padding: 20px; } }
 
 /* ---- stack ---- */
-.sk { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: var(--s-3) var(--s-5); padding: var(--s-5) 0; border-top: var(--hair); align-items: baseline; }
+.sk { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: var(--s-3) var(--s-5); padding: var(--s-5) 0; border-top: var(--hair); align-items: baseline; }
 .sk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 640px) { .sk { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- about: profile card. Purple by request, the one break from the blue accent: indigo to violet, a beam of light across it, a glow around it ---- */
+.id-card { --beam: 0.34; display: flex; align-items: center; gap: var(--s-6); padding: 44px 40px; border-radius: 24px; color: #fff; text-shadow: none;
+  background:
+    linear-gradient(112deg, transparent 52%, rgb(255 255 255 / 0.05) 58%, rgb(255 235 255 / var(--beam)) 66%, rgb(255 255 255 / 0.04) 73%, transparent 80%),
+    radial-gradient(70% 150% at 100% -20%, #ee8bff 0%, rgb(238 139 255 / 0) 62%),
+    radial-gradient(60% 140% at 0% 120%, #2f63ec 0%, rgb(47 99 236 / 0) 62%),
+    linear-gradient(112deg, #2b0f86 0%, #5a1bd6 48%, #8a2ff5 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 6px 28px rgb(155 80 255 / 0.5), 0 20px 90px rgb(122 43 255 / 0.5); }
+.id-photo { width: 120px; height: 120px; flex-shrink: 0; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.9), 0 0 36px 6px rgb(222 160 255 / 0.65); }
+.id-card .page-title { font-size: clamp(34px, 2.6vw + 20px, 56px); }
+/* The reveal is drawn in greys for the page; on the card it always runs light. */
+.id-card .pixel-name canvas { filter: invert(1) !important; }
+.id-role { font-size: var(--fs-lead); font-weight: var(--fw-medium); }
+.id-facts { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); font-size: var(--fs-small); }
+@media (max-width: 640px) { .id-card { --beam: 0.14; flex-direction: column; align-items: flex-start; gap: var(--s-5); padding: 28px 24px; } .id-photo { width: 88px; height: 88px; } }
 
 /* ---- about ---- */
 .ab-xp { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s-2) var(--s-5); padding: var(--s-5) 0; border-top: var(--hair); }

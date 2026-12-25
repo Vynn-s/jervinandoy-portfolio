@@ -4,7 +4,7 @@ import { ProjectRow } from "@/components/project-list";
 import { PROJECTS } from "@/lib/data";
 import "@/app/styles/projects.css";
 
-export const metadata: Metadata = { title: "Projects", description: "Case studies by Jervin Andoy: an offline-first logbook PWA, an iPhone outfit app, and a cathedral workflow system, with screens, stack and results." };
+export const metadata: Metadata = { title: "Projects", description: "Projects by Jervin Andoy: CathedralFlow, a venue booking app; LUV, an offline-first logbook; and Fitted, an iPhone outfit app. With screens and stack." };
 
 const real = PROJECTS.filter((p) => !p.soon);
 const soon = PROJECTS.filter((p) => p.soon);
@@ -12,10 +12,10 @@ const soon = PROJECTS.filter((p) => p.soon);
 export default function ProjectsPage() {
   return (
     <Page>
-      <PageHeader back={{ href: "/", label: "Home" }} title="Projects" intro="Case studies with screens, stack, and the reasoning behind each design." />
+      <PageHeader back={{ href: "/", label: "Home" }} title="Projects" intro="School, personal and family projects, with notes on how each one works." />
       <section className="stack-v gap-16" aria-label="Projects">
         <div className="section-head">
-          <h2 className="section-title">Built and documented</h2>
+          <h2 className="section-title">Case studies</h2>
           <span className="count">{real.length}</span>
         </div>
         <div className="pj-list">
@@ -23,7 +23,12 @@ export default function ProjectsPage() {
         </div>
       </section>
       {soon.length > 0 && (
-        <p className="pj-soon">Still being written up: {soon.map((p) => p.title).join(", ")}.</p>
+        <section className="stack-v gap-16" aria-labelledby="soon">
+          <h2 className="section-title" id="soon">Write-ups to come</h2>
+          <ul className="pj-soon">
+            {soon.map((p) => <li key={p.slug}><strong>{p.title}</strong><span>{p.summary}</span></li>)}
+          </ul>
+        </section>
       )}
     </Page>
   );

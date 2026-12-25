@@ -1,6 +1,6 @@
 /* Project case study: header facts, the authored CathedralFlow screen, the role flow, method, stack, next link.
    Tokens come from globals.css. Filled surfaces opt out of the column's text halo. */
-/* Header: back link, a large serif title, the summary close under it, then the facts set apart as a spec sheet. */
+/* Header: back link, a large title, the summary close under it, then the facts set apart as a spec sheet. */
 .cs-header { display: flex; flex-direction: column; gap: var(--s-5); }
 .cs-header .back { align-self: flex-start; margin-bottom: var(--s-3); }
 .cs-header .cs-title { margin-bottom: calc(var(--s-2) * -1); }
@@ -21,7 +21,7 @@
 
 /* ---------- role flow: a request handed from role to role ---------- */
 .cs-flow { --gap: 16px; margin: 8px 0 0; container-type: inline-size; }
-.cs-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.cs-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
 .cs-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .cs-flow-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 2px rgba(17, 17, 19, 0.06); }
 .cs-flow-text { display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -34,7 +34,7 @@
   background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0 100%, var(--line-strong);
 }
 
-@container (max-width: 520px) {
+@container (max-width: 740px) {
   .cs-flow ol { grid-template-columns: 1fr; --gap: 28px; }
   .cs-flow li { flex-direction: row; align-items: flex-start; text-align: left; }
   .cs-flow-text { align-items: flex-start; padding-top: 2px; }
@@ -46,7 +46,7 @@
   .cs-flow li { --delay: calc(var(--i) * 2s); }
   .cs-flow-icon, .cs-flow-state { animation: cs-turn 6s var(--delay) cubic-bezier(0.16, 1, 0.3, 1) 2 forwards; }
   .cs-flow li:not(:last-child)::after { animation: cs-fill-x 6s var(--delay) 2 forwards; }
-  @container (max-width: 520px) { .cs-flow li:not(:last-child)::after { animation-name: cs-fill-y; } }
+  @container (max-width: 740px) { .cs-flow li:not(:last-child)::after { animation-name: cs-fill-y; } }
 }
 @keyframes cs-turn {
   0%, 34%, 100% { background: var(--surface); color: var(--ink-2); }
@@ -78,6 +78,7 @@
 .cs-next-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: var(--r-md, 10px); border: var(--hair, 1px solid var(--line)); background: var(--tile); }
 .cs-next-body { min-width: 0; display: flex; flex-direction: column; gap: var(--s-1, 4px); }
 .cs-next-body { gap: var(--s-2, 8px); }
+.cs-next-body:first-child { grid-column: 1 / -2; } /* no image: the text takes its column too */
 /* "Up next" sits on the title's own line, muted, rather than as a label stacked over it. Display face from globals.css. */
 .cs-next-title { font-size: clamp(32px, 1.2vw + 24px, 40px); line-height: 1.05; transition: color var(--dur-1, 120ms) ease; }
 .cs-next-up { color: var(--muted); }
@@ -89,7 +90,7 @@
 
 /* ---------- results, carousel ---------- */
 .cs-results { font-size: var(--fs-body, 16px); }
-.carousel > .shot { aspect-ratio: 1600 / 1062; height: auto; object-fit: cover; object-position: top; }
+.carousel .shot { aspect-ratio: 1600 / 1062; height: auto; object-fit: cover; object-position: top; }
 .carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-media, 14px); }
 
 @media (max-width: 900px) {
@@ -101,8 +102,9 @@
   .cs-layer { box-shadow: 0 -1px 0 var(--line); }
   .cs-pending { padding: 22px 20px; }
   .cs-next { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4, 16px); }
+  .cs-next-body:first-child { grid-column: 1 / -1; }
   .cs-next-go { display: none; }
-  .cs-next-title { font-size: 30px; }
+  .cs-next-title { font-size: clamp(23px, 7.2vw, 30px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-next-go { transition: none; }

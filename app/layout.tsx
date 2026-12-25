@@ -1,27 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import { Figtree, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { Backdrop } from "@/components/backdrop";
 import { CommandMenu } from "@/components/command-menu";
-import { Cursor } from "@/components/cursor";
 import { ContactDialog } from "@/components/contact";
 import { JsonLd } from "@/components/json-ld";
 import { Toaster } from "@/components/toast";
 import { Sidebar, ThemeScript } from "@/components/sidebar";
-import { INTRO, NAME, ROLE } from "@/lib/data";
+import { META_DESCRIPTION, NAME, ROLE } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "@/app/styles/motifs.css";
 
 const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-// Display face for headlines only; it ships a single weight, roman and italic.
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+// Display face for headlines and big numbers only.
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${NAME} · ${ROLE}`, template: `%s · ${NAME}` },
-  description: INTRO,
+  description: META_DESCRIPTION,
+  openGraph: { type: "website", siteName: NAME, locale: "en_US" },
 };
 
 export const viewport: Viewport = {
@@ -46,7 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ContactDialog resume={hasResume()} />
         <Toaster />
         <Backdrop />
-        <Cursor />
         <div className="shell">
           <Sidebar />
           <main className="main" id="main">

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { NavIcons } from "@/components/icons";
-import { HEADLINE, NAME, PROJECTS, VIDEOS } from "@/lib/data";
+import { VIDEOS } from "@/lib/data";
 
-const ROLES = ["Requester", "Parish Secretary", "Admin"];
+const ROLES = ["Requester", "Secretary or Priest", "Admin"];
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 // Redlines: the tile's real padding and the demo-to-title spacing, measured from the live boxes on each enter.
@@ -61,26 +61,11 @@ export function Capabilities() {
   return (
     <div ref={ref} className="bento">
       <article className="tile tile-wide">
-        {/* A miniature of this site's own home screen. */}
-        <div className="demo demo-ui" aria-hidden="true">
-          <div className="ui-side ui-block" style={delay(0)}>
-            <b>{NAME}</b>
-            <span className="ui-current">Home</span>
-            <span>Projects</span>
-            <span>About</span>
-          </div>
-          <div className="ui-head ui-block" style={delay(0.2)}>{HEADLINE.lead} {HEADLINE.emphasis}</div>
-          {PROJECTS.filter((x) => !x.soon).slice(0, 3).map((x, i) => (
-            <div key={x.slug} className="ui-card ui-block" style={delay(0.4 + i * 0.2)}>
-              <b>{x.title.replace(/([a-z])([A-Z])/g, "$1\u200B$2")}</b>
-              <span>{x.tag}</span>
-            </div>
-          ))}
-          <div className="ui-button ui-block" style={delay(1.2)}>Contact</div>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="demo demo-shot" src="/projects/family-business-hub/advance-keypad-settle.jpg" alt="Three LUV screens: a cash advance keypad, a worker's balance, and settling the tab" width={1600} height={1062} loading="lazy" decoding="async" />
         <h3 className="tile-title">UI/UX design</h3>
         <Redlines />
-        <p className="tile-text">Screens for people who are not technical: parish volunteers booking venues, a family logging work offline.</p>
+        <p className="tile-text">User flows, wireframes and finished screens. These three are from LUV: a cash advance, a balance and a settled tab.</p>
       </article>
 
       <article className="tile">
@@ -89,10 +74,10 @@ export function Capabilities() {
             <li key={role} style={delay(i * 2)}>{role}</li>
           ))}
         </ol>
-        <h3 className="tile-title">Web apps</h3>
+        <h3 className="tile-title">Web development</h3>
         <Redlines />
-        <p className="tile-text">Role-based workflows built in React and Next.js, like the request and approval flow in CathedralFlow.</p>
-        <Link href="/projects/cathedralflow" className="tile-link">Read the case study <NavIcons.arrowRight /></Link>
+        <p className="tile-text">React and Next.js on the front, Node and Postgres behind it. CathedralFlow is a good example of both.</p>
+        <Link href="/projects/cathedralflow" className="tile-link">See CathedralFlow <NavIcons.arrowRight /></Link>
       </article>
 
       <article className="tile">
@@ -102,10 +87,10 @@ export function Capabilities() {
           <div className="track track-audio"><i style={{ flex: 1 }} /></div>
           <span className="playhead" />
         </div>
-        <h3 className="tile-title">Video editing</h3>
+        <h3 className="tile-title">Video and motion</h3>
         <Redlines />
-        <p className="tile-text">3+ years of freelance editing: promos and brand ads for real clients.</p>
-        {VIDEOS.length > 0 && <Link href="/work" className="tile-link">Watch the edits <NavIcons.arrowRight /></Link>}
+        <p className="tile-text">Promo and brand ads in After Effects and Premiere Pro, many built around animated app and website screens.</p>
+        {VIDEOS.length > 0 && <Link href="/work" className="tile-link">Watch the videos <NavIcons.arrowRight /></Link>}
       </article>
     </div>
   );

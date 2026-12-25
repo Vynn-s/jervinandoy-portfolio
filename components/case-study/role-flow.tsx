@@ -14,7 +14,7 @@ export function RoleFlow({ steps }: { steps: NonNullable<Project["flow"]> }) {
   const ref = useOffscreenPause<HTMLElement>();
   return (
     <figure ref={ref} className="cs-flow">
-      <ol>
+      <ol style={{ "--n": steps.length } as React.CSSProperties}>
         {steps.map((s, i) => (
           <li key={i} style={{ "--i": i } as React.CSSProperties}>
             <span className="cs-flow-icon">

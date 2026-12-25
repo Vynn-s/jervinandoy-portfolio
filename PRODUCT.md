@@ -7,23 +7,33 @@
 web
 
 ## Users
-Two audiences, weighted equally: recruiters deciding whether to interview Jervin Andoy (internship or job), and freelance clients deciding whether to hire them.
+Recruiters and employers deciding whether to interview Jervin Andoy, then collaborators and clients.
 
 ## Product Purpose
-Jervin Andoy's personal portfolio: a 4th-year BS Information Systems student working in web development, UI/UX, IT support, and video editing.
+Jervin Andoy's personal portfolio: a UI/UX designer and developer, 4th-year BS Information Systems student, and freelance video editor.
 
 ## Positioning
-Visitors should remember Jervin Andoy's UI/UX design most.
+"I design interfaces, then build them." Visitors should remember the UI/UX design and the apps first. Video is part of the same creative background, not a side service.
+
+## Voice
+- First person, short direct sentences, specific over vague. Some sentences just explain things.
+- Written for peers and recruiters, not as an agency selling to business owners. Never "non-technical people", "I help", "solutions", "seamless" or slogans.
+- Say whether a project is academic, personal or for a client. Case studies keep the weak results next to the strong ones.
 
 ## Capabilities and Constraints
 - Next.js site: Home, Projects (with a page per project), Video & motion, Stack, About, Links, and a ⌘K command menu.
-- The video gallery shows labelled empty slots until real videos are added to `VIDEOS` in `lib/data.ts` (YouTube link or local file).
+- All content lives in `lib/data.ts`. A project with `soon: true` is listed without a link to a case study.
 
 ## Brand Commitments
-- Visual design follows the owner's `floating-sidebar-portfolio` skill: neutral grays with one blue accent (green only for availability), a dot-grid backdrop, floating sidebar, one narrow column, light and dark themes, plain CSS.
+- Dark and light themes, one blue accent (green only for availability), floating sidebar, pixel stars and blue clouds. The About profile card is the one exception: a purple gradient with a glow.
+- Bricolage Grotesque for headlines and big numbers, Figtree for everything else. No serif.
+- Every page shares one left edge in an 880px column.
 
 ## Evidence on Hand
-- CathedralFlow capstone, with stack and evaluation details (`lib/data.ts`).
+- CathedralFlow: 32-person pilot, TAM 4.48/5, SUS 53.44, ISO/IEC 25010 ratings from the final defense.
+- CathedralFlow used AWS Cognito until December 2026 and now uses Supabase Auth. Approval is a single step, by the Parish Secretary or Parish Priest.
 - AWS Certified AI Practitioner badge.
-- LinkedIn, GitHub, and email links.
-- Not yet available, do not fabricate: details for the inventory/sales, event scheduling, and volunteer design work; real video samples; resume, profile photo.
+- Internship: video editor and motion designer at KPO Outsourcing (Folkestone, UK, remote), August to November 2026, 486 hours. The What's On and JDL ads were made there, so never call them freelance work.
+- Volunteer work: UI/UX for the registrar module of a system for Mapúa Malayan Colleges Mindanao, in a student team recruited by a professor.
+- Rizal Digital Timeline: solo, for the Life and Works of José Rizal course.
+- Not yet available, do not fabricate: details of the event scheduling system, registrar module screens, résumé, profile photo.

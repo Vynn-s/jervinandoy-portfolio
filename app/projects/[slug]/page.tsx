@@ -6,7 +6,7 @@ import { Carousel } from "@/components/carousel";
 import { RoleFlow } from "@/components/case-study/role-flow";
 import { NavIcons } from "@/components/icons";
 import { Page } from "@/components/page";
-import { PROJECTS, getProject, type Project } from "@/lib/data";
+import { NAME, PROJECTS, getProject, type Project } from "@/lib/data";
 import "@/app/styles/case-study.css";
 
 export function generateStaticParams() {
@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return { title: project?.title ?? "Project", description: project?.soon ? undefined : project?.summary, ...(project?.soon && { robots: { index: false } }) };
+  return { title: project?.title ?? "Project", description: project?.soon ? undefined : [project?.summary, project?.role ?? project?.client?.name].filter(Boolean).join(". ") + ". By " + NAME + ".", ...(project?.soon && { robots: { index: false } }) };
 }
 
 // The next finished project in list order, wrapping round; unfinished ones are skipped.
@@ -93,10 +93,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {project.soon ? (
         <section className="cs-pending">
-          <h2 className="section-title">This write-up is still being put together.</h2>
+          <h2 className="section-title">This write-up isn&apos;t ready yet.</h2>
           <p className="lead">
-            It will cover the problem, the design decisions and the screens once they are ready to share.
-            {flagship && " In the meantime, the " + flagship.title + " case study shows the full process, from user roles to evaluation."}
+            I&apos;ll add the problem, the decisions and the screens when they&apos;re ready to share.
+            {flagship && " Until then, " + flagship.title + " is written up in full, results included."}
           </p>
           {flagship && (
             <Link href={`/projects/${flagship.slug}`} className="btn btn-dark" style={{ alignSelf: "flex-start" }}>
@@ -106,6 +106,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       ) : (
         <>
+          {overview ? (
+            <Section title="Overview">
+              {overview.map((p, i) => <p key={i} className="lead">{p}</p>)}
+            </Section>
+          ) : null}
+
           {project.images?.length ? (
             <Section title="Screens" breakout>
               <div className="gallery">
@@ -115,37 +121,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </Section>
           ) : null}
 
-          {project.outcomes?.length ? (
-            <Section title="Results">
-              <ul className="bullets cs-results">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
-            </Section>
-          ) : null}
-
-          {overview ? (
-            <Section title="Overview">
-              {overview.map((p, i) => <p key={i} className="lead">{p}</p>)}
-            </Section>
-          ) : null}
-
           {project.flow?.length ? (
-            <Section
-              title="Workflow"
-              intro={`Each step is handled by: ${[...new Set(project.flow.map((s) => s.role))].join(", ")}. Stage names below are illustrative.`}
-            >
+            <Section title="How it works">
               <RoleFlow steps={project.flow} />
             </Section>
-          ) : project.features?.length ? (
+          ) : null}
+
+          {project.features?.length ? (
             <Section title="Features">
               <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
             </Section>
           ) : null}
 
           {project.video ? (
-            <Section title="In use" breakout>
+            <Section title="Walkthrough" breakout>
               <div className="gallery">
                 <video className="demo-video" src={project.video.src} poster={project.video.poster} controls muted playsInline preload="none" />
                 {project.video.note && <p className="shot-note">{project.video.note}</p>}
               </div>
+            </Section>
+          ) : null}
+
+          {project.outcomes?.length ? (
+            <Section title="Results">
+              <ul className="bullets cs-results">{project.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
             </Section>
           ) : null}
 
@@ -158,11 +157,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.method && (
             <Section title="Method">
               <p className="lead">
-                Built with <span className="cs-accent">{project.method.name}</span>. {project.method.note}
+                <span className="cs-accent">{project.method.name}.</span> {project.method.note}
               </p>
               {project.method.lenses?.length ? (
                 <>
-                  <p className="cs-sub">Evaluated through {project.method.lenses.length} lenses:</p>
+                  <p className="cs-sub">Evaluated in {project.method.lenses.length} ways:</p>
                   <dl className="cs-lenses">
                     {project.method.lenses.map((l) => (
                       <div key={l.name}>
@@ -194,12 +193,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           {!overview && !project.images?.length && !project.features?.length && !project.flow?.length && !project.method && !project.techStack?.length && (
-            <p className="placeholder">The full write-up for this project is on its way.</p>
+            <p className="placeholder">There&apos;s no write-up for this one yet.</p>
           )}
         </>
       )}
 
-      {next && (
+      {next && !project.soon && (
         <nav aria-label="Next project">
           <Link href={`/projects/${next.slug}`} className="cs-next">
             {next.images?.[0] && (

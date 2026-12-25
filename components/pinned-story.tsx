@@ -32,10 +32,15 @@ export function PinnedStory({ project: p }: { project: Project }) {
 
   return (
     <article ref={root} className="story" data-pinned={pinned || undefined} aria-labelledby={`story-${p.slug}`} style={{ "--steps": steps.length } as React.CSSProperties}>
+      <div className="story-intro">
+        <h3 id={`story-${p.slug}`} className="story-title">{p.title}</h3>
+        <p className="story-sum">{p.summary}</p>
+        {p.role && <p className="story-outcome">{[p.tag, p.role].filter(Boolean).join(". ")}</p>}
+        <Link href={`/projects/${p.slug}`} className="story-link">Read the case study <NavIcons.arrowRight /></Link>
+      </div>
       <div className="story-track">
         <div className="story-stage" style={{ "--i": step } as React.CSSProperties}>
           <div className="story-head" aria-hidden="true">
-            <span className="story-name">{p.title}</span>
             <ol className="story-pipe">
               {roles.map((r, i) => {
                 const span = steps.filter((s) => s.role === r.role).length;
@@ -60,7 +65,6 @@ export function PinnedStory({ project: p }: { project: Project }) {
                   <span className="story-text">{s.caption}</span>
                 </p>
                 <figure className="story-shot">
-                  <figcaption className="story-frame-name" aria-hidden="true">{s.image.split("/").pop()!.replace(/\.\w+$/, "")}</figcaption>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.image} alt={screenAlt(p.title, s.image)} width={1600} height={1062} className="story-img" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                 </figure>
@@ -74,13 +78,6 @@ export function PinnedStory({ project: p }: { project: Project }) {
         </div>
       </div>
 
-      <div className="story-end">
-        <h3 id={`story-${p.slug}`} className="story-title">{p.title}</h3>
-        <p className="story-sum">{p.summary}</p>
-        {p.tag && <p className="story-tag">{p.tag}</p>}
-        {p.outcomes?.[0] && <p className="story-outcome">{p.outcomes[0]}</p>}
-        <Link href={`/projects/${p.slug}`} className="story-link">Read the case study <NavIcons.arrowRight /></Link>
-      </div>
     </article>
   );
 }

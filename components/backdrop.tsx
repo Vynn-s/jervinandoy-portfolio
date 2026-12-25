@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { apoRidge, clamp01, lowRidge, mix, onThemeChange, rng, themeColors, threshold, type RGB } from "@/lib/dither";
+import { clamp01, mix, onThemeChange, rng, themeColors, threshold, type RGB } from "@/lib/dither";
 
 const PX = 3; // CSS pixels per art pixel
 const FPS_MS = 66; // ~15 fps is plenty for drifting clouds
 
 type Layer = HTMLCanvasElement;
-type Scene = { w: number; h: number; back: Layer; mid: Layer; cloudsBack: Layer; cloudsFront: Layer; stars: { x: number; y: number; p: number; s: number }[]; star: string };
+type Scene = { w: number; h: number; back: Layer; cloudsBack: Layer; cloudsFront: Layer; stars: { x: number; y: number; p: number; s: number }[]; star: string };
 
 function layer(w: number, h: number, paint: (img: ImageData) => void): Layer {
   const c = document.createElement("canvas");
@@ -52,58 +52,36 @@ function cloudBank(tw: number, h: number, base: number, size: number, seed: numb
 }
 
 function buildScene(w: number, h: number): Scene {
-  const { bg, ink, accent, surface, dark } = themeColors();
+  const { bg, ink, accent, dark } = themeColors();
   const narrow = w * PX < 760;
   const top = Math.round(h * (narrow ? 0.62 : 0.5)); // the scene lives in the lower part of the screen
   const band = h - top;
-  const blue = mix(accent, ink, 0.35);
-  const glow = mix(bg, accent, dark ? 0.32 : 0.2);
-  const far = mix(bg, blue, dark ? 0.32 : 0.2);
-  const near = mix(bg, blue, dark ? 0.16 : 0.1);
-  const disc = dark ? mix(bg, ink, 0.7) : mix(bg, accent, 0.28);
-  const lit = dark ? mix(bg, ink, 0.2) : mix(surface, [255, 255, 255], 1);
-  const shade = dark ? mix(bg, ink, 0.1) : mix(bg, blue, 0.1);
+  const disc = mix(bg, accent, dark ? 0.45 : 0.28);
+  // Blue clouds: the accent held close to the page colour, so text over them stays readable.
+  const lit = mix(bg, accent, dark ? 0.28 : 0.14);
+  const shade = mix(bg, accent, dark ? 0.16 : 0.26);
 
-  const farY = (x: number) => h - band * 0.55 * apoRidge(x / w) - band * 0.25;
-  const nearY = (x: number) => h - band * 0.6 * lowRidge(x / w + 0.17);
-
+  const s = Math.max(10, band * 0.11);
   const back = layer(w, h, (img) => {
-    const sun = { x: w * (narrow ? 0.88 : 0.76), y: top + band * 0.12, r: Math.max(6, band * 0.06) };
+    if (narrow) return; // on phones text fills the width, so a disc would always sit on it
+    const sun = { x: w * 0.95, y: h - s * 3.1, r: Math.max(6, band * 0.06) }; // half behind the clouds, clear of the text
     for (let y = top; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        const fy = farY(x);
-        if (y >= fy) {
-          // Crest is solid; the lower slopes fade into valley mist.
-          if (1 - 0.6 * clamp01((y - fy - 3) / (band * 0.5)) >= threshold(x, y)) put(img, x, y, far);
-          continue;
-        }
         const ds = Math.hypot(x - sun.x, y - sun.y) / sun.r;
-        if (ds < 1) { if (clamp01((1 - ds) * 9) >= threshold(x, y)) put(img, x, y, disc); continue; }
-        // Horizon glow: dense right above the ridge, thinning upward.
-        const g = 0.4 * (1 - clamp01((fy - y) / (band * 0.22)));
-        if (g > threshold(x, y)) put(img, x, y, glow);
+        if (ds < 1 && clamp01((1 - ds) * 9) >= threshold(x, y)) put(img, x, y, disc);
       }
     }
   });
 
-  const mid = layer(w, h, (img) => {
-    for (let y = top; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        const ny = nearY(x);
-        if (y >= ny && 0.35 + clamp01((y - ny) / 10) >= threshold(x, y)) put(img, x, y, near);
-      }
-  });
-
   const tw = w * 2;
-  const s = Math.max(10, band * 0.11);
-  const cloudsBack = cloudBank(tw, h, Math.round(top + band * 0.5), s * 0.8, 7, mix(lit, far, 0.35), mix(shade, far, 0.4));
+  const cloudsBack = cloudBank(tw, h, h - Math.round(s * 0.9), s * 1.2, 7, mix(lit, bg, 0.4), mix(shade, bg, 0.4));
   const cloudsFront = cloudBank(tw, h, h + Math.round(s * 0.15), s * 1.5, 11, lit, shade);
 
   const r = rng(3);
   const stars = dark
     ? Array.from({ length: Math.round((w * top) / 700) }, () => ({ x: Math.floor(r() * w), y: Math.floor(r() * top * 1.05), p: r() * 6.28, s: 0.4 + r() * 1.2 }))
     : [];
-  return { w, h, back, mid, cloudsBack, cloudsFront, stars, star: `rgb(${mix(bg, ink, 0.85).join(",")})` };
+  return { w, h, back, cloudsBack, cloudsFront, stars, star: `rgb(${mix(bg, ink, 0.85).join(",")})` };
 }
 
 function draw(ctx: CanvasRenderingContext2D, s: Scene, t: number) {
@@ -121,11 +99,10 @@ function draw(ctx: CanvasRenderingContext2D, s: Scene, t: number) {
     ctx.drawImage(layer, x + layer.width, 0);
   };
   drift(s.cloudsBack, 0.0016);
-  ctx.drawImage(s.mid, 0, 0);
   drift(s.cloudsFront, 0.004);
 }
 
-// Fixed 1-bit horizon behind the page: Mount Apo's range, drifting clouds, a sun (light) or moon and stars (dark).
+// Fixed 1-bit sky behind the page: drifting blue clouds, with a sun (light) or a moon and stars (dark).
 export function Backdrop() {
   const ref = useRef<HTMLCanvasElement>(null);
 

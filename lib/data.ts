@@ -1,7 +1,7 @@
 // All site content lives here.
 
 export const NAME = "Jervin Andoy";
-export const ROLE = "UI/UX designer and web developer";
+export const ROLE = "UI/UX designer and developer";
 export const LOCATION = "Philippines";
 export const TIMEZONE = "GMT+8";
 export const EMAIL = "andoyjervin1@gmail.com";
@@ -17,24 +17,29 @@ export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
 // The home headline. `emphasis` renders in the accent colour.
 export const HEADLINE = {
-  lead: "UI/UX designer building software that",
-  emphasis: "non-technical people can use.",
+  lead: "I design interfaces,",
+  emphasis: "then build them.",
 };
 
 export const INTRO =
-  "I design interfaces and build them in React and Next.js, like an approval workflow for San Pedro Cathedral and an offline logbook for a family business. I also handle IT support and edit video for clients.";
+  "I'm a 4th-year Information Systems student in the Philippines. Recent work includes a venue booking app for a cathedral, an offline logbook for a family business, and an iPhone app that suggests outfits. I also edit video.";
+
+// Page description for search results and link previews on Home.
+export const META_DESCRIPTION =
+  "Jervin Andoy is a UI/UX designer and developer in the Philippines. Case studies of web and iPhone apps, plus video editing and motion design.";
 
 export const ABOUT_INTRO = [
-  "I design for people who don't think of themselves as tech users: parish volunteers and clergy on CathedralFlow, and a family running three small businesses on LUV, which replaced their paper logbook.",
-  "I start from a written spec, split the build into milestones that each end with something usable, and put unit tests on the logic that handles money, balances and sync.",
-  "I've edited video for clients as a freelancer for 3+ years, mostly promo and brand ads. I'm also a 4th-year BS Information Systems student.",
+  "I'm Jervin, a designer and developer finishing a degree in Information Systems. Interfaces are the part of software I like most, so that's where my time tends to go, along with the code behind them.",
+  "I've also edited video as a freelancer for 3+ years, and in 2026 I interned at KPO Outsourcing as a video editor and motion designer. Many of the ads I made there are animated app and website screens, so it feels close to the design work.",
+  "I like learning by building, so each project tends to cover something new. Fitted is my Swift project and uses Apple's on-device model. LUV meant working out offline sync. CathedralFlow, our capstone, covered approvals, roles and audit logs.",
+  "I usually start with a written spec and split it into milestones that each end with something usable. Anything that handles money, balances or sync gets unit tests.",
 ];
 
 // Home proof strip. Real figures only; each counts up once on scroll. `value` is the number, `suffix` follows it.
 export const PROOF: { value: number; decimals?: number; suffix?: string; label: string }[] = [
   { value: 32, label: "people piloted CathedralFlow" },
-  { value: 4.48, decimals: 2, suffix: "/5", label: "mean acceptance score (TAM), CathedralFlow pilot" },
-  { value: 3, suffix: "+", label: "years editing video for clients" },
+  { value: 4.48, decimals: 2, suffix: "/5", label: "average acceptance score in that pilot" },
+  { value: 3, suffix: "+", label: "years editing video freelance" },
 ];
 
 export type WorkEntry = {
@@ -47,27 +52,42 @@ export type WorkEntry = {
 
 export const WORK: WorkEntry[] = [
   {
+    role: "Video Editor and Motion Designer, Intern",
+    company: "KPO Outsourcing",
+    period: "Aug–Nov 2026",
+    bullets: [
+      "486-hour remote internship with a company based in Folkestone, United Kingdom",
+      "Made motion design ads for What's On In Ibiza, What's On In Kent and JDL Deliveries",
+      "Created a short AI-generated promo for Santa Ana Gin, and edited videos for Tarsier Gin, art.by.safari and a Rotary club's Filipino Jamboree",
+    ],
+    tags: ["After Effects", "Premiere Pro", "Figma", "ElevenLabs", "Kling", "Higgsfield", "Gemini"],
+  },
+  {
     role: "UI/UX Designer",
-    company: "Volunteer",
-    period: "",
-    bullets: ["Shaping how screens are laid out and how people move through them"],
+    company: "Mapúa Malayan Colleges Mindanao",
+    period: "Volunteer",
+    bullets: [
+      "Designed the registrar module of a school system, in a student team recruited by a professor",
+      "Worked closely with a senior on UI/UX and business process mapping",
+    ],
     tags: ["UI/UX", "Design"],
   },
   {
     role: "Video Editor",
     company: "Freelance",
     period: "3+ years",
-    bullets: ["Promo and brand ads for clients, plus spec ad concepts"],
+    bullets: ["Promo and brand ads for clients", "Spec ads for Spotify and Gemini"],
     tags: ["Short-form edits", "Motion pacing"],
   },
 ];
 
 export const STACK: { category: string; items: string[] }[] = [
-  { category: "Design", items: ["UI/UX", "Wireframes", "Prototyping", "Responsive layouts"] },
+  { category: "Design", items: ["Figma", "User flows", "Wireframes", "Prototyping", "Responsive layouts"] },
   { category: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"] },
-  { category: "Backend", items: ["Node.js", "Express", "REST APIs", "Role-based access"] },
-  { category: "Cloud / DB", items: ["AWS Cognito", "Supabase", "PostgreSQL", "Vercel", "Render"] },
-  { category: "Video", items: ["Freelance editing", "Short-form edits", "Motion pacing"] },
+  { category: "iOS", items: ["Swift", "SwiftUI", "SwiftData", "WidgetKit"] },
+  { category: "Backend", items: ["Node.js", "Express", "REST APIs", "Prisma", "Role-based access"] },
+  { category: "Cloud and data", items: ["Supabase", "PostgreSQL", "AWS Cognito", "Vercel", "Render"] },
+  { category: "Video", items: ["After Effects", "Premiere Pro", "ElevenLabs", "Kling", "Higgsfield", "Gemini"] },
 ];
 
 export const CERTIFICATIONS = [
@@ -81,20 +101,20 @@ export const CERTIFICATIONS = [
 
 // Video & motion gallery. While this list is empty the Video page shows a "samples on request" panel.
 // Give each video EITHER a YouTube link OR a file placed in public/videos/. `client` groups the filters.
-// `preview` is a short silent loop (public/videos/) played on hover; YouTube's own player is too slow and shows its title bar. Examples:
+// The first four show on Home. `poster` is a frame from the loop, and `preview` is a short silent loop (public/videos/) played on hover; YouTube's own player is too slow and shows its title bar. Examples:
 //   { title: "Brand reel", client: "Acme", shape: "wide", youtube: "https://youtu.be/XXXXXXXXXXX" },
 //   { title: "Short-form edit", client: "Acme", shape: "tall", file: "/videos/edit.mp4", poster: "/videos/edit.jpg" },
-export type Video = { title: string; client: string; shape: "wide" | "tall"; youtube?: string; file?: string; poster?: string; preview?: string };
+export type Video = { title: string; client: string; note?: string; shape: "wide" | "tall"; youtube?: string; file?: string; poster?: string; preview?: string };
 export const VIDEOS: Video[] = [
-  { title: "Promote With Us", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/P0tFa_ctFcU", preview: "/videos/woib-promote.mp4" },
-  { title: "Partner with Us", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/5hZzVrv09xI", preview: "/videos/woik-partner.mp4" },
-  { title: "Brand ad", client: "JDL Deliveries", shape: "wide", youtube: "https://youtu.be/Fk4s_xkkWfk", preview: "/videos/jdl.mp4" },
-  { title: "Gemini", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/liKp933jCWY", preview: "/videos/gemini.mp4" },
-  { title: "Download The App", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GcxWr1ndeoI", preview: "/videos/woib-app.mp4" },
-  { title: "Our Website", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GR0Qc3bKT_k", preview: "/videos/woib-website.mp4" },
-  { title: "Our Website", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/APjvGu5TOQ0", preview: "/videos/woik-website.mp4" },
-  { title: "Our App", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/gGgSjMHS-dM", preview: "/videos/woik-app.mp4" },
-  { title: "Spotify", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/1HsOBgRECI4", preview: "/videos/spotify.mp4" },
+  { title: "Brand ad", client: "JDL Deliveries", shape: "wide", youtube: "https://youtu.be/Fk4s_xkkWfk", note: "Follows one delivery, from picking the vehicle to signing for it.", poster: "/videos/jdl.jpg", preview: "/videos/jdl.mp4" },
+  { title: "Promote With Us", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/P0tFa_ctFcU", note: "Asks Ibiza venues whether people searching can find them.", poster: "/videos/woib-promote.jpg", preview: "/videos/woib-promote.mp4" },
+  { title: "Spotify", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/1HsOBgRECI4", note: "A song queue turns into a shared listening session.", poster: "/videos/spotify.jpg", preview: "/videos/spotify.mp4" },
+  { title: "Gemini", client: "Spec ad concept", shape: "wide", youtube: "https://youtu.be/liKp933jCWY", note: "A document gets dropped into the prompt and analyzed.", poster: "/videos/gemini.jpg", preview: "/videos/gemini.mp4" },
+  { title: "Partner with Us", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/5hZzVrv09xI", note: "The same pitch, with Kent's searches, venues and colours.", poster: "/videos/woik-partner.jpg", preview: "/videos/woik-partner.mp4" },
+  { title: "Download The App", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GcxWr1ndeoI", note: "A map, categories and notifications, ending on the store badges.", poster: "/videos/woib-app.jpg", preview: "/videos/woib-app.mp4" },
+  { title: "Our App", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/gGgSjMHS-dM", note: "The Kent version, with its own map and listings.", poster: "/videos/woik-app.jpg", preview: "/videos/woik-app.mp4" },
+  { title: "Our Website", client: "What's On In Ibiza", shape: "wide", youtube: "https://youtu.be/GR0Qc3bKT_k", note: "A pile of open tabs collapses into one site.", poster: "/videos/woib-website.jpg", preview: "/videos/woib-website.mp4" },
+  { title: "Our Website", client: "What's On In Kent", shape: "wide", youtube: "https://youtu.be/APjvGu5TOQ0", note: "The Kent version, with Dover Castle and other local venues.", poster: "/videos/woik-website.jpg", preview: "/videos/woik-website.mp4" },
 ];
 
 export type LinkItem = { label: string; href: string; detail?: string; icon: IconName };
@@ -146,7 +166,7 @@ export const PROJECTS: Project[] = [
     slug: "cathedralflow",
     kind: "personal",
     title: "CathedralFlow",
-    summary: "Request and approval workflow for San Pedro Cathedral, Davao City",
+    summary: "Venue booking and approvals for San Pedro Cathedral, Davao City",
     tag: "Capstone",
     client: { name: "Capstone project" },
     images: [
@@ -163,7 +183,7 @@ export const PROJECTS: Project[] = [
       poster: "/projects/cathedralflow/walkthrough-poster.jpg",
       note: "A stepped walkthrough built from screenshots: a requester books Parish Hall and gets a conflict warning, picks a free slot and submits, the secretary checks the decision assistant and approves, and the audit log records both steps.",
     },
-    role: "Full-stack developer and AWS integration, in a team of three",
+    role: "Full-stack development and AWS integration, in a team of three",
     // From the final defense (32 participants at San Pedro Cathedral).
     outcomes: [
       "Piloted with 32 participants at the cathedral: volunteers, ministry leaders, parish staff and clergy",
@@ -172,36 +192,37 @@ export const PROJECTS: Project[] = [
       "SUS: 53.44, an \"OK\" rating, which made navigation and interaction design the first thing to improve",
     ],
     details: [
-      "A workflow automation system for San Pedro Cathedral, Davao City. Requests move through role-based review, from requester to Parish Secretary to Admin.",
-      "Built with Design Science Research and evaluated on software quality (ISO/IEC 25010), usability (SUS), and acceptance (TAM).",
+      "Our capstone, built by a team of three: a web app for requesting the cathedral's venues. The booking form checks for conflicts as you fill it in, the parish office works through a queue of requests, and every action lands in an audit log.",
+      "The decision assistant runs each request against the parish's rules, like notice, capacity and required signatures, and shows the result beside the request. It only advises. The approver still decides.",
     ],
     features: [
-      "Three roles: Requester, Parish Secretary and Admin",
+      "Four roles: Requester, Parish Secretary, Parish Priest and Admin",
       "Booking form that catches venue conflicts",
-      "Decision assistant for the secretary",
+      "Decision assistant that checks each request against the parish's rules",
       "Audit log of every step",
-      "Venue availability view",
+      "Sign-in that started on AWS Cognito and later moved to Supabase Auth",
+      "Calendar of venue availability",
     ],
     techStack: [
       { category: "Interface", items: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui"], host: "Vercel" },
-      { category: "API", items: ["Node.js", "Express"], host: "Render" },
-      { category: "Identity and data", items: ["AWS Cognito", "Supabase PostgreSQL"] },
+      { category: "API", items: ["Node.js", "Express", "Prisma", "Zod"], host: "Render" },
+      { category: "Identity and data", items: ["Supabase Auth", "Supabase PostgreSQL"] },
     ],
     flow: [
-      { role: "Requester", action: "Submits a request", state: "Submitted" },
-      { role: "Parish Secretary", action: "Reviews the details", state: "In review" },
-      { role: "Admin", action: "Gives final approval", state: "Approved" },
+      { role: "Requester", action: "Picks a venue and time, then submits", state: "Submitted" },
+      { role: "Secretary or Priest", action: "Checks the advice and decides", state: "Approved" },
+      { role: "Admin", action: "Can trace every step in the audit log", state: "Logged" },
     ],
     // Captions restate the walkthrough note, `flow` and `features`; nothing new.
     story: [
-      { image: "/projects/cathedralflow/new-request-conflict-check.jpg", role: "Requester", caption: "Books Parish Hall and gets a conflict warning. The booking form catches venue conflicts." },
-      { image: "/projects/cathedralflow/requester-dashboard.jpg", role: "Requester", caption: "Picks a free slot and submits. The request is now Submitted." },
-      { image: "/projects/cathedralflow/approval-queue.jpg", role: "Parish Secretary", caption: "Reviews the details in the approval queue, checks the decision assistant and approves." },
-      { image: "/projects/cathedralflow/audit-log.jpg", role: "Admin", caption: "Gives final approval, and the audit log records every step." },
+      { image: "/projects/cathedralflow/new-request-conflict-check.jpg", role: "Requester", caption: "The booking form spots that Parish Hall is taken and suggests another time." },
+      { image: "/projects/cathedralflow/requester-dashboard.jpg", role: "Requester", caption: "With a free slot picked, the request goes in and shows up on the requester's dashboard." },
+      { image: "/projects/cathedralflow/approval-queue.jpg", role: "Secretary or Priest", caption: "The conflict check, the requester's history and anything missing sit next to the request." },
+      { image: "/projects/cathedralflow/audit-log.jpg", role: "Admin", caption: "The audit log keeps every action, with who did it and when." },
     ],
     method: {
       name: "Design Science Research",
-      note: "A research method for building an artifact that answers a real problem, then evaluating that artifact against the problem it was made for.",
+      note: "We built the system around a real problem, then evaluated it against that problem.",
       lenses: [
         { name: "ISO/IEC 25010", asks: "Is it well built?", measures: "The international model of software product quality: functional suitability, reliability, security, maintainability and related characteristics." },
         { name: "SUS", asks: "Is it easy to use?", measures: "The System Usability Scale, a ten-item questionnaire that gives a standard, comparable read on perceived usability." },
@@ -213,7 +234,7 @@ export const PROJECTS: Project[] = [
     slug: "family-business-hub",
     kind: "client",
     title: "LUV",
-    summary: "Offline-first logbook for a family farm and trucking business",
+    summary: "Offline-first logbook for a family's farm, tractor and trucking work",
     tag: "Offline-first PWA",
     client: { name: "Family business", label: "Farming, tractor and trucking" },
     images: [
@@ -230,12 +251,12 @@ export const PROJECTS: Project[] = [
     },
     role: "Requirements, UI design, offline sync, database and deployment",
     details: [
-      "LUV is an installable phone app that replaces the paper logbook for a family running three small businesses: farming, tractor services and trucking. Entries read like a line in a notebook, save on the phone first, and sync to a shared database when there is signal.",
-      "Money used to be tracked by word of mouth, a notes app and paper logbooks. Cash on hand was a guess, and nobody could tell if a worker had been advanced more than they had earned. LUV turns each log line into a per-person balance.",
+      "Three small family businesses kept track of money by word of mouth, a notes app and paper logbooks. Cash on hand was a guess, and nobody could tell if a worker had been advanced more than they had earned. LUV is the installable phone app I built to take over from the paper.",
+      "Entries read like a line in a notebook, save to the phone first and sync when there's signal. Balances are never stored. They're worked out from the entries, in whole centavos, so a person's total always matches their history.",
     ],
     features: [
       "Works offline; entries sync later and a dot marks what has not synced",
-      "Big-key keypad and plain-language screens for a non-technical user",
+      "Large-key keypad and plain wording throughout",
       "Per-person Earned, Advanced and Balance, red when over-advanced",
       "Settle a person fully or partly; a new tab starts after each settlement",
       "Edit history, and voiding with a reason instead of deleting",
@@ -262,7 +283,7 @@ export const PROJECTS: Project[] = [
     slug: "fitted",
     kind: "personal",
     title: "Fitted",
-    summary: "iPhone app that builds three weather-aware outfits from your closet",
+    summary: "iPhone app that suggests outfits from your own closet",
     tag: "iOS app",
     href: "https://github.com/Vynn-s/fitted",
     client: { name: "Personal project" },
@@ -275,8 +296,8 @@ export const PROJECTS: Project[] = [
     },
     role: "Product design and iOS build",
     details: [
-      "Fitted is a native iPhone app. Photograph your clothes and the phone removes the background. On the Today tab, pick a style and get three outfits that suit the weather and skip what you wore recently. Lock the pieces you like, shuffle the rest, then log what you wore.",
-      "Choosing an outfit every morning wastes time. The goal: land on one in under 30 seconds, from clothes you already own. The closet lives on the phone and works offline with no account. Optional email sign-in backs it up for a new phone.",
+      "You photograph your clothes and the phone cuts out the background. Pick a style, and Fitted suggests three outfits that suit the weather and skip what you wore recently. Lock a piece, shuffle the rest, then log what you end up wearing. The goal was to settle on an outfit in under 30 seconds.",
+      "Plain rules put the outfits together, and Apple's on-device model picks among them and says why. If the model isn't available, the rules' own order stands. The closet lives on the phone and works offline with no account. Signing in is only for backup.",
     ],
     features: [
       "On-device background removal and color detection for each item",
@@ -304,31 +325,45 @@ export const PROJECTS: Project[] = [
       note: "A written spec set the scope and what to cut. The plan split the work into numbered milestones, each ending with something usable on the phone and a stated \"done when\" check, shipped one branch and pull request at a time.",
     },
   },
-  { slug: "inventory-sales-system", kind: "personal", title: "Inventory / Sales System", summary: "Details coming soon", tag: "Software", soon: true },
-  { slug: "group-event-scheduling", kind: "personal", title: "Group Event Scheduling System", summary: "Details coming soon", tag: "Software", soon: true },
+  { slug: "group-event-scheduling", kind: "personal", title: "Group Event Scheduling System", summary: "A scheduling tool for group events", tag: "Software", soon: true },
   {
     slug: "rizal-digital-timeline",
     kind: "personal",
     title: "Rizal Digital Timeline",
-    summary: "Web timeline of Jose Rizal's historical milestones",
+    summary: "Interactive timeline of José Rizal's life",
     tag: "Academic web",
-    client: { name: "Academic project" },
-    details: ["An academic web project for a Jose Rizal subject. It lays out historical milestones as a clear digital timeline."],
+    client: { name: "Course assignment" },
+    role: "Design and development, solo",
+    images: ["/projects/rizal/timeline.jpg", "/projects/rizal/opening.jpg", "/projects/rizal/event-detail.jpg"],
+    imageNote: "The timeline with its theme filters, the opening screen, and one event opened up.",
+    href: "https://github.com/Vynn-s/Jose-Rizal-Interactive-Website",
+    details: [
+      "An assignment for my Life and Works of José Rizal course. It lays his life out as a timeline you can filter by theme, and each event opens to a longer account.",
+      "It started as a Figma Make layout and runs on React and TypeScript. The whole timeline is driven by one data file.",
+    ],
+    techStack: [{ category: "Interface", items: ["React", "TypeScript", "Vite", "Tailwind CSS"], host: "Vercel" }],
   },
   {
     slug: "volunteer-ui-ux",
     kind: "personal",
-    title: "Volunteer UI/UX Design Role",
-    summary: "Volunteer design contribution",
-    tag: "Design",
-    client: { name: "Design contribution" },
-    details: ["Volunteer design contribution focused on interface clarity, user flow, and visual structure."],
+    title: "Registrar Module, MMCM",
+    summary: "UI/UX for the registrar side of a school system at Mapúa Malayan Colleges Mindanao",
+    tag: "Volunteer design",
+    client: { name: "Volunteer work" },
+    role: "UI/UX designer, registrar module",
+    details: [
+      "One of our professors recruited a group of us to work on a system for Mapúa Malayan Colleges Mindanao. The team mixed seniors with students from Computer Science, Entertainment and Multimedia Computing, and Information Systems.",
+      "My part was the UI/UX of the registrar module. I worked closely with a senior who handled both UI/UX and business process mapping.",
+    ],
   },
 ];
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);
 }
+
+// Your picture on the About card. Save a square photo here and it replaces the J logo.
+export const PORTRAIT_PATH = "/about/profile.jpg";
 
 // About page photo stack: add photos to public/about/ as 1.jpg ... 5.jpg (4:5 portrait). Hidden until one exists.
 export const ABOUT_PHOTOS: string[] = ["/about/1.jpg", "/about/2.jpg", "/about/3.jpg", "/about/4.jpg", "/about/5.jpg"];

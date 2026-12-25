@@ -17,7 +17,7 @@ export default function NotFound() {
     <Page>
       <header className="stack-v gap-24 not-found">
         <h1 className="page-title">This page <span className="accent-text">isn&apos;t here</span></h1>
-        <p className="lead">The link may be old or mistyped. Go home, search the site, or jump to a page below.</p>
+        <p className="lead">The link may be old or mistyped. Head home, search the site, or pick a page below.</p>
         <div className="not-found-actions">
           <Link href="/" className="btn btn-dark"><NavIcons.arrowLeft />Back home</Link>
           <OpenSearch className="btn btn-light"><NavIcons.search />Search the site</OpenSearch>

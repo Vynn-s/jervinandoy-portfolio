@@ -1,42 +1,43 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { Contributions } from "@/components/contributions";
 import { ContactCta } from "@/components/contact";
-import { LinkRows } from "@/components/link-rows";
-import { Page, PageHeader } from "@/components/page";
-import { PhotoStack } from "@/components/photo-stack";
+import { Page } from "@/components/page";
 import { PixelName } from "@/components/pixel-name";
+import { PhotoStack } from "@/components/photo-stack";
 import { NavIcons } from "@/components/icons";
 import "@/app/styles/pages.css";
-import { ABOUT_INTRO, CERTIFICATIONS, ABOUT_PHOTOS, LOCATION, RESUME_PATH, ROLE, SOCIAL_LINKS, WORK, WORK_LINKS } from "@/lib/data";
+import { ABOUT_INTRO, ABOUT_PHOTOS, CERTIFICATIONS, LOCATION, PORTRAIT_PATH, RESUME_PATH, ROLE, TIMEZONE, WORK } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
 
-export const metadata: Metadata = { title: "About", description: "Jervin Andoy is a 4th-year BS Information Systems student: UI/UX designer, web developer, and freelance video editor with 3+ years of client work." };
-
-const contacts = [...WORK_LINKS.filter((l) => l.label === "Email" || l.label === "LinkedIn").reverse(), ...SOCIAL_LINKS];
+export const metadata: Metadata = { title: "About", description: "About Jervin Andoy: a UI/UX designer and developer, 4th-year BS Information Systems student, and freelance video editor for 3+ years." };
 
 export default function AboutPage() {
   const photos = ABOUT_PHOTOS.map((src) => (existsSync(path.join(process.cwd(), "public", src)) ? src : null));
   return (
     <Page>
-      <PageHeader back={{ href: "/", label: "Home" }} title="About" intro="What I make, how I work, and the video work behind it." />
+      <header className="stack-v page-header">
+        <Link href="/" className="back"><NavIcons.arrowLeft />Home</Link>
+        <div className="id-card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={existsSync(path.join(process.cwd(), "public", PORTRAIT_PATH)) ? PORTRAIT_PATH : "/avatar.svg"} alt="" width={120} height={120} className="id-photo" />
+          <div className="stack-v gap-8">
+            <h1 className="page-title"><PixelName /></h1>
+            <p className="id-role">{ROLE}</p>
+            <p className="id-facts"><span>4th-year Information Systems</span><span>{LOCATION} ({TIMEZONE})</span></p>
+          </div>
+        </div>
+      </header>
 
       <section className="stack-v gap-24">
         {photos.some(Boolean) && <PhotoStack photos={photos} />}
-        <div className="identity">
-          <div className="stack-v" style={{ gap: 2 }}>
-            <span className="identity-name"><PixelName /></span>
-            <span className="identity-role">{ROLE} · {LOCATION}</span>
-          </div>
-        </div>
         {ABOUT_INTRO.map((p, i) => (
           <p key={i} className="lead" style={i === 0 ? { color: "var(--ink)" } : undefined}>{p}</p>
         ))}
         {hasResume() && <a href={RESUME_PATH} download className="btn btn-light" style={{ alignSelf: "flex-start" }}>Download résumé</a>}
       </section>
-
-      <LinkRows title="Contact me" items={contacts} />
 
       <section className="stack-v gap-16" aria-labelledby="xp">
         <h2 className="section-title" id="xp">Experience</h2>

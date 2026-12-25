@@ -29,17 +29,15 @@
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms; --dur-4: 560ms;
   --sidebar-w: 264px;
-  --col: 640px;
   --col-wide: 880px;
   --pad-x: 24px;
   --tap: 44px;
-  /* type: Figtree (--font-sans) for body and UI; Instrument Serif (--font-display, set by next/font in app/layout.tsx)
-     for display only, never under 30px. Its small x-height needs about 1.3x the sans size to hold the same weight.
-     The display cap keeps the hero's unbreakable accent phrase inside the 640px column. Mono has no webfont. */
+  /* type: Figtree (--font-sans) for body and UI; Bricolage Grotesque (--font-display, set by next/font in app/layout.tsx)
+     for headlines and big numbers. Mono has no webfont. */
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --fs-display: clamp(42px, 2.2vw + 30px, 60px); --lh-display: 1.04;
-  --fs-h1: clamp(40px, 1.6vw + 32px, 54px); --lh-h1: 1.06;
-  --track-display: -0.012em;
+  --fs-display: clamp(34px, 2.2vw + 20px, 52px); --lh-display: 1.08;
+  --fs-h1: clamp(32px, 1.4vw + 24px, 44px); --lh-h1: 1.1;
+  --track-display: -0.03em;
   --fs-h2: 24px; --lh-h2: 1.25;
   --fs-h3: 18px; --lh-h3: 1.35;
   --fs-lead: 18px; --lh-lead: 1.6;
@@ -129,7 +127,7 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 /* ---------- Apple-style polish: sections ease in as they scroll into view, controls give a soft press ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .column > :not(:first-child) { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .column > :not(:first-child) { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0px entry 140px; }
   }
   a:active, button:active, summary:active { transform: scale(0.97); transition: transform var(--dur-1) var(--ease); }
   .btn, .home-cert, .proj-line, .pg-row, .pj { transition: transform var(--dur-2) var(--ease), background-color var(--dur-1) ease, color var(--dur-1) ease, border-color var(--dur-1) ease; }
@@ -141,7 +139,7 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
 
-/* ---------- backdrop: a 1-bit dithered horizon (components/backdrop.tsx), drawn small and scaled up crisp ---------- */
+/* ---------- backdrop: a 1-bit dithered sky (components/backdrop.tsx), drawn small and scaled up crisp ---------- */
 .backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 
 /* ---------- shell ---------- */
@@ -222,7 +220,7 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
 
 .main { flex: 1; min-width: 0; display: flex; justify-content: center; padding: 104px var(--pad-x) 96px; }
-.column { width: 100%; max-width: var(--col); display: flex; flex-direction: column; gap: var(--section-gap); }
+.column { width: 100%; max-width: var(--col-wide); display: flex; flex-direction: column; gap: var(--section-gap); }
 /* A page-coloured halo around the letters themselves keeps text crisp over the horizon art, without a panel behind the text. */
 .column { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg); }
 /* Not on anything that has its own fill. */
@@ -230,16 +228,13 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 .cta { text-shadow: none; }
 /* ---------- typography ---------- */
 /* Type roles. Name the role, not the size.
-   Display roles are Instrument Serif at its one weight (400; anything heavier would be faked). A serif needs far less
-   negative tracking than a grotesk, and hanging punctuation (Safari) lets an opening quote sit outside the edge. */
+   hanging-punctuation (Safari) lets an opening quote sit outside the edge. */
 .page-title, .hero-title, .cta-title, .cs-next-title {
-  font-family: var(--font-display), "Iowan Old Style", Georgia, serif; font-weight: 400; font-synthesis: none;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; font-weight: 600;
   letter-spacing: var(--track-display); font-kerning: normal; hanging-punctuation: first allow-end last; text-wrap: balance;
 }
 .page-title { font-size: var(--fs-h1); line-height: var(--lh-h1); }
 .page-title.hero-title, .page-title.cs-title { font-size: var(--fs-display); line-height: var(--lh-display); }
-/* The accent phrase is the only italic on the site. The italic leans past its box, so give the last letter room. */
-:is(.page-title, .cta-title) .accent-text { font-style: italic; padding-inline-end: 0.06em; }
 .t-h2, .section-title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
 .t-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); }
@@ -252,7 +247,7 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 .lead { max-width: 66ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--ink-body); }
 .underline { border-bottom: 1px solid light-dark(#a8a8a5, #4a4a50); padding-bottom: 1px; transition: border-color var(--dur-1) ease, color var(--dur-1) ease; }
 .underline:hover { border-color: var(--accent); color: var(--accent); }
-.back { font-size: var(--fs-small); color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.back { padding-block: 10px; font-size: var(--fs-small); color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
 .back { transition: color var(--dur-1) ease; }
 .back svg { transition: transform var(--dur-2) var(--ease); }
 .back:hover { color: var(--ink); }
@@ -307,7 +302,8 @@ html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 .shot { width: 100%; border-radius: var(--r-media); border: 1px solid var(--line); background: var(--tile); }
 div.shot { aspect-ratio: 16 / 9; }
 .carousel { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.carousel > .shot { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.carousel > a { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; cursor: zoom-in; border-radius: var(--r-media); }
+.carousel > a:focus-visible { outline-offset: -4px; }
 .carousel-nav { display: flex; align-items: center; gap: 8px; }
 .carousel-nav .count { margin-right: auto; font-variant-numeric: tabular-nums; }
 .carousel-nav .foot-btn:disabled { opacity: 0.4; background: none; color: var(--muted); }
@@ -323,7 +319,7 @@ div.shot { aspect-ratio: 16 / 9; }
 .btn-light { border: 1px solid var(--line-strong); }
 .btn-light:hover { background: light-dark(#f3f3f2, #212125); }
 
-.footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-3) var(--s-5); padding-top: var(--s-4); border-top: var(--hair); font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-3) var(--s-5); padding-top: var(--s-4); border-top: var(--hair); font-size: var(--fs-small); color: var(--ink-body); font-variant-numeric: tabular-nums; }
 .footer nav { display: flex; justify-content: center; gap: 0 var(--s-2); flex-wrap: wrap; }
 .footer a, .footer-top { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-2); border-radius: var(--r-sm); transition: color var(--dur-1) ease; }
 .footer a:hover { color: var(--ink); text-decoration: underline; }
@@ -436,21 +432,8 @@ kbd { font: inherit; }
 .demo { height: 148px; margin: 0; border-radius: var(--r-md); background: var(--hover); padding: 14px; }
 .tile-wide .demo { height: 220px; }
 
-/* The finished screen drops to wireframe mid-loop and rebuilds block by block. It starts and rests finished. */
-.demo-ui { display: grid; grid-template: auto 1fr auto / 24% repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 11px; line-height: 1.35; }
-.ui-block { --fill: var(--surface); --text: var(--ink); --shadow: 0 1px 2px rgba(17, 17, 19, 0.08), 0 6px 14px rgba(17, 17, 19, 0.07); min-width: 0; overflow: hidden; padding: 10px; border: 1px dashed transparent; border-radius: 8px; background: var(--fill); color: var(--text); box-shadow: var(--shadow); animation: assemble 9s var(--d) infinite; }
-.ui-block * { color: inherit; }
-.ui-side { --fill: light-dark(#e9e9e6, #2c2c31); --shadow: 0 0 transparent; grid-row: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
-.ui-side b { margin-bottom: 4px; }
-.ui-side span { padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
-.ui-side .ui-current { background: var(--accent-soft); color: var(--accent); }
-.ui-head { grid-column: 2 / -1; font-size: 15px; font-weight: 500; }
-.ui-card { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-.ui-button { --fill: var(--accent); --text: var(--on-accent); grid-column: 4; justify-self: end; padding: 6px 18px; border-radius: 999px; font-weight: 500; }
-@keyframes assemble {
-  0%, 45%, 75%, 100% { background: var(--fill); color: var(--text); box-shadow: var(--shadow); border-color: transparent; }
-  52%, 64% { background: transparent; color: transparent; box-shadow: 0 0 transparent; border-color: var(--accent); }
-}
+/* A real product screen, shown whole: the fill is the screenshot's own backdrop, so no edge shows. */
+.bento .demo-shot { width: 100%; padding: 0; object-fit: contain; background: #dde9d5; }
 
 /* A request passes from role to role. */
 .demo-flow { list-style: none; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
@@ -468,7 +451,7 @@ kbd { font: inherit; }
 @keyframes scrub { from { transform: translateX(0); } to { transform: translateX(calc(100% - 2px)); } }
 
 .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) { .ui-block, .demo-flow li, .playhead, .command[open], .contact[open], .command::backdrop, .contact::backdrop, .contact-copy svg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .demo-flow li, .playhead, .command[open], .contact[open], .command::backdrop, .contact::backdrop, .contact-copy svg { animation: none !important; } }
 
 /* ---------- video gallery: every row shares one height, whatever the shapes ---------- */
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -503,6 +486,7 @@ button.chip[aria-pressed="true"] .chip-count { color: inherit; opacity: 0.75; }
 .clip-title, .clip-client { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .clip-title { font-size: 15px; font-weight: 500; color: var(--ink); }
 .clip-client { font-size: 13px; color: var(--muted); }
+.clip-note { margin-top: 4px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-body); text-wrap: pretty; }
 .clip-play:hover .clip-title { color: var(--accent); }
 .player { background: transparent; max-width: none; max-height: none; }
 .player-body { width: min(calc(100vw - 32px), calc((100dvh - 140px) * var(--r)), 1100px); display: flex; flex-direction: column; gap: 12px; padding: 10px; border-radius: var(--r-card); background: var(--surface); }
@@ -523,6 +507,10 @@ button.chip[aria-pressed="true"] .chip-count { color: inherit; opacity: 0.75; }
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .not-found-actions .btn { cursor: pointer; font-family: inherit; }
 .not-found-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+.not-found-links a { padding-block: 9px; }
+
+/* Fingers need bigger targets at any width. */
+@media (pointer: coarse) { .foot-btn, .clip-sound { width: var(--tap); height: var(--tap); } }
 
 /* ---------- small screens ---------- */
 @media (max-width: 640px) { :root { --section-gap: 72px; } }
@@ -531,12 +519,6 @@ button.chip[aria-pressed="true"] .chip-count { color: inherit; opacity: 0.75; }
   .breakout { width: 100%; }
   .bento { grid-template-columns: 1fr; }
   .tile-wide .demo { height: 220px; padding: 10px; }
-  .demo-ui { grid-template: auto repeat(3, 1fr) auto / 30% minmax(0, 1fr); gap: 5px; font-size: 10px; }
-  .demo-ui .ui-head, .demo-ui .ui-card, .demo-ui .ui-button { grid-column: 2; }
-  .demo-ui .ui-card { justify-content: center; }
-  .demo-ui .ui-block { padding: 5px 8px; }
-  .ui-head { font-size: 12px; }
-  .ui-card span { display: none; }
   .clips { --h: 150px; gap: 22px 12px; }
   .chip-icon { width: 44px; }
   .player-count { display: none; }

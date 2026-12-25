@@ -85,6 +85,7 @@ function Clip({ video, onOpen, muted, onToggleSound }: ClipProps) {
         <span className="clip-text">
           <span className="clip-title">{video.title}</span>
           <span className="clip-client">{video.client}</span>
+          {video.note && <span className="clip-note">{video.note}</span>}
         </span>
       </button>
       {src && (

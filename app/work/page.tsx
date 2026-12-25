@@ -7,13 +7,13 @@ import { VideoGallery } from "@/components/video-gallery";
 import { VIDEOS } from "@/lib/data";
 import "@/app/styles/pages.css";
 
-export const metadata: Metadata = { title: "Video & motion", description: "Promo and brand ad videos edited by Jervin Andoy for real clients, plus spec ad concepts. Hover to preview, click to watch." };
+export const metadata: Metadata = { title: "Video & motion", description: "Motion design ads by Jervin Andoy for What's On In Ibiza, What's On In Kent and JDL Deliveries, plus spec ads for Spotify and Gemini." };
 
 export default function WorkPage() {
   return (
     <Page>
       <div className="breakout stack-v gap-56">
-        <PageHeader back={{ href: "/", label: "Home" }} title="Video & motion" intro="Promo and brand ads for real clients, plus a few spec concepts." />
+        <PageHeader back={{ href: "/", label: "Home" }} title="Video & motion" intro="Ads I made as an intern at KPO Outsourcing, plus two spec ads. Many of them are built from animated app and website screens." />
         {VIDEOS.length ? (
           <VideoGallery filters />
         ) : (

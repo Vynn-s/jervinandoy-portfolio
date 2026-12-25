@@ -7,9 +7,12 @@
 a.spread:nth-of-type(even) .spread-media { grid-column: 5 / -1; }
 a.spread:nth-of-type(even) .spread-body { grid-column: 1 / 5; }
 .spread-img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1062; object-fit: cover; object-position: top; border-radius: var(--r-media); border: var(--hair); background: var(--tile); box-shadow: var(--shadow-media); transition: transform var(--dur-3) var(--ease); }
-.spread-title { font: 400 clamp(36px, 4.4vw, 48px)/1.05 var(--font-display, Georgia, serif); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; transition: color var(--dur-1) ease; }
+.spread-title { font: 600 clamp(30px, 3.4vw, 40px)/1.1 var(--font-display), system-ui, sans-serif; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; transition: color var(--dur-1) ease; }
 .spread-sum { font-size: var(--fs-body); line-height: var(--lh-small); color: var(--ink-body); text-wrap: pretty; }
 .spread-tag { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+.spread-more { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-2); font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--accent); }
+.spread-more svg { transition: transform var(--dur-2) var(--ease); }
+.spread:hover .spread-more svg { transform: translateX(2px); }
 .spread:hover .spread-title { color: var(--accent); }
 .spread:focus-visible { outline: none; }
 .spread:focus-visible .spread-img { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -32,22 +35,26 @@ a.spread:nth-of-type(even) .spread-body { grid-column: 1 / 5; }
 
 /* ---------- project row: thumbnail, text, arrow. Home and /projects share it ---------- */
 .pj-list { display: flex; flex-direction: column; border-bottom: var(--hair, 1px solid var(--line)); }
-.pj { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: var(--s-5, 24px); align-items: center; padding: var(--s-5, 24px) 0; border-top: var(--hair, 1px solid var(--line)); }
+.pj { position: relative; display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; gap: var(--s-6, 32px); align-items: center; padding: var(--s-5, 24px) 0; border-top: var(--hair, 1px solid var(--line)); }
 .pj-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: var(--r-md, 10px); border: var(--hair, 1px solid var(--line)); background: var(--tile); transition: transform var(--dur-3, 320ms) var(--ease); }
 .pj:hover .pj-img { transform: translateY(-2px); }
 .pj-body { display: flex; flex-direction: column; gap: var(--s-1, 4px); min-width: 0; }
 .pj-body:first-child { grid-column: 1 / -2; } /* no image: the text takes its column too */
 .pj-tag { font-size: var(--fs-caption, 13px); line-height: 1.45; color: var(--muted); }
-.pj-title { font: 400 28px/1.1 var(--font-display, Georgia, serif); letter-spacing: -0.01em; text-wrap: balance; }
+.pj-title { font: 600 24px/1.2 var(--font-display), system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
 .pj-sum { font-size: var(--fs-small, 14px); line-height: 1.5; color: var(--ink-body); }
 .pj-go { display: flex; color: var(--subtle); transition: transform var(--dur-3, 320ms) var(--ease), color var(--dur-1, 120ms) ease; }
 .pj:hover .pj-title { color: var(--accent); }
 .pj:hover .pj-go { color: var(--accent); transform: translate(2px, -2px); }
 .pj:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-md, 10px); }
-.pj-soon { font-size: var(--fs-small, 14px); color: var(--muted); }
+.pj-soon { list-style: none; margin: 0; padding: 0; border-bottom: var(--hair, 1px solid var(--line)); }
+.pj-soon li { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 2px var(--s-6, 32px); padding: var(--s-4, 16px) 0; border-top: var(--hair, 1px solid var(--line)); font-size: var(--fs-small, 14px); color: var(--ink-body); }
+.pj-soon strong { font-weight: var(--fw-medium); color: var(--ink); }
 @media (max-width: 640px) {
-  .pj { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4, 16px); }
-  .pj-body:first-child { grid-column: 1 / -1; }
+  .pj { grid-template-columns: minmax(0, 1fr); gap: var(--s-4, 16px); }
+  .pj-img { aspect-ratio: 16 / 10; }
+  .pj-body:first-child { grid-column: 1; }
+  .pj-soon li { grid-template-columns: minmax(0, 1fr); }
   .pj-go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

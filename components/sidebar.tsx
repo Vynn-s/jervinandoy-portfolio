@@ -51,7 +51,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
   {
     title: "Portfolio",
     items: [
-      { href: "/projects", label: "Projects", icon: "projects", count: PROJECTS.length },
+      { href: "/projects", label: "Projects", icon: "projects", count: PROJECTS.filter((p) => !p.soon).length },
       { href: "/work", label: "Video & motion", icon: "video", count: VIDEOS.length || undefined },
       { href: "/stack", label: "Stack", icon: "stack", count: STACK.reduce((n, g) => n + g.items.length, 0) },
       { href: "/about", label: "More about me", icon: "about" },

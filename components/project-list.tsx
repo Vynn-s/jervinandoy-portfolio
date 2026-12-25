@@ -47,6 +47,7 @@ export function HomeProjects({ projects }: { projects: Project[] }) {
             <h3 className="spread-title">{p.title}</h3>
             <p className="spread-sum">{p.summary}</p>
             {p.tag && <p className="spread-tag">{p.tag}</p>}
+            <span className="spread-more">View project <NavIcons.arrowRight /></span>
           </div>
         </Link>
       ))}

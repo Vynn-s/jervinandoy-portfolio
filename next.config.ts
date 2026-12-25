@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Cross-page transitions via React <ViewTransition> (see app/layout.tsx).
   experimental: { viewTransition: true },
+  // Removed project.
+  redirects: async () => [{ source: "/projects/inventory-sales-system", destination: "/projects", permanent: false }],
   // Safari reuses a stale stylesheet in dev because its address never changes. Tell it not to store it.
   ...(process.env.NODE_ENV === "development" && {
     headers: async () => [{ source: "/_next/static/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] }],

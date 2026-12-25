@@ -1,39 +1,12 @@
-/* Design-tool motifs: the name-tag cursor, magnetic CTAs, the hero set-in and selection box, capability redlines.
+/* Design-tool motifs: the hero set-in and selection box, capability redlines.
    Loads globally after globals.css and home.css; overrides use specificity, not !important. */
-
-/* ---------- name-tag cursor (components/cursor.tsx) ---------- */
-.cursor { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; contain: layout style; will-change: transform; view-transition-name: cursor; }
-.cursor-body { position: absolute; left: 12px; top: 14px; opacity: 0; transform: scale(0.6); transform-origin: 0 0;
-  transition: opacity 300ms ease-out, transform 300ms var(--ease); }
-.cursor.is-on .cursor-body { opacity: 1; transform: none; transition-duration: 150ms, 220ms; transition-delay: 20ms; }
-/* Dialogs sit in the top layer above it; step aside rather than hover dimmed under the backdrop. */
-:root:has(dialog[open]) .cursor-body { opacity: 0; transform: scale(0.6); transition-delay: 0ms; }
-
-.cursor-arrow { display: block; fill: var(--accent); stroke: var(--on-accent); stroke-width: 1; stroke-linejoin: round; }
-.cursor-tag { position: absolute; left: 11px; top: 14px; box-sizing: content-box; height: 20px; padding: 0 8px; overflow: hidden;
-  border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.14), 0 4px 12px rgba(17, 17, 19, 0.12);
-  /* Only the width moves, so the pill's corners never stretch (the 9-patch rule). */
-  transition: width 200ms cubic-bezier(0.2, 1, 0.2, 1); }
-.cursor-text { display: inline-flex; align-items: center; gap: 2px; height: 20px; font: 500 12px/1 var(--font-sans), system-ui, sans-serif;
-  letter-spacing: 0; text-shadow: none; transition: opacity 120ms ease-out; }
-.cursor-text svg { display: none; width: 12px; height: 12px; }
-.cursor-text[data-ext] svg { display: block; }
-.cursor-tag.is-swapping .cursor-text { opacity: 0; transition-duration: 80ms; }
-.cursor-measure { position: absolute; left: 0; top: 0; width: max-content; visibility: hidden; }
-
-/* It is captured on its own across page transitions, so it never ghosts in the outgoing snapshot. */
-::view-transition-old(cursor) { display: none; }
-::view-transition-group(cursor), ::view-transition-new(cursor) { animation: none; }
-
-/* ---------- magnetic CTAs: the shell moves up to 6px, the label 1.5x that ---------- */
-[data-magnetic] { translate: var(--mx, 0px) var(--my, 0px); }
-[data-magnetic] > * { display: inline-block; translate: calc(var(--mx, 0px) * 0.5) calc(var(--my, 0px) * 0.5); }
 
 /* ---------- hero: lines set in from behind their baseline, then the selection box draws ---------- */
 .hero-title .hero-line { display: inline-block; }
 /* The box hugs the line box (as a design tool's text frame does), not the taller font content area. */
 .hero .spec { display: inline-block; }
+/* Clear of the comma before it when both parts share a line. */
+@media (min-width: 641px) { .hero .spec { margin-inline-start: 0.14em; } }
 .hero .spec-box { inset: -3px -10px -6px; border: 0; background: none; opacity: 1; animation: none; }
 .spec-outline { position: absolute; inset: 0; overflow: visible; }
 .spec-outline rect { x: 0.5px; y: 0.5px; width: calc(100% - 1px); height: calc(100% - 1px); fill: none;
@@ -93,7 +66,3 @@
   .tile[data-measured]:hover .redline-h { clip-path: inset(-30px 0 -30px -30px); }
   .tile[data-measured]:hover .redline::after { opacity: 1; transition: opacity 150ms ease-out 180ms; }
 }
-
-/* Mini UI: titles break at their camel-case seam and step down only when the card is narrow, never clipping ("CathedralFlo"). */
-.demo-ui .ui-card { container-type: inline-size; }
-.demo-ui .ui-card b { font-size: max(9px, min(1em, 17cqi)); }
